@@ -24,7 +24,8 @@ body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 system-ui,-a
 h1{font-size:22px;margin:4px 0 2px}
 .sub{color:var(--muted);font-size:13px;margin:0 0 12px}
 .note{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px;padding:10px 12px;font-size:13px;color:var(--muted);margin-bottom:14px}
-.tabs,.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:10px}
+.tabs,.plabel{font:600 13px var(--sans);margin-top:4px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:10px}
 button,select,input{font:inherit;color:inherit}
 .tab,.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 14px;cursor:pointer;white-space:nowrap}
 .tab.on,.chip.on{background:var(--accent);color:var(--accent-t);border-color:var(--accent)}
@@ -183,7 +184,11 @@ select{flex:1;padding:9px;border:1px solid var(--line);border-radius:10px;backgr
 
 
 /* ===== sign-in ===== */
-.abox.wide{max-width:600px;max-height:90vh;overflow:auto}
+.abox.wide{max-width:600px;max-height:88vh;max-height:88dvh;overflow:auto;-webkit-overflow-scrolling:touch}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chip{padding:6px 12px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--text);font:600 13px var(--sans);cursor:pointer}.chip[aria-pressed=true]{background:linear-gradient(135deg,var(--accent),var(--caramel));color:var(--accent-t);border-color:transparent}
+.info{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--muted);font:700 13px var(--serif);font-style:italic;cursor:pointer;padding:0}
+.infotip{flex-basis:100%;font-size:12.5px;color:var(--muted);background:var(--bg);border:1px dashed var(--line);border-radius:10px;padding:8px 10px}
+.pick{font-size:12px;display:flex;align-items:center;gap:4px;cursor:pointer}.pickon{color:var(--ok);font-weight:700}
 .prow2{display:flex;gap:10px;flex-wrap:wrap}.prow2 label{flex:1;min-width:180px}
 .abox select{padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text);font:14px var(--sans)}
 .psub{border:1px solid var(--line);border-radius:14px;padding:12px;background:var(--bg);display:flex;flex-direction:column;gap:6px}
@@ -217,7 +222,9 @@ select{flex:1;padding:9px;border:1px solid var(--line);border-radius:10px;backgr
 .amenu{position:absolute;right:0;top:calc(100% + 8px);min-width:230px;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 30px rgba(60,30,10,.25);padding:12px;display:flex;flex-direction:column;gap:8px;font-size:13px}
 .amenu[hidden],.amodal[hidden],.acct[hidden]{display:none}
 .amenu .st{color:var(--muted);font-size:12px}
-.amodal{position:fixed;inset:0;z-index:100;background:rgba(40,20,8,.55);display:grid;place-items:center;padding:16px;backdrop-filter:blur(3px)}
+.amodal{position:fixed;top:0;left:0;right:0;bottom:0;width:100%;height:100%;z-index:100;background:rgba(40,20,8,.6);display:flex;align-items:center;justify-content:center;padding:16px;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+body.modal-open{overflow:hidden}
+.abox{margin:auto}
 .amodal.req{background:var(--bg)}
 .abox{position:relative;width:100%;max-width:380px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px 22px 20px;box-shadow:0 24px 60px rgba(60,30,10,.35);display:flex;flex-direction:column;gap:10px}
 .abox h2{font:700 24px/1.2 var(--serif);margin:0}
@@ -326,7 +333,7 @@ input[type=search]:focus,select:focus{border-color:var(--accent);outline:none;bo
 </style>
 </head>
 <body>
-<div class="acct" id="acct"><button class="btn" id="progbtn" type="button">My progress</button><button class="btn" id="databtn" type="button">Your data</button><button class="btn" id="acctbtn" type="button" hidden>Sign in to sync</button><div class="amenu" id="amenu" hidden></div></div>
+<div class="acct" id="acct"><button class="btn" id="progbtn" type="button">My progress</button><button class="btn" id="acctbtn" type="button" hidden>Sign in to sync</button><div class="amenu" id="amenu" hidden></div></div>
 <div class="wrap">
   <section id="home">
     <div class="hero">
@@ -402,8 +409,10 @@ input[type=search]:focus,select:focus{border-color:var(--accent);outline:none;bo
     <h2 id="ptitle">My progress</h2>
     <p class="asub" id="psum"></p>
     <div class="prow2"><label>Specification<select id="pspec"><option value="current">Current (2019 onwards)</option><option value="legacy">Legacy (2014 to 2018)</option><option value="older">Older (2001 to 2013)</option></select></label>
-    <label>Count for grades<select id="pcount"><option value="best">My best attempt</option><option value="latest">My latest attempt</option></select></label></div>
+    </div>
+    <div class="plabel">Subjects I take</div><div class="chips" id="pchips"></div>
     <div id="plist"></div>
+    <div class="prow2"><button class="btn" id="databtn" type="button">Save or restore my data</button></div>
     <p class="anote">AS and A2 counts use the units that make up each qualification. Targets are your own and are only stored with your progress.</p>
   </div>
 </div>
@@ -543,7 +552,7 @@ function bareObj(o){return !!o&&typeof o==="object"&&!Array.isArray(o)}
 function okId(k){return typeof k==="string"&&k.length<=90&&!BADK[k]&&/^[A-Za-z0-9._ -]+$/.test(k)}
 function okMark(x){return typeof x==="number"&&isFinite(x)&&x>=0&&x<=1000}
 function cleanStore(o){
-  var r={v:2,done:{},saved:{},score:{},attempts:{},targets:{},prefs:{},_t:0},k,x;
+  var r={v:2,done:{},saved:{},score:{},attempts:{},pick:{},targets:{},prefs:{},_t:0},k,x;
   if(!bareObj(o))return r;
   ["done","saved"].forEach(function(f){if(bareObj(o[f]))for(k in o[f])if(okId(k)&&o[f][k]===true)r[f][k]=true});
   if(bareObj(o.score))for(k in o.score){x=o.score[k];if(okId(k)&&okMark(x))r.score[k]=Math.round(x)}
@@ -553,15 +562,16 @@ function cleanStore(o){
     if(arr.length)r.attempts[k]=arr;
   }
   if(bareObj(o.targets))for(k in o.targets){x=o.targets[k];if(okId(k)&&((typeof x==="string"&&x.length<=60)||(typeof x==="number"&&isFinite(x))))r.targets[k]=x}
-  if(bareObj(o.prefs)&&(o.prefs.counted==="best"||o.prefs.counted==="latest"))r.prefs.counted=o.prefs.counted;
+  if(bareObj(o.pick))for(k in o.pick)if(okId(k)&&typeof o.pick[k]==="string"&&o.pick[k].length<=40)r.pick[k]=o.pick[k];
+  if(bareObj(o.prefs)&&Array.isArray(o.prefs.subjects))r.prefs.subjects=o.prefs.subjects.filter(function(x){return typeof x==="string"&&x.length<=40}).slice(0,40);
   if(typeof o._t==="number"&&isFinite(o._t))r._t=o._t;
   /* a mark with no attempts behind it (older data) becomes one attempt; the counted mark is always derived from the attempts */
   for(k in r.score)if(!r.attempts[k]){r.attempts[k]=[{id:"m0",mark:r.score[k],ts:r._t||1}];r.done[k]=true}
   r.score={};
-  for(k in r.attempts){r.score[k]=pickCount(r.attempts[k],r.prefs.counted);r.done[k]=true}
+  for(k in r.attempts){r.score[k]=pickCount(r.attempts[k],r.pick[k]);if(!(r.attempts[k].some(function(a){return a.id===r.pick[k]})))delete r.pick[k]}
   return r;
 }
-function pickCount(a,mode){var r=a[0];a.forEach(function(x){if(mode==="latest"?x.ts>r.ts:x.mark>r.mark)r=x});return r.mark}
+function pickCount(a,pid){var r=a[0];a.forEach(function(x){if(x.mark>r.mark)r=x});if(pid)a.forEach(function(x){if(x.id===pid)r=x});return r.mark}
 var saved=cleanStore(null),histOpen={};
 try{
   raw=localStorage.getItem(SAVE_KEY);
@@ -590,8 +600,9 @@ function persist(){saved._t=Date.now();showSave(localSave());if(typeof queueUp==
 if(loadWarn)showSave(false,loadWarn);
 
 /* ---- attempts ---- */
-function recount(id){var a=saved.attempts[id];if(a&&a.length)saved.score[id]=pickCount(a,saved.prefs.counted);else delete saved.score[id]}
+function recount(id){var a=saved.attempts[id];if(a&&a.length)saved.score[id]=pickCount(a,saved.pick[id]);else{delete saved.score[id];delete saved.pick[id]}}
 function recountAll(){saved.score={};Object.keys(saved.attempts).forEach(recount)}
+function setPick(id,aid){var a=saved.attempts[id]||[],hi=a[0];a.forEach(function(x){if(x.mark>hi.mark)hi=x});if(!aid||(hi&&hi.id===aid))delete saved.pick[id];else saved.pick[id]=aid;recount(id);persist()}
 function addAttempt(id,mark,ts){
   var a=saved.attempts[id]||(saved.attempts[id]=[]);
   if(a.length>=200)return false;
@@ -601,6 +612,7 @@ function addAttempt(id,mark,ts){
 function delAttempt(id,aid){
   var a=(saved.attempts[id]||[]).filter(function(x){return x.id!==aid});
   if(a.length)saved.attempts[id]=a;else delete saved.attempts[id];
+  if(saved.pick[id]===aid)delete saved.pick[id];
   recount(id);persist();
 }
 function attemptStats(id){
@@ -686,7 +698,7 @@ function sumUms(byUnit,units){
   var t=0,m=0,miss=[];
   units.forEach(function(n){
     var p=byUnit[n],u=null;
-    if(p&&saved.score[p.id]!=null)u=umsFor(p,saved.score[p.id]);
+    if(p&&saved.done[p.id]&&saved.score[p.id]!=null)u=umsFor(p,saved.score[p.id]);
     if(u==null){miss.push(n);return}
     t+=u;m+=bnd(p)[1];
   });
@@ -734,12 +746,12 @@ function infoHTML(){return "<span class=\"ibtn\" tabindex=\"0\" aria-label=\"Wha
 function seriesInfo(y,s){
   var q=qualFor();if(!q)return {html:"",graded:false};
   var byUnit={},entered=0;
-  allPapers().forEach(function(p){if(p.year===y&&p.session===s){byUnit[p.unit]=p;if(saved.score[p.id]!=null)entered++}});
+  allPapers().forEach(function(p){if(p.year===y&&p.session===s){byUnit[p.unit]=p;if(saved.done[p.id]&&saved.score[p.id]!=null)entered++}});
   if(!entered)return {html:"",graded:false};
   var sub=st.subject,out="",graded=false;
   var row=function(label,detail,g){graded=true;return '<div class="srow"><span>'+label+'</span><span>'+detail+'</span><span class="gwrap"><b class="grade">'+g+'</b>'+infoHTML()+'</span></div>'};
   if(q.linear){
-    var a=byUnit[1],b=byUnit[2],ok=function(p){return p&&saved.score[p.id]!=null};
+    var a=byUnit[1],b=byUnit[2],ok=function(p){return p&&saved.done[p.id]&&saved.score[p.id]!=null};
     if(ok(a)&&ok(b)){
       var tot=saved.score[a.id]+saved.score[b.id],L=y<=2018?LAW_LEG:LAW_CUR;
       var g=tot>=L[0]?"A*":tot>=L[1]?"A":tot>=L[2]?"B":tot>=L[3]?"C":tot>=L[4]?"D":tot>=L[5]?"E":"U";
@@ -1175,6 +1187,7 @@ function card(p){
   a.appendChild(dn);d.appendChild(a);
   if(st.subject==="History")d.appendChild(hisBlock(p));
   var mn=missingNote(p);if(mn){var nl=document.createElement("div");nl.className="nolink";nl.textContent=mn;d.appendChild(nl)}
+  if(!saved.done[p.id]){var hint=document.createElement("div");hint.className="acount";hint.textContent="Press Mark done to log your marks for this paper.";d.appendChild(hint);return d}
   var sr=document.createElement("div");sr.className="score";
   var lb=document.createElement("span");lb.className="lbl";lb.textContent="Your marks";
   var inp=document.createElement("input");inp.type="number";inp.min="0";inp.step="1";inp.inputMode="numeric";inp.placeholder="Mark";
@@ -1195,7 +1208,10 @@ function card(p){
     render();
   };
   ad.onclick=go;inp.onkeydown=function(e){if(e.key==="Enter")go()};inp.oninput=function(){em.textContent=""};
-  sr.appendChild(lb);sr.appendChild(inp);sr.appendChild(of);sr.appendChild(dt);sr.appendChild(ad);sr.appendChild(em);
+  var ib=document.createElement("button");ib.type="button";ib.className="info";ib.textContent="i";ib.setAttribute("aria-label","About attempts");ib.setAttribute("aria-expanded","false");
+  var tip=document.createElement("div");tip.className="infotip";tip.hidden=true;tip.textContent="You can add as many attempts as you like on the same paper. Each one is kept in the history, and you choose which attempt counts for your grades (the highest by default).";
+  ib.onclick=function(){tip.hidden=!tip.hidden;ib.setAttribute("aria-expanded",tip.hidden?"false":"true")};
+  sr.appendChild(lb);sr.appendChild(inp);sr.appendChild(of);sr.appendChild(dt);sr.appendChild(ad);sr.appendChild(ib);sr.appendChild(em);sr.appendChild(tip);
   d.appendChild(sr);
   var S=attemptStats(p.id);
   if(S){
@@ -1203,20 +1219,22 @@ function card(p){
     var cv=saved.score[p.id],bits=["Best "+S.best,"Latest "+S.latest,"Average "+(Math.round(S.avg*10)/10),S.n+(S.n===1?" attempt":" attempts")];
     sm.textContent=bits.join(" · ");
     var cn=document.createElement("div");cn.className="acount";
-    cn.textContent="Counted for grades ("+(saved.prefs.counted==="latest"?"latest":"best")+"): "+cv+(mk?" / "+mk:"")+(markText(p,cv)?" · "+markText(p,cv):"");
+    cn.textContent="Counted for grades ("+(saved.pick[p.id]?"your choice":"highest")+"): "+cv+(mk?" / "+mk:"")+(markText(p,cv)?" · "+markText(p,cv):"");
     var hb=document.createElement("button");hb.type="button";hb.className="btn alink2";hb.textContent=(histOpen[p.id]?"Hide":"Show")+" history ("+S.n+")";
     hb.setAttribute("aria-expanded",histOpen[p.id]?"true":"false");
     hb.onclick=function(){histOpen[p.id]=!histOpen[p.id];render()};
     d.appendChild(sm);d.appendChild(cn);d.appendChild(hb);
     if(histOpen[p.id]){
-      var hl=document.createElement("ul");hl.className="ahist";
+      var hl=document.createElement("ul");hl.className="ahist";var bestId=(function(){var h=saved.attempts[p.id][0];saved.attempts[p.id].forEach(function(x){if(x.mark>h.mark)h=x});return h.id})();
       S.list.slice().reverse().forEach(function(x){
         var li=document.createElement("li");
         var tx=document.createElement("span");tx.textContent=new Date(x.ts).toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"})+"  ·  "+x.mark+(mk?" / "+mk:"")+(markText(p,x.mark)?"  ·  "+markText(p,x.mark):"");
+        var pk=document.createElement("label");pk.className="pick";var rb=document.createElement("input");rb.type="radio";rb.name="pick-"+p.id;rb.checked=saved.pick[p.id]?saved.pick[p.id]===x.id:(x.id===bestId);
+        rb.onchange=function(){setPick(p.id,x.id);render()};pk.appendChild(rb);pk.appendChild(document.createTextNode(rb.checked?"Counts":"Count this"));if(rb.checked)pk.classList.add("pickon");
         var db=document.createElement("button");db.type="button";db.className="btn adel";db.textContent="Delete";
         db.setAttribute("aria-label","Delete the attempt of "+x.mark+" marks");
         db.onclick=function(){delAttempt(p.id,x.id);render()};
-        li.appendChild(tx);li.appendChild(db);hl.appendChild(li);
+        li.appendChild(tx);li.appendChild(pk);li.appendChild(db);hl.appendChild(li);
       });
       d.appendChild(hl);
     }
@@ -1341,7 +1359,7 @@ function aErr(e){
   return "Something went wrong ("+(e.status||"offline")+"). Try again.";
 }
 /* progress in the cloud */
-function normP(o){o=o||{};o.v=2;o.done=o.done||{};o.saved=o.saved||{};o.score=o.score||{};o.attempts=o.attempts||{};o.targets=o.targets||{};return o}
+function normP(o){o=o||{};o.v=2;o.pick=o.pick||{};o.done=o.done||{};o.saved=o.saved||{};o.score=o.score||{};o.attempts=o.attempts||{};o.targets=o.targets||{};return o}
 function mergeProgress(cloud,local){return mergeStores(cleanStore(cloud),cleanStore(local),"mine")}
 function cloudGet(){
   return aToken().then(function(t){return aRaw("/rest/v1/progress?select=data,updated_at&limit=1",{headers:aHead(t)})}).then(function(a){return a&&a[0]?a[0]:null});
@@ -1387,20 +1405,20 @@ function aOut(){
 /* the window and the button */
 function aMsg(t){aq("amsg").textContent=t||""}
 function openAuth(mode){
-  aMode=mode||"in";aq("authm").hidden=false;aq("authm").className="amodal"+(AUTH.required?" req":"");
+  aMode=mode||"in";aq("authm").hidden=false;lockSync();aq("authm").className="amodal"+(AUTH.required?" req":"");
   aq("aclose").hidden=AUTH.required;aq("aguest").hidden=AUTH.required;
   var up=aMode==="up";aq("tabin").className=up?"":"on";aq("tabup").className=up?"on":"";
   aq("ap2w").hidden=!up;aq("atitle").textContent=up?"Create an account":"Sign in";aq("asubmit").textContent=up?"Create account":"Sign in";
   aq("ap").autocomplete=up?"new-password":"current-password";aMsg("");
 }
-function closeAuth(){if(AUTH.required&&!sess)return;aq("authm").hidden=true}
+function closeAuth(){if(AUTH.required&&!sess)return;aq("authm").hidden=true;lockSync()}
 function aSubmit(){
   var u=(aq("au").value||"").trim().toLowerCase(),pw=aq("ap").value||"";
   if(!/^[a-z0-9._-]{3,20}$/.test(u))return aMsg("Username: 3 to 20 letters, numbers, dots, dashes or underscores.");
   if(pw.length<8)return aMsg("Password must be at least 8 characters.");
   if(aMode==="up"&&pw!==(aq("ap2").value||""))return aMsg("The two passwords don't match.");
   aMsg("");aq("asubmit").disabled=true;
-  (aMode==="up"?aSignUp(u,pw):aSignIn(u,pw)).then(function(){return afterSignIn()}).then(function(){aq("authm").hidden=true;aq("ap").value="";aq("ap2").value="";aAcct()})
+  (aMode==="up"?aSignUp(u,pw):aSignIn(u,pw)).then(function(){return afterSignIn()}).then(function(){aq("authm").hidden=true;lockSync();aq("ap").value="";aq("ap2").value="";aAcct()})
     .catch(function(e){aMsg(aErr(e))}).then(function(){aq("asubmit").disabled=false});
 }
 function aAcct(){aq("acctbtn").textContent=sess?sess.name:"Sign in to sync";aMenu()}
@@ -1439,8 +1457,8 @@ function dStat(){
   var n=function(o){return Object.keys(o).length},na=0;Object.keys(saved.attempts).forEach(function(k){na+=saved.attempts[k].length});
   aq("dstat").textContent=STORE_OK?("Stored in this browser: "+n(saved.done)+" done, "+n(saved.saved)+" saved, "+na+" attempts."):"Your browser is blocking storage, so nothing can be kept after you close this tab. Export a copy to keep it.";
 }
-function openData(){aq("datam").hidden=false;aq("dimp").hidden=true;aq("dimp").innerHTML="";dMsg("");dStat();aq("dexport").focus()}
-function closeData(){aq("datam").hidden=true;aq("databtn").focus()}
+function openData(){aq("datam").hidden=false;lockSync();aq("dimp").hidden=true;aq("dimp").innerHTML="";dMsg("");dStat();aq("dexport").focus()}
+function closeData(){aq("datam").hidden=true;lockSync();aq("databtn").focus()}
 function exportData(){
   try{
     var payload={app:"vermillion-caramel-past-papers",format:2,exported:new Date().toISOString(),data:cleanStore(saved)};
@@ -1458,7 +1476,7 @@ function diffStores(cur,inc){
   for(k in inc.saved)if(!cur.saved[k])d.newSaved++;
   for(k in inc.attempts){var have={};(cur.attempts[k]||[]).forEach(function(a){have[attKey(a)]=1});inc.attempts[k].forEach(function(a){if(!have[attKey(a)])d.newAtt++})}
   for(k in inc.targets)if(cur.targets[k]!=null&&cur.targets[k]!==inc.targets[k])d.conf.push(k);
-  if(inc.prefs.counted&&cur.prefs.counted&&inc.prefs.counted!==cur.prefs.counted)d.conf.push("counted");
+  for(k in inc.pick)if(cur.pick[k]&&cur.pick[k]!==inc.pick[k])d.conf.push("counted attempt "+k);
   return d;
 }
 function mergeStores(cur,inc,pref){
@@ -1469,14 +1487,15 @@ function mergeStores(cur,inc,pref){
     var have={},list=(o.attempts[k]||[]).slice();
     list.forEach(function(a){have[attKey(a)]=1});
     inc.attempts[k].forEach(function(a){if(!have[attKey(a)]&&list.length<200)list.push(a)});
-    o.attempts[k]=list;o.done[k]=true;
+    o.attempts[k]=list;
   }
   for(k in inc.targets)if(o.targets[k]==null||pref==="theirs")o.targets[k]=inc.targets[k];
-  if(inc.prefs.counted&&(!o.prefs.counted||pref==="theirs"))o.prefs.counted=inc.prefs.counted;
+  for(k in inc.pick)if(!o.pick[k]||pref==="theirs")o.pick[k]=inc.pick[k];
+  if(inc.prefs.subjects){var u=(o.prefs.subjects||[]).slice();inc.prefs.subjects.forEach(function(x){if(u.indexOf(x)<0)u.push(x)});o.prefs.subjects=u}
   recountOn(o);
   o._t=Date.now();return o;
 }
-function recountOn(o){o.score={};Object.keys(o.attempts).forEach(function(k){o.score[k]=pickCount(o.attempts[k],o.prefs.counted)})}
+function recountOn(o){o.score={};Object.keys(o.attempts).forEach(function(k){o.score[k]=pickCount(o.attempts[k],o.pick[k])})}
 function applyStore(ns,what){
   try{localStorage.setItem("pp-state-before-import",JSON.stringify(saved))}catch(e){}
   saved=ns;saved._t=Date.now();
@@ -1527,10 +1546,10 @@ function progressFor(sub,spec){
   try{
     var q=qualFor(),a2=(q&&!q.linear&&q.A2)?q.A2:null;
     allPapers().forEach(function(p){
-      var dn=!!(saved.done[p.id]||saved.score[p.id]!=null);
+      var dn=!!saved.done[p.id];
       o.total++;if(dn)o.done++;
       if(saved.attempts[p.id])o.att+=saved.attempts[p.id].length;
-      var sc=saved.score[p.id],mk=marksFor(p);if(sc!=null&&mk){o.sum+=sc/mk*100;o.n++}
+      var sc=dn?saved.score[p.id]:null,mk=marksFor(p);if(sc!=null&&mk){o.sum+=sc/mk*100;o.n++}
       if(a2){o.split=true;var g=a2.indexOf(p.unit)>-1?o.a2:o.as;g.t++;if(dn)g.d++}
     });
   }finally{st.subject=os;st.spec=osp}
@@ -1539,7 +1558,11 @@ function progressFor(sub,spec){
 function bar(d,t,cls){var w=t?Math.round(d/t*100):0;return '<div class="pbar '+(cls||"")+'"><i style="width:'+w+'%"></i></div>'}
 function renderProgress(){
   var spec=aq("pspec").value,subs=Object.keys(spec==="legacy"?LEGACY:spec==="older"?OLDER:SUBJECTS),box=aq("plist");
-  box.innerHTML="";aq("pcount").value=saved.prefs.counted==="latest"?"latest":"best";
+  box.innerHTML="";var mine=Array.isArray(saved.prefs.subjects)?saved.prefs.subjects:[],ch=aq("pchips");ch.innerHTML="";
+  subs.forEach(function(sub){var b=document.createElement("button");b.type="button";b.className="chip";b.textContent=sub;var on=mine.indexOf(sub)>-1;b.setAttribute("aria-pressed",on?"true":"false");
+    b.onclick=function(){var l=(Array.isArray(saved.prefs.subjects)?saved.prefs.subjects:[]).slice(),i=l.indexOf(sub);if(i>-1)l.splice(i,1);else l.push(sub);saved.prefs.subjects=l;persist();renderProgress()};ch.appendChild(b)});
+  subs=subs.filter(function(x){return mine.indexOf(x)>-1});
+  if(!subs.length){var em=document.createElement("p");em.className="anote";em.textContent="Tap the subjects you take above and they will appear here with your progress.";box.appendChild(em)}
   var tdone=0,tatt=0,ttot=0;
   subs.forEach(function(sub){
     var o=progressFor(sub,spec);tdone+=o.done;tatt+=o.att;ttot+=o.total;
@@ -1566,12 +1589,12 @@ function renderProgress(){
   });
   aq("psum").textContent=tdone+" of "+ttot+" papers done in this specification, "+tatt+" attempts logged in total.";
 }
-function openProgress(){aq("progm").hidden=false;renderProgress();aq("pclose").focus()}
-function closeProgress(){aq("progm").hidden=true;aq("progbtn").focus()}
+function lockSync(){var any=false;document.querySelectorAll(".amodal").forEach(function(m){if(!m.hidden)any=true});document.body.classList.toggle("modal-open",any)}
+function openProgress(){aq("progm").hidden=false;lockSync();renderProgress();aq("pclose").focus()}
+function closeProgress(){aq("progm").hidden=true;lockSync();aq("progbtn").focus()}
 function progInit(){
   aq("progbtn").onclick=openProgress;aq("pclose").onclick=closeProgress;
   aq("pspec").onchange=renderProgress;
-  aq("pcount").onchange=function(){saved.prefs.counted=this.value;recountAll();persist();render();renderProgress()};
   document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!aq("progm").hidden)closeProgress()});
   aq("progm").addEventListener("click",function(e){if(e.target===aq("progm"))closeProgress()});
 }
