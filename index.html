@@ -24,8 +24,7 @@ body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 system-ui,-a
 h1{font-size:22px;margin:4px 0 2px}
 .sub{color:var(--muted);font-size:13px;margin:0 0 12px}
 .note{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px;padding:10px 12px;font-size:13px;color:var(--muted);margin-bottom:14px}
-.tabs,.plabel{font:600 13px var(--sans);margin-top:4px}
-.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:10px}
+.tabs,.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:10px}
 button,select,input{font:inherit;color:inherit}
 .tab,.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 14px;cursor:pointer;white-space:nowrap}
 .tab.on,.chip.on{background:var(--accent);color:var(--accent-t);border-color:var(--accent)}
@@ -185,10 +184,18 @@ select{flex:1;padding:9px;border:1px solid var(--line);border-radius:10px;backgr
 
 /* ===== sign-in ===== */
 .abox.wide{max-width:600px;max-height:88vh;max-height:88dvh;overflow:auto;-webkit-overflow-scrolling:touch}
-.chips{display:flex;flex-wrap:wrap;gap:6px}.chip{padding:6px 12px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--text);font:600 13px var(--sans);cursor:pointer}.chip[aria-pressed=true]{background:linear-gradient(135deg,var(--accent),var(--caramel));color:var(--accent-t);border-color:transparent}
-.info{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--muted);font:700 13px var(--serif);font-style:italic;cursor:pointer;padding:0}
-.infotip{flex-basis:100%;font-size:12.5px;color:var(--muted);background:var(--bg);border:1px dashed var(--line);border-radius:10px;padding:8px 10px}
-.pick{font-size:12px;display:flex;align-items:center;gap:4px;cursor:pointer}.pickon{color:var(--ok);font-weight:700}
+.vc-plabel{font:600 13px var(--sans);margin-top:4px}
+.vc-chips{display:flex;flex-wrap:wrap;gap:6px}
+.vc-chip{padding:6px 12px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--text);font:600 13px var(--sans);cursor:pointer}
+.vc-chip[aria-pressed=true]{background:var(--caramel);border-color:var(--caramel);color:#2b1b12}
+.vc-info{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;flex:none;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--muted);font:italic 700 13px/1 var(--serif);cursor:pointer;padding:0}
+.vc-tip{flex-basis:100%;font-size:12.5px;color:var(--muted);background:var(--bg);border:1px dashed var(--line);border-radius:10px;padding:8px 10px}
+.vc-tip[hidden]{display:none}
+.vc-pick{appearance:none;-webkit-appearance:none;width:18px;height:18px;margin:0 0 0 auto;flex:none;border:1.5px solid var(--line);border-radius:5px;background:var(--bg);cursor:pointer;display:inline-grid;place-items:center}
+.vc-pick:checked{background:var(--ok);border-color:var(--ok)}
+.vc-pick:checked::after{content:"";width:5px;height:9px;border:solid #fff;border-width:0 2px 2px 0;transform:translateY(-1px) rotate(45deg)}
+.vc-pick:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.vc-hnote{font-size:12px;color:var(--muted);margin-top:6px}
 .prow2{display:flex;gap:10px;flex-wrap:wrap}.prow2 label{flex:1;min-width:180px}
 .abox select{padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text);font:14px var(--sans)}
 .psub{border:1px solid var(--line);border-radius:14px;padding:12px;background:var(--bg);display:flex;flex-direction:column;gap:6px}
@@ -410,7 +417,7 @@ input[type=search]:focus,select:focus{border-color:var(--accent);outline:none;bo
     <p class="asub" id="psum"></p>
     <div class="prow2"><label>Specification<select id="pspec"><option value="current">Current (2019 onwards)</option><option value="legacy">Legacy (2014 to 2018)</option><option value="older">Older (2001 to 2013)</option></select></label>
     </div>
-    <div class="plabel">Subjects I take</div><div class="chips" id="pchips"></div>
+    <div class="vc-plabel">Subjects I take</div><div class="vc-chips" id="pchips"></div>
     <div id="plist"></div>
     <div class="prow2"><button class="btn" id="databtn" type="button">Save or restore my data</button></div>
     <p class="anote">AS and A2 counts use the units that make up each qualification. Targets are your own and are only stored with your progress.</p>
@@ -1182,21 +1189,21 @@ function card(p){
   top.appendChild(l);top.appendChild(s);d.appendChild(top);
   var a=document.createElement("div");a.className="acts";
   if(st.subject!=="History"){a.appendChild(link(p,"QP","Question paper"));a.appendChild(link(p,"MS","Mark scheme"))}
-  var dn=document.createElement("button");dn.className="btn"+(saved.done[p.id]?" on":"");dn.textContent=saved.done[p.id]?"✓ Done":"Mark done";
+  var dn=document.createElement("button");dn.className="btn"+(saved.done[p.id]?" on":"");dn.textContent=saved.done[p.id]?"✓ Done":"Mark done";if(!saved.done[p.id])dn.title="Mark done to log your marks";
   dn.onclick=function(){saved.done[p.id]=!saved.done[p.id];if(!saved.done[p.id])delete saved.done[p.id];persist();render()};
   a.appendChild(dn);d.appendChild(a);
   if(st.subject==="History")d.appendChild(hisBlock(p));
   var mn=missingNote(p);if(mn){var nl=document.createElement("div");nl.className="nolink";nl.textContent=mn;d.appendChild(nl)}
-  if(!saved.done[p.id]){var hint=document.createElement("div");hint.className="acount";hint.textContent="Press Mark done to log your marks for this paper.";d.appendChild(hint);return d}
-  var sr=document.createElement("div");sr.className="score";
+  if(!saved.done[p.id])return d;
+  var sr=document.createElement("form");sr.className="score";sr.noValidate=true;sr.setAttribute("autocomplete","off");
   var lb=document.createElement("span");lb.className="lbl";lb.textContent="Your marks";
-  var inp=document.createElement("input");inp.type="number";inp.min="0";inp.step="1";inp.inputMode="numeric";inp.placeholder="Mark";
+  var inp=document.createElement("input");inp.type="number";inp.min="0";inp.step="1";inp.inputMode="decimal";inp.enterKeyHint="done";inp.placeholder="Mark";
   inp.setAttribute("aria-label","Marks you scored in a new attempt on this paper");
   var cap=mk||200;inp.max=String(cap);
   var of=document.createElement("span");of.className="of";of.textContent=mk?"/ "+mk:"";
   var dt=document.createElement("input");dt.type="date";dt.className="adate";dt.value=dayStr(Date.now());dt.max=dayStr(Date.now());
   dt.setAttribute("aria-label","Date of this attempt");
-  var ad=document.createElement("button");ad.type="button";ad.className="btn";ad.textContent="Add attempt";
+  var ad=document.createElement("button");ad.type="submit";ad.className="btn";ad.textContent="Add attempt";
   var em=document.createElement("span");em.className="aerr";em.setAttribute("role","alert");
   var go=function(){
     var r=inp.value.trim();
@@ -1207,9 +1214,9 @@ function card(p){
     if(!addAttempt(p.id,v,dayTs(dt.value)))return em.textContent="You have reached 200 attempts on this paper.";
     render();
   };
-  ad.onclick=go;inp.onkeydown=function(e){if(e.key==="Enter")go()};inp.oninput=function(){em.textContent=""};
-  var ib=document.createElement("button");ib.type="button";ib.className="info";ib.textContent="i";ib.setAttribute("aria-label","About attempts");ib.setAttribute("aria-expanded","false");
-  var tip=document.createElement("div");tip.className="infotip";tip.hidden=true;tip.textContent="You can add as many attempts as you like on the same paper. Each one is kept in the history, and you choose which attempt counts for your grades (the highest by default).";
+  sr.onsubmit=function(e){e.preventDefault();go()};dt.onkeydown=function(e){if(e.key==="Enter"){e.preventDefault();go()}};inp.oninput=function(){em.textContent=""};
+  var ib=document.createElement("button");ib.type="button";ib.className="vc-info";ib.textContent="i";ib.setAttribute("aria-label","About attempts");ib.setAttribute("aria-expanded","false");
+  var tip=document.createElement("div");tip.className="vc-tip";tip.hidden=true;tip.textContent="You can add as many attempts as you like on the same paper. Each one is kept in the history, and you choose which attempt counts for your grades (the highest by default).";
   ib.onclick=function(){tip.hidden=!tip.hidden;ib.setAttribute("aria-expanded",tip.hidden?"false":"true")};
   sr.appendChild(lb);sr.appendChild(inp);sr.appendChild(of);sr.appendChild(dt);sr.appendChild(ad);sr.appendChild(ib);sr.appendChild(em);sr.appendChild(tip);
   d.appendChild(sr);
@@ -1229,13 +1236,15 @@ function card(p){
       S.list.slice().reverse().forEach(function(x){
         var li=document.createElement("li");
         var tx=document.createElement("span");tx.textContent=new Date(x.ts).toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"})+"  ·  "+x.mark+(mk?" / "+mk:"")+(markText(p,x.mark)?"  ·  "+markText(p,x.mark):"");
-        var pk=document.createElement("label");pk.className="pick";var rb=document.createElement("input");rb.type="radio";rb.name="pick-"+p.id;rb.checked=saved.pick[p.id]?saved.pick[p.id]===x.id:(x.id===bestId);
-        rb.onchange=function(){setPick(p.id,x.id);render()};pk.appendChild(rb);pk.appendChild(document.createTextNode(rb.checked?"Counts":"Count this"));if(rb.checked)pk.classList.add("pickon");
+        var rb=document.createElement("input");rb.type="radio";rb.className="vc-pick";rb.name="pick-"+p.id;rb.checked=saved.pick[p.id]?saved.pick[p.id]===x.id:(x.id===bestId);
+        rb.title=rb.checked?"This attempt counts for grades":"Count this attempt for grades";rb.setAttribute("aria-label","Count the attempt of "+x.mark+" marks for grades");
+        rb.onchange=function(){setPick(p.id,x.id);render()};
         var db=document.createElement("button");db.type="button";db.className="btn adel";db.textContent="Delete";
         db.setAttribute("aria-label","Delete the attempt of "+x.mark+" marks");
         db.onclick=function(){delAttempt(p.id,x.id);render()};
-        li.appendChild(tx);li.appendChild(pk);li.appendChild(db);hl.appendChild(li);
+        li.appendChild(tx);li.appendChild(rb);li.appendChild(db);hl.appendChild(li);
       });
+      var hn=document.createElement("div");hn.className="vc-hnote";hn.textContent="Tick the box of the attempt you want counted for grades. The highest is used unless you choose another.";d.appendChild(hn);
       d.appendChild(hl);
     }
   }
@@ -1559,7 +1568,7 @@ function bar(d,t,cls){var w=t?Math.round(d/t*100):0;return '<div class="pbar '+(
 function renderProgress(){
   var spec=aq("pspec").value,subs=Object.keys(spec==="legacy"?LEGACY:spec==="older"?OLDER:SUBJECTS),box=aq("plist");
   box.innerHTML="";var mine=Array.isArray(saved.prefs.subjects)?saved.prefs.subjects:[],ch=aq("pchips");ch.innerHTML="";
-  subs.forEach(function(sub){var b=document.createElement("button");b.type="button";b.className="chip";b.textContent=sub;var on=mine.indexOf(sub)>-1;b.setAttribute("aria-pressed",on?"true":"false");
+  subs.forEach(function(sub){var b=document.createElement("button");b.type="button";b.className="vc-chip";b.textContent=sub;var on=mine.indexOf(sub)>-1;b.setAttribute("aria-pressed",on?"true":"false");
     b.onclick=function(){var l=(Array.isArray(saved.prefs.subjects)?saved.prefs.subjects:[]).slice(),i=l.indexOf(sub);if(i>-1)l.splice(i,1);else l.push(sub);saved.prefs.subjects=l;persist();renderProgress()};ch.appendChild(b)});
   subs=subs.filter(function(x){return mine.indexOf(x)>-1});
   if(!subs.length){var em=document.createElement("p");em.className="anote";em.textContent="Tap the subjects you take above and they will appear here with your progress.";box.appendChild(em)}
