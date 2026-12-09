@@ -244,6 +244,7 @@ body.modal-open{overflow:hidden}
 .abox input{padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text);font:15px var(--sans)}
 .abox input:focus{outline:2px solid var(--accent);outline-offset:1px}
 .amsg{min-height:18px;color:var(--accent);font-size:13px}.amsg.good{color:var(--ok)}
+.sopts{display:flex;flex-direction:column;gap:8px}.sopts .btn{width:100%;text-align:left;padding:10px 12px;white-space:normal}
 .abox [hidden]{display:none!important}
 .anote{margin:0;color:var(--muted);font-size:12px;line-height:1.5}
 .alink{border:0;background:none;color:var(--muted);text-decoration:underline;cursor:pointer;font:13px var(--sans);padding:4px}
@@ -351,6 +352,7 @@ input[type=search]:focus,select:focus{border-color:var(--accent);outline:none;bo
 #acctbtn:hover{background:#b23622;border-color:#b23622}
 #acctbtn.in{background:var(--card);color:var(--text);border-color:var(--line);font-weight:500}
 #progbtn{font-weight:600}
+.aboutn{font-size:13px;color:var(--muted)}.aboutn summary{cursor:pointer;font-weight:600;color:var(--text)}.aboutn p{margin:8px 0}
 .plabel2{font:600 13px var(--sans);margin-top:4px}
 .ubnd{display:grid;grid-template-columns:repeat(auto-fit,minmax(64px,1fr));gap:8px}.ubnd label{font:600 12px var(--sans);gap:3px}.ubnd input{padding:8px;text-align:center;width:100%;box-sizing:border-box}
 .ures{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--bg);font-size:15px;line-height:1.5;min-height:48px}.ures b{font-family:var(--serif);font-size:30px}
@@ -456,7 +458,18 @@ input[type=search]:focus,select:focus{border-color:var(--accent);outline:none;bo
     <p class="anote" id="usrc"></p>
     <div class="ures" id="ures" role="status" aria-live="polite"></div>
     <button class="btn" id="ureset" type="button">Reset boundaries</button>
+    <details class="aboutn"><summary>How accurate are the numbers on this site?</summary>
+      <p><b>Official (from Pearson).</b> Maximum raw marks and UMS for each unit; which units make up each AS and A level; the grade boundaries for January 2025 (current specification), which I checked against Pearson's published January 2025 boundaries; the A* rule (an overall A plus at least 90% of the A2 UMS).</p>
+      <p><b>Estimated.</b> UMS and series grades for every other series. They reuse the January 2025 (current) or October 2018 (legacy) boundaries, and real boundaries move a little each series, so these can be a few UMS out. The pages say "(est.)" when this applies. Law and ICT boundaries come from a single series each. The straight-line conversion between boundaries is the standard method, but Pearson does not publish the formula, so treat it as a close guide, not a certificate.</p>
+      <p><b>The site's own opinion.</b> Difficulty ratings are my estimates from boundary history, not Pearson's.</p>
+      <p><b>Not calculated.</b> Legacy Further Pure Maths and Geography (boundaries not loaded), papers from 2009 to 2013, and Computer Science (not examined yet).</p>
+      <p>For an exact result for any series, type that series' published boundaries into the boxes above.</p></details>
     <p class="anote">Boundaries change a little every series. Pearson publishes each series' boundaries on its website: type those into the boxes above for an exact UMS for that series. Only the January 2025 (current) and October 2018 (legacy) boundaries here are official; everything else on the site is an estimate from them.</p>
+  </div>
+</div>
+<div class="amodal" id="syncm" hidden>
+  <div class="abox" role="dialog" aria-modal="true" aria-labelledby="stitle">
+    <h2 id="stitle"></h2><p class="asub" id="stext"></p><div class="sopts" id="sopts"></div>
   </div>
 </div>
 <div class="savestat" id="savestat" role="status" aria-live="polite" hidden></div>
@@ -467,6 +480,7 @@ input[type=search]:focus,select:focus{border-color:var(--accent);outline:none;bo
     <p class="asub" id="dstat"></p>
     <button class="btn" id="dexport" type="button">Export my progress (.json)</button>
     <button class="btn" id="dimport" type="button">Import from a file</button>
+    <button class="btn" id="dback" type="button" hidden>Restore the copy kept from before I signed in</button>
     <input type="file" id="dfile" accept="application/json,.json" hidden>
     <div id="dimp" hidden></div>
     <div class="amsg" id="dmsg" role="status"></div>
@@ -758,6 +772,7 @@ function bestOf(options,byUnit){
   });
   return res||{miss:near?near.miss:[]};
 }
+function hasBnd(){var B=st.spec==='legacy'?BND_LEG:BND_CUR;return (cur()[st.subject]||[]).some(function(u){return B[u[0]]})}
 function srcLabel(y){
   if(st.subject==="ICT")return "June 2026";
   if(st.subject==="Law")return y<=2018?"October 2019":"June 2026";
@@ -767,6 +782,7 @@ function tipHTML(){
   if(NEW[st.subject])return "<b>No grades yet.</b> Computer Science has not been examined yet (first exams: IAS May/June 2027, IAL May/June 2028), so there are no grade boundaries to work from.";
   if(st.spec==="older")return "<b>No grades for these papers.</b> UMS and series grades are not calculated for the 2009 to 2013 papers, because I have not loaded their grade boundaries.";
   var q=qualFor();if(!q)return "";
+  if(!q.linear&&!hasBnd())return "<b>No grades for these papers.</b> I have not loaded the grade boundaries for this subject in this specification, so UMS and series grades are not calculated. Your marks are still saved.";
   var out="<b>Units needed</b><br>"+q.req;
   if(q.linear){
     var L=st.spec==="legacy"?LAW_LEG:LAW_CUR;
@@ -778,7 +794,7 @@ function tipHTML(){
   var asM=mx(q.AS[0]),alM=mx(q.AL[0]);
   var a2=q.AL[0].filter(function(n){return q.A2.indexOf(n)>-1}),a2M=mx(a2);
   out+="<br><br><b>AS grade ("+asM+" UMS in total)</b><br>"+th(asM)+"<br>Below "+Math.round(asM*.4)+" is a U.";
-  out+="<br><br><b>A level grade ("+alM+" UMS in total)</b><br>"+th(alM)+"<br>A* needs an A overall and at least "+Math.round(a2M*.9)+" of "+a2M+" UMS across the A2 units.<br>Below "+Math.round(alM*.4)+" is a U.";
+  out+="<br><br><b>A level grade ("+alM+" UMS in total)</b><br>"+th(alM)+"<br>A* needs an A overall and at least "+Math.round(a2M*.9)+" of "+a2M+" UMS across the A2 units (Pearson\u2019s published rule).<br>Below "+Math.round(alM*.4)+" is a U.";
   return out;
 }
 function infoEl(extra){
@@ -790,6 +806,7 @@ function infoEl(extra){
 function infoHTML(){return "<span class=\"ibtn\" tabindex=\"0\" aria-label=\"What you need for each grade\">i<span class=\"tip\">"+TIP+"</span></span>"}
 function seriesInfo(y,s){
   var q=qualFor();if(!q)return {html:"",graded:false};
+  if(!q.linear&&!hasBnd())return {html:"",graded:false};
   var byUnit={},entered=0;
   allPapers().forEach(function(p){if(p.year===y&&p.session===s){byUnit[p.unit]=p;if(saved.done[p.id]&&saved.score[p.id]!=null)entered++}});
   if(!entered)return {html:"",graded:false};
@@ -1442,49 +1459,164 @@ function aErr(e){
   if(/expired|invalid.*(token|jwt)|jwt/.test(m))return "That link has expired. Ask for a new one.";
   return "Something went wrong ("+(e.status||"offline")+"). Try again.";
 }
-/* progress in the cloud */
-function normP(o){o=o||{};o.v=2;o.pick=o.pick||{};o.done=o.done||{};o.saved=o.saved||{};o.score=o.score||{};o.attempts=o.attempts||{};o.targets=o.targets||{};return o}
-function mergeProgress(cloud,local){return mergeStores(cleanStore(cloud),cleanStore(local),"mine")}
-function cloudGet(){
-  return aToken().then(function(t){return aRaw("/rest/v1/progress?select=data,updated_at&limit=1",{headers:aHead(t)})}).then(function(a){return a&&a[0]?a[0]:null});
+/* ===== cloud sync: one row per paper + one settings row, three-way merge ===== */
+var syncing=null,syncAgain=false,syncMsg="",SY={base:null};
+function syKey(){return "pp-sync-"+sess.uid}
+function syLoad(){SY.base=null;try{var o=JSON.parse(localStorage.getItem(syKey())||"null");if(o&&o.v===1&&bareObj(o.p))SY.base=o}catch(e){}}
+function sySave(){try{localStorage.setItem(syKey(),JSON.stringify(SY.base))}catch(e){}}
+function pState(st,id){
+  var a=(st.attempts[id]||[]).slice().sort(function(x,y){return x.ts-y.ts||(x.id<y.id?-1:1)}),d=!!st.done[id],v=!!st.saved[id];
+  if(!d&&!v&&!a.length)return null;
+  return {done:d,saved:v,attempts:a,pick:st.pick[id]||null};
 }
-function cloudPut(){
-  return aToken().then(function(t){var h=aHead(t);h["Prefer"]="resolution=merge-duplicates,return=minimal";
-    return aRaw("/rest/v1/progress?on_conflict=user_id",{method:"POST",headers:h,body:JSON.stringify({user_id:sess.uid,data:saved,updated_at:new Date().toISOString()})})});
+function pHash(x){return x?JSON.stringify([x.done?1:0,x.saved?1:0,x.attempts.map(function(a){return [a.id,a.mark,a.ts]}),x.pick||""]):""}
+function pSet(st,id,x){
+  delete st.done[id];delete st.saved[id];delete st.attempts[id];delete st.pick[id];delete st.score[id];
+  if(!x)return;
+  if(x.done)st.done[id]=true;if(x.saved)st.saved[id]=true;
+  if(x.attempts.length)st.attempts[id]=x.attempts.map(function(a){return {id:a.id,mark:a.mark,ts:a.ts}});
+  if(x.pick)st.pick[id]=x.pick;
 }
-function setSync(s){syncState=s;aMenu()}
+function pMerge(l,c){
+  var have={},list=[];
+  l.attempts.concat(c.attempts).forEach(function(a){var k=attKey(a);if(!have[k]&&list.length<200){have[k]=1;list.push(a)}});
+  var pick=(l.pick&&list.some(function(a){return a.id===l.pick}))?l.pick:((c.pick&&list.some(function(a){return a.id===c.pick}))?c.pick:null);
+  return {done:l.done||c.done,saved:l.saved||c.saved,attempts:list,pick:pick};
+}
+function rowsToStore(rows){
+  var o={done:{},saved:{},attempts:{},pick:{}};
+  (rows||[]).forEach(function(r){
+    if(!bareObj(r)||!okId(r.paper_id))return;
+    if(r.done===true)o.done[r.paper_id]=true;if(r.saved===true)o.saved[r.paper_id]=true;
+    if(Array.isArray(r.attempts)&&r.attempts.length)o.attempts[r.paper_id]=r.attempts;
+    if(typeof r.pick==="string"&&r.pick)o.pick[r.paper_id]=r.pick;
+  });
+  return cleanStore(o);
+}
+function setsOf(st){return {targets:st.targets||{},subjects:(st.prefs&&st.prefs.subjects)||[]}}
+function setsClean(d){var c=cleanStore({targets:bareObj(d)?d.targets:null,prefs:{subjects:bareObj(d)?d.subjects:null}});return setsOf(c)}
+function setsHash(x){var t={};Object.keys(x.targets).sort().forEach(function(k){t[k]=x.targets[k]});return JSON.stringify([t,x.subjects.slice().sort()])}
+function setsMerge(l,c){var t={},u=l.subjects.slice(),k;for(k in c.targets)t[k]=c.targets[k];for(k in l.targets)t[k]=l.targets[k];c.subjects.forEach(function(x){if(u.indexOf(x)<0)u.push(x)});return {targets:t,subjects:u}}
+function paperIds(st){var m={};["done","saved","attempts"].forEach(function(f){Object.keys(st[f]).forEach(function(k){m[k]=1})});return Object.keys(m)}
+function cloudRows(tok){
+  var out=[];
+  function page(off){return aRaw("/rest/v1/paper_progress?select=paper_id,done,saved,attempts,pick&order=paper_id&limit=1000&offset="+off,{headers:aHead(tok)}).then(function(a){a=a||[];out=out.concat(a);return a.length===1000?page(off+1000):out})}
+  return page(0);
+}
+function cloudSets(tok){return aRaw("/rest/v1/user_settings?select=data&limit=1",{headers:aHead(tok)}).then(function(a){return a&&a[0]?a[0].data:null})}
+function cloudWrite(tok,upserts,dels,sets){
+  var h=aHead(tok),jobs=[];
+  for(var i=0;i<upserts.length;i+=100){
+    var hh=aHead(tok);hh["Prefer"]="resolution=merge-duplicates,return=minimal";
+    jobs.push(aRaw("/rest/v1/paper_progress?on_conflict=user_id,paper_id",{method:"POST",headers:hh,body:JSON.stringify(upserts.slice(i,i+100))}));
+  }
+  for(var j=0;j<dels.length;j+=50){
+    var hd=aHead(tok);hd["Prefer"]="return=minimal";
+    jobs.push(aRaw("/rest/v1/paper_progress?paper_id=in.("+dels.slice(j,j+50).join(",")+")",{method:"DELETE",headers:hd}));
+  }
+  if(sets){var hs=aHead(tok);hs["Prefer"]="resolution=merge-duplicates,return=minimal";
+    jobs.push(aRaw("/rest/v1/user_settings?on_conflict=user_id",{method:"POST",headers:hs,body:JSON.stringify({user_id:sess.uid,data:sets})}))}
+  return Promise.all(jobs);
+}
+function syBackup(st){try{localStorage.setItem("pp-guest-backup",JSON.stringify(st))}catch(e){}}
+function askSync(title,text,opts){
+  return new Promise(function(res){
+    aq("stitle").textContent=title;aq("stext").textContent=text;var box=aq("sopts");box.innerHTML="";
+    opts.forEach(function(o){var b=document.createElement("button");b.type="button";b.className="btn"+(o.on?" on":"");b.textContent=o.label;
+      b.onclick=function(){if(o.confirm&&!window.confirm(o.confirm))return;aq("syncm").hidden=true;lockSync();res(o.mode)};box.appendChild(b)});
+    aq("syncm").hidden=false;lockSync();box.firstChild.focus();
+  });
+}
+function askMigrate(nl,nc,nd){
+  if(nc===0)return askSync("Add this device's progress to your account?","This browser already has progress on "+nl+(nl===1?" paper":" papers")+". Add it to your account so it is saved and available on all your devices?",
+    [{label:"Add it to my account",mode:"merge",on:true},{label:"Not now: start my account empty (a copy of this device's progress is kept)",mode:"fresh"},{label:"Decide later",mode:"later"}]);
+  return askSync("Your progress differs","This browser has progress on "+nl+(nl===1?" paper":" papers")+" and your account has "+nc+". "+nd+(nd===1?" paper differs":" papers differ")+" between them. Merging keeps every attempt from both and removes nothing.",
+    [{label:"Merge both (recommended)",mode:"merge",on:true},{label:"Use my account's progress (a copy of this device's is kept)",mode:"account"},
+     {label:"Use this device's progress and replace my account's",mode:"device",confirm:"This replaces the progress saved in your account with what is in this browser. Continue?"},{label:"Decide later",mode:"later"}]);
+}
+function syncCore(tok,rows,setRow){
+  var local=cleanStore(saved),cloud=rowsToStore(rows),cs=setRow?setsClean(setRow):{targets:{},subjects:[]},ls=setsOf(local);
+  var first=!SY.base,ids={};paperIds(local).concat(paperIds(cloud)).forEach(function(k){ids[k]=1});
+  var nl=paperIds(local).length,nc=paperIds(cloud).length,nd=0;
+  Object.keys(ids).forEach(function(k){if(pHash(pState(local,k))!==pHash(pState(cloud,k)))nd++});
+  var pre=Promise.resolve("auto");
+  if(first&&nl&&(nc===0||nd))pre=askMigrate(nl,nc,nd);
+  return pre.then(function(mode){
+    if(mode==="later")return {later:true};
+    var base=SY.base||{v:1,p:{},s:null},nb={v:1,p:{},s:null},m=cleanStore(local),push=[],del=[],took=0,mergedN=0;
+    if(mode==="fresh"||mode==="account")syBackup(local);
+    if(mode==="fresh"){m=cleanStore(null);Object.keys(ids).forEach(function(k){if(pState(cloud,k))del.push(k)});}
+    Object.keys(ids).forEach(function(k){
+      var l=pState(local,k),c=pState(cloud,k),hl=pHash(l),hc=pHash(c),hb=base.p[k];
+      if(mode==="fresh")return;
+      if(mode==="account"){pSet(m,k,c);if(hl!==hc)took++;return}
+      if(mode==="device"){if(l){if(hl!==hc)push.push(k)}else if(c)del.push(k);return}
+      if(hl===hc)return;
+      if(hb!==undefined&&hb===hc){if(l)push.push(k);else del.push(k);return}
+      if(hb!==undefined&&hb===hl){pSet(m,k,c);took++;return}
+      if(!c){push.push(k);return}
+      if(!l){pSet(m,k,c);took++;return}
+      var mg=pMerge(l,c);pSet(m,k,mg);mergedN++;if(pHash(mg)!==hc)push.push(k);
+    });
+    // settings, same three-way rule
+    var fs=ls,hl2=setsHash(ls),hc2=setsHash(cs),hb2=base.s,pushSets=false,setsMerged=false;
+    if(mode==="fresh"){fs={targets:{},subjects:[]};pushSets=!!setRow&&hc2!==setsHash(fs)}
+    else if(mode==="account"){fs=cs}
+    else if(mode==="device"){pushSets=hl2!==hc2}
+    else if(hl2!==hc2){
+      if(hb2!=null&&hb2===hc2)pushSets=true;
+      else if(hb2!=null&&hb2===hl2)fs=cs;
+      else if(!setRow)pushSets=true;
+      else{fs=setsMerge(ls,cs);setsMerged=setsHash(fs)!==hl2&&hl2!==setsHash({targets:{},subjects:[]});pushSets=setsHash(fs)!==hc2}
+    }
+    m.targets=fs.targets;if(fs.subjects.length)m.prefs.subjects=fs.subjects;else delete m.prefs.subjects;
+    // apply locally first (nothing in between can be lost: this is synchronous)
+    var changed=took||mergedN||mode==="fresh"||setsHash(fs)!==hl2;
+    if(changed){m=cleanStore(m);m._t=Date.now();saved=m;localSave();try{render()}catch(e){}}
+    var fin=cleanStore(saved),ups=push.map(function(k){var x=pState(fin,k);return {user_id:sess.uid,paper_id:k,done:x.done,saved:x.saved,attempts:x.attempts,pick:x.pick}});
+    Object.keys(ids).forEach(function(k){nb.p[k]=pHash(pState(fin,k))});
+    nb.s=setsHash(setsOf(fin));
+    return cloudWrite(tok,ups,del,pushSets?setsOf(fin):null).then(function(){
+      SY.base=nb;sySave();
+      return {took:took,merged:mergedN,sets:setsMerged,pushed:ups.length+del.length};
+    });
+  });
+}
+function setSync(s,msg){syncState=s;if(msg!==undefined)syncMsg=msg;aMenu()}
+function syncNow(){
+  if(!sess)return Promise.resolve({ok:true});
+  if(syncing){syncAgain=true;return syncing}
+  setSync("saving");
+  var p=aToken().then(function(tok){return Promise.all([cloudRows(tok),cloudSets(tok)]).then(function(r){return syncCore(tok,r[0],r[1])})}).then(function(r){
+    if(r.later){setSync("saved","Not synced yet. You chose to decide later.");return {ok:true}}
+    var note="";
+    if(r.merged)note="Merged changes to "+r.merged+(r.merged===1?" paper":" papers")+" made on two devices. Nothing was removed.";
+    else if(r.took)note="Updated "+r.took+(r.took===1?" paper":" papers")+" from your account.";
+    setSync("saved",note);if(note)showSave(true,note);
+    return {ok:true};
+  }).catch(function(e){
+    if(e&&(e.status===401||e.status===403)&&sess){aDrop();return {ok:false,err:e}}
+    setSync("error","");return {ok:false,err:e};
+  }).then(function(r){syncing=null;if(syncAgain){syncAgain=false;queueUp()}return r});
+  syncing=p;return p;
+}
 function queueUp(){
   if(!sess)return;clearTimeout(upT);
-  upT=setTimeout(function(){if(!sess)return;setSync("saving");cloudPut().then(function(){setSync("saved")}).catch(function(e){if(e&&(e.status===401||e.status===400))aDrop();else setSync("error")})},1500);
+  upT=setTimeout(function(){if(sess)syncNow()},1500);
 }
-function afterSignIn(){
-  return cloudGet().then(function(row){
-    var mk="pp-merged-"+sess.uid,merged=false;try{merged=localStorage.getItem(mk)==="1"}catch(e){}
-    if(row&&row.data){
-      var cl=row.data;
-      if(!merged)saved=mergeProgress(cl,saved);else if((cl._t||0)>(saved._t||0))saved=cleanStore(cl);
-    }
-    normP(saved);saved._t=Date.now();localSave();try{localStorage.setItem(mk,"1")}catch(e){}
-    try{render()}catch(e){}
-    return cloudPut();
-  }).then(function(){setSync("saved")});
-}
-function syncDown(){
-  if(!sess)return Promise.resolve();
-  return cloudGet().then(function(row){
-    if(row&&row.data&&(row.data._t||0)>(saved._t||0)){saved=cleanStore(row.data);localSave();try{render()}catch(e){}}
-    setSync("saved");
-  }).catch(function(e){if(e&&(e.status===401||e.status===400))aDrop();else setSync("error")});
-}
+function afterSignIn(){syLoad();return syncNow()}
+function syncDown(){return syncNow()}
 function aOut(){
   aq("amenu").hidden=true;
   var done=function(){
     try{aRaw("/auth/v1/logout",{method:"POST",headers:aHead(sess&&sess.access_token)}).catch(function(){})}catch(e){}
-    var uid=sess&&sess.uid;sess=null;try{localStorage.removeItem("pp-sess")}catch(e){}
+    try{localStorage.removeItem(syKey())}catch(e){}
+    sess=null;try{localStorage.removeItem("pp-sess")}catch(e){}SY.base=null;syncMsg="";
     saved=cleanStore(null);localSave();try{render()}catch(e){}
     aAcct();if(AUTH.required)openAuth("in");
   };
-  cloudPut().then(done).catch(function(){syncState="error";aq("amenu").hidden=false;aMenu("Couldn't save your latest changes, so you are still signed in. Try again when you are online.")});
+  clearTimeout(upT);
+  syncNow().then(function(r){if(r.ok)done();else{aq("amenu").hidden=false;aMenu("Couldn't save your latest changes, so you are still signed in. Try again when you are online.")}});
 }
 /* the window and the button */
 var recTok=null,recRef="",pendEmail="";
@@ -1543,10 +1675,10 @@ function aHashFlow(){
 function aAcct(){aq("acctbtn").textContent=sess?sess.name:"Sign in to sync";aq("acctbtn").className="btn"+(sess?" in":"");aMenu()}
 function aMenu(extra){
   var m=aq("amenu");if(!sess){m.innerHTML="";return}
-  var st=extra||(syncState==="saving"?"Saving your progress…":syncState==="error"?"Offline. Changes will sync when you are back online.":"Your progress is saved to your account.");
+  var st=extra||(syncState==="saving"?"Syncing your progress…":syncState==="error"?"Offline. Changes will sync when you are back online.":(syncMsg||"Your progress is saved to your account."));
   m.innerHTML='<div>Signed in as <b></b></div><div class="st"></div><button class="btn" id="async" type="button">Sync now</button><button class="btn" id="aout" type="button">Sign out</button>';
   m.getElementsByTagName("b")[0].textContent=sess.name;m.querySelector(".st").textContent=st;
-  aq("async").onclick=function(){setSync("saving");cloudPut().then(function(){return syncDown()}).catch(function(){setSync("error")})};
+  aq("async").onclick=function(){syncNow()};
   aq("aout").onclick=aOut;
 }
 function aInit(){
@@ -1563,10 +1695,12 @@ function aInit(){
   ["au","ap","ap2"].forEach(function(id){aq(id).onkeydown=function(e){if(e.key==="Enter")aSubmit()}});
   document.addEventListener("keydown",function(e){if(e.key==="Escape")closeAuth()});
   try{var r=localStorage.getItem("pp-sess");if(r)sess=JSON.parse(r)}catch(e){}
+  if(sess&&sess.uid)syLoad();else sess=null;
   aAcct();
   if(aHashFlow()){}else if(sess)syncDown();else if(AUTH.required)openAuth("in");
   document.addEventListener("visibilitychange",function(){if(!document.hidden)syncDown()});
   window.addEventListener("online",function(){queueUp();syncDown()});
+  setInterval(function(){if(sess&&!document.hidden)syncNow()},90000);
 }
 aInit();
 
@@ -1576,7 +1710,7 @@ function dStat(){
   var n=function(o){return Object.keys(o).length},na=0;Object.keys(saved.attempts).forEach(function(k){na+=saved.attempts[k].length});
   aq("dstat").textContent=STORE_OK?("Stored in this browser: "+n(saved.done)+" done, "+n(saved.saved)+" saved, "+na+" attempts."):"Your browser is blocking storage, so nothing can be kept after you close this tab. Export a copy to keep it.";
 }
-function openData(){aq("datam").hidden=false;lockSync();aq("dimp").hidden=true;aq("dimp").innerHTML="";dMsg("");dStat();aq("dexport").focus()}
+function openData(){var hasB=false;try{hasB=!!localStorage.getItem("pp-guest-backup")}catch(e){}aq("dback").hidden=!hasB;aq("datam").hidden=false;lockSync();aq("dimp").hidden=true;aq("dimp").innerHTML="";dMsg("");dStat();aq("dexport").focus()}
 function closeData(){aq("datam").hidden=true;lockSync();aq("databtn").focus()}
 function exportData(){
   try{
@@ -1649,7 +1783,7 @@ function readImport(file){
   fr.readAsText(file);
 }
 function dataInit(){
-  aq("databtn").onclick=openData;aq("dclose").onclick=closeData;
+  aq("databtn").onclick=openData;aq("dback").onclick=function(){try{var j=JSON.parse(localStorage.getItem("pp-guest-backup"));showImport(cleanStore(j))}catch(e){dMsg("Couldn't read the saved copy.",true)}};aq("dclose").onclick=closeData;
   aq("dexport").onclick=exportData;
   aq("dimport").onclick=function(){aq("dfile").value="";aq("dfile").click()};
   aq("dfile").onchange=function(){readImport(this.files&&this.files[0])};
