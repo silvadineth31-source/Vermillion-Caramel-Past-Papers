@@ -243,7 +243,8 @@ body.modal-open{overflow:hidden}
 .abox label{display:flex;flex-direction:column;gap:4px;font:600 13px var(--sans)}
 .abox input{padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text);font:15px var(--sans)}
 .abox input:focus{outline:2px solid var(--accent);outline-offset:1px}
-.amsg{min-height:18px;color:var(--accent);font-size:13px}
+.amsg{min-height:18px;color:var(--accent);font-size:13px}.amsg.good{color:var(--ok)}
+.abox [hidden]{display:none!important}
 .anote{margin:0;color:var(--muted);font-size:12px;line-height:1.5}
 .alink{border:0;background:none;color:var(--muted);text-decoration:underline;cursor:pointer;font:13px var(--sans);padding:4px}
 
@@ -337,10 +338,26 @@ input[type=search]:focus,select:focus{border-color:var(--accent);outline:none;bo
 @media (min-width:1024px){.hero h1{font-size:60px}.hero{padding:36px 0 14px}.feat li{font-size:16px;padding:18px 18px 18px 42px}.feat li::before{top:25px}.pick{font-size:32px}.brand{font-size:22px}}
 @media (max-width:699px){.hero h1{font-size:36px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}.scard:hover,.paper:hover{transform:none}}
+
+/* v4: equal-size boxes, red sign-in */
+#list{align-items:stretch}
+#list .paper{display:flex;flex-direction:column;min-height:250px}
+#list .paper .score,#list .paper .moreatt{margin-top:auto}
+.paper .moreatt{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding-top:6px}.paper .moreatt .alink2{margin-top:0}
+.paper .score+.moreatt{margin-top:0}
+.subjgrid{align-items:stretch}.scard{min-height:120px;justify-content:flex-start}
+@media (min-width:700px){.info .tabs,.info .chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px;overflow:visible}.info .tab,.info .chip{text-align:center;white-space:normal;display:flex;align-items:center;justify-content:center;min-height:44px;padding:8px 10px}}
+#acctbtn{background:#c8402a;border-color:#c8402a;color:#fff;font-weight:700}
+#acctbtn:hover{background:#b23622;border-color:#b23622}
+#acctbtn.in{background:var(--card);color:var(--text);border-color:var(--line);font-weight:500}
+#progbtn{font-weight:600}
+.plabel2{font:600 13px var(--sans);margin-top:4px}
+.ubnd{display:grid;grid-template-columns:repeat(auto-fit,minmax(64px,1fr));gap:8px}.ubnd label{font:600 12px var(--sans);gap:3px}.ubnd input{padding:8px;text-align:center;width:100%;box-sizing:border-box}
+.ures{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--bg);font-size:15px;line-height:1.5;min-height:48px}.ures b{font-family:var(--serif);font-size:30px}
 </style>
 </head>
 <body>
-<div class="acct" id="acct"><button class="btn" id="progbtn" type="button">My progress</button><button class="btn" id="acctbtn" type="button" hidden>Sign in to sync</button><div class="amenu" id="amenu" hidden></div></div>
+<div class="acct" id="acct"><button class="btn" id="progbtn" type="button">My progress</button><button class="btn" id="umsbtn" type="button">UMS calculator</button><button class="btn" id="acctbtn" type="button" hidden>Sign in to sync</button><div class="amenu" id="amenu" hidden></div></div>
 <div class="wrap">
   <section id="home">
     <div class="hero">
@@ -401,12 +418,14 @@ input[type=search]:focus,select:focus{border-color:var(--accent);outline:none;bo
     <h2 id="atitle">Sign in</h2>
     <p class="asub">Keep your progress on every device. You can still use the site without an account.</p>
     <div class="atabs"><button id="tabin" type="button" class="on">Sign in</button><button id="tabup" type="button">Create account</button></div>
-    <label>Username<input id="au" autocomplete="username" maxlength="20" autocapitalize="none" spellcheck="false"></label>
-    <label>Password<input id="ap" type="password" autocomplete="current-password"></label>
+    <label id="auw">Email<input id="au" type="email" autocomplete="email" maxlength="120" autocapitalize="none" spellcheck="false" inputmode="email"></label>
+    <label id="apw"><span id="aplbl">Password</span><input id="ap" type="password" autocomplete="current-password"></label>
+    <button class="alink" id="aforgot" type="button">Forgot your password?</button>
     <label id="ap2w" hidden>Repeat password<input id="ap2" type="password" autocomplete="new-password"></label>
     <div class="amsg" id="amsg" role="alert"></div>
+    <button class="btn" id="aresend" type="button" hidden>Resend the confirmation email</button>
     <button class="btn on" id="asubmit" type="button">Sign in</button>
-    <p class="anote" id="anote">Your username and progress are all we store. There is no email, so there is no password reset: keep your password somewhere safe.</p>
+    <p class="anote" id="anote"></p>
     <button class="alink" id="aguest" type="button">Continue as a guest</button>
   </div>
 </div>
@@ -421,6 +440,23 @@ input[type=search]:focus,select:focus{border-color:var(--accent);outline:none;bo
     <div id="plist"></div>
     <div class="prow2"><button class="btn" id="databtn" type="button">Save or restore my data</button></div>
     <p class="anote">AS and A2 counts use the units that make up each qualification. Targets are your own and are only stored with your progress.</p>
+  </div>
+</div>
+<div class="amodal" id="umsm" hidden>
+  <div class="abox wide" role="dialog" aria-modal="true" aria-labelledby="utitle">
+    <button class="aclose" id="uclose" type="button" aria-label="Close">&times;</button>
+    <h2 id="utitle">UMS calculator</h2>
+    <p class="asub">Turn a raw mark into UMS and a unit grade, using Edexcel's own method: your raw mark is converted by straight lines between the grade boundaries.</p>
+    <div class="prow2"><label>Specification<select id="uspec"><option value="current">Current (2019 onwards)</option><option value="legacy">Legacy (2014 to 2018)</option></select></label>
+    <label>Subject<select id="usub"></select></label></div>
+    <div class="prow2"><label>Unit<select id="uunit"></select></label>
+    <label>Your raw mark<input id="umark" type="number" min="0" step="1" inputmode="decimal" placeholder="Mark"></label></div>
+    <div class="plabel2">Grade boundaries (raw marks)</div>
+    <div class="ubnd" id="ubnd"></div>
+    <p class="anote" id="usrc"></p>
+    <div class="ures" id="ures" role="status" aria-live="polite"></div>
+    <button class="btn" id="ureset" type="button">Reset boundaries</button>
+    <p class="anote">Boundaries change a little every series. Pearson publishes each series' boundaries on its website: type those into the boxes above for an exact UMS for that series. Only the January 2025 (current) and October 2018 (legacy) boundaries here are official; everything else on the site is an estimate from them.</p>
   </div>
 </div>
 <div class="savestat" id="savestat" role="status" aria-live="polite" hidden></div>
@@ -579,7 +615,7 @@ function cleanStore(o){
   return r;
 }
 function pickCount(a,pid){var r=a[0];a.forEach(function(x){if(x.mark>r.mark)r=x});if(pid)a.forEach(function(x){if(x.id===pid)r=x});return r.mark}
-var saved=cleanStore(null),histOpen={};
+var saved=cleanStore(null),histOpen={},moreOpen={};
 try{
   raw=localStorage.getItem(SAVE_KEY);
   if(raw){
@@ -600,7 +636,7 @@ function localSave(){
 function showSave(ok,msg){
   var el=document.getElementById("savestat");if(!el)return;
   el.className="savestat "+(ok?"ok":"bad");el.hidden=false;
-  el.textContent=msg||(ok?"Saved on this device":"Couldn't save. Your browser's storage is full or blocked. Open Your data and export a copy.");
+  el.textContent=msg||(ok?"Saved on this device":"Couldn't save. Your browser's storage is full or blocked. Open My progress, then Save or restore my data, and export a copy.");
   clearTimeout(saveTimer);if(ok)saveTimer=setTimeout(function(){el.hidden=true},1800);
 }
 function persist(){saved._t=Date.now();showSave(localSave());if(typeof queueUp==="function")queueUp()}
@@ -608,6 +644,7 @@ if(loadWarn)showSave(false,loadWarn);
 
 /* ---- attempts ---- */
 function recount(id){var a=saved.attempts[id];if(a&&a.length)saved.score[id]=pickCount(a,saved.pick[id]);else{delete saved.score[id];delete saved.pick[id]}}
+function setSingle(id,mark){var a=saved.attempts[id];if(a&&a.length){a[0].mark=mark;a[0].ts=Date.now()}else saved.attempts[id]=[{id:"a"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),mark:mark,ts:Date.now()}];saved.done[id]=true;recount(id);persist()}
 function recountAll(){saved.score={};Object.keys(saved.attempts).forEach(recount)}
 function setPick(id,aid){var a=saved.attempts[id]||[],hi=a[0];a.forEach(function(x){if(x.mark>hi.mark)hi=x});if(!aid||(hi&&hi.id===aid))delete saved.pick[id];else saved.pick[id]=aid;recount(id);persist()}
 function addAttempt(id,mark,ts){
@@ -635,9 +672,10 @@ function dayTs(v){
   var t=new Date(+m[1],+m[2]-1,+m[3],12,0,0).getTime();
   return isFinite(t)&&t<=Date.now()?t:Date.now();
 }
+function umsOfficial(p){return (p.year===2025&&p.session==="January"&&p.code.indexOf("WIT")!==0)||(p.year===2018&&p.session==="October")}
 function markText(p,v){
   var mk=marksFor(p),b=bnd(p),u=(v!=null)?umsFor(p,v):null;
-  return (mk&&v!=null)?Math.round(v/mk*100)+"%"+(u!=null&&b?" · "+u+"/"+b[1]+" UMS":""):"";
+  return (mk&&v!=null)?Math.round(v/mk*100)+"%"+(u!=null&&b?" · "+u+"/"+b[1]+" UMS"+(umsOfficial(p)?"":" (est.)"):""):"";
 }
 window.addEventListener("storage",function(e){
   if(e.key!==SAVE_KEY||!e.newValue)return;
@@ -1195,31 +1233,57 @@ function card(p){
   if(st.subject==="History")d.appendChild(hisBlock(p));
   var mn=missingNote(p);if(mn){var nl=document.createElement("div");nl.className="nolink";nl.textContent=mn;d.appendChild(nl)}
   if(!saved.done[p.id])return d;
+  var A0=saved.attempts[p.id]||[],multi=A0.length>1||moreOpen[p.id];
+  var cap=mk||200;
   var sr=document.createElement("form");sr.className="score";sr.noValidate=true;sr.setAttribute("autocomplete","off");
   var lb=document.createElement("span");lb.className="lbl";lb.textContent="Your marks";
-  var inp=document.createElement("input");inp.type="number";inp.min="0";inp.step="1";inp.inputMode="decimal";inp.enterKeyHint="done";inp.placeholder="Mark";
-  inp.setAttribute("aria-label","Marks you scored in a new attempt on this paper");
-  var cap=mk||200;inp.max=String(cap);
+  var inp=document.createElement("input");inp.type="number";inp.min="0";inp.step="1";inp.inputMode="decimal";inp.enterKeyHint="done";inp.placeholder="Mark";inp.max=String(cap);
   var of=document.createElement("span");of.className="of";of.textContent=mk?"/ "+mk:"";
+  var em=document.createElement("span");em.className="aerr";em.setAttribute("role","alert");
+  var chk=function(){
+    var r=inp.value.trim();if(r==="")return {empty:true};
+    var v=Number(r);
+    if(!isFinite(v)||v<0||v!==Math.round(v)){em.textContent="Use a whole number from 0 to "+cap+".";return null}
+    if(v>cap){em.textContent="The most you can score on this paper is "+cap+".";return null}
+    return {v:v};
+  };
+  inp.oninput=function(){em.textContent=""};
+  var ib=document.createElement("button");ib.type="button";ib.className="vc-info";ib.textContent="i";ib.setAttribute("aria-label","About attempts");ib.setAttribute("aria-expanded","false");
+  var tip=document.createElement("div");tip.className="vc-tip";tip.hidden=true;tip.textContent="Attempts are optional. By default your mark is a single attempt. If you sit the same paper more than once, add each attempt here: every one is kept in the history and you choose which one counts for your grades (the highest by default).";
+  ib.onclick=function(){tip.hidden=!tip.hidden;ib.setAttribute("aria-expanded",tip.hidden?"false":"true")};
+  if(!multi){
+    inp.setAttribute("aria-label","Marks you scored on this paper");
+    if(A0.length)inp.value=String(A0[0].mark);
+    var saveOne=function(){
+      var c=chk();if(c===null)return;
+      if(c.empty){if(A0.length){delAttempt(p.id,A0[0].id);render()}return}
+      if(A0.length&&A0[0].mark===c.v)return;
+      setSingle(p.id,c.v);render();
+    };
+    sr.onsubmit=function(e){e.preventDefault();saveOne()};inp.onchange=saveOne;
+    var pc=document.createElement("span");pc.className="pct";pc.textContent=A0.length?markText(p,A0[0].mark):"";
+    sr.appendChild(lb);sr.appendChild(inp);sr.appendChild(of);sr.appendChild(pc);sr.appendChild(em);
+    d.appendChild(sr);
+    var mr=document.createElement("div");mr.className="moreatt";
+    var mb=document.createElement("button");mb.type="button";mb.className="btn alink2";mb.textContent="+ Add another attempt";
+    mb.onclick=function(){moreOpen[p.id]=true;render()};
+    mr.appendChild(mb);mr.appendChild(ib);mr.appendChild(tip);d.appendChild(mr);
+    return d;
+  }
+  inp.setAttribute("aria-label","Marks you scored in a new attempt on this paper");
   var dt=document.createElement("input");dt.type="date";dt.className="adate";dt.value=dayStr(Date.now());dt.max=dayStr(Date.now());
   dt.setAttribute("aria-label","Date of this attempt");
   var ad=document.createElement("button");ad.type="submit";ad.className="btn";ad.textContent="Add attempt";
-  var em=document.createElement("span");em.className="aerr";em.setAttribute("role","alert");
   var go=function(){
-    var r=inp.value.trim();
-    if(r==="")return em.textContent="Type your mark first.";
-    var v=Number(r);
-    if(!isFinite(v)||v<0||v!==Math.round(v))return em.textContent="Use a whole number from 0 to "+cap+".";
-    if(v>cap)return em.textContent="The most you can score on this paper is "+cap+".";
-    if(!addAttempt(p.id,v,dayTs(dt.value)))return em.textContent="You have reached 200 attempts on this paper.";
+    var c=chk();if(c===null)return;
+    if(c.empty)return em.textContent="Type your mark first.";
+    if(!addAttempt(p.id,c.v,dayTs(dt.value)))return em.textContent="You have reached 200 attempts on this paper.";
     render();
   };
-  sr.onsubmit=function(e){e.preventDefault();go()};dt.onkeydown=function(e){if(e.key==="Enter"){e.preventDefault();go()}};inp.oninput=function(){em.textContent=""};
-  var ib=document.createElement("button");ib.type="button";ib.className="vc-info";ib.textContent="i";ib.setAttribute("aria-label","About attempts");ib.setAttribute("aria-expanded","false");
-  var tip=document.createElement("div");tip.className="vc-tip";tip.hidden=true;tip.textContent="You can add as many attempts as you like on the same paper. Each one is kept in the history, and you choose which attempt counts for your grades (the highest by default).";
-  ib.onclick=function(){tip.hidden=!tip.hidden;ib.setAttribute("aria-expanded",tip.hidden?"false":"true")};
+  sr.onsubmit=function(e){e.preventDefault();go()};dt.onkeydown=function(e){if(e.key==="Enter"){e.preventDefault();go()}};
   sr.appendChild(lb);sr.appendChild(inp);sr.appendChild(of);sr.appendChild(dt);sr.appendChild(ad);sr.appendChild(ib);sr.appendChild(em);sr.appendChild(tip);
   d.appendChild(sr);
+  if(A0.length<=1){var sb=document.createElement("button");sb.type="button";sb.className="btn alink2";sb.textContent="Back to a single mark";sb.onclick=function(){delete moreOpen[p.id];render()};d.appendChild(sb)}
   var S=attemptStats(p.id);
   if(S){
     var sm=document.createElement("div");sm.className="astats";
@@ -1335,19 +1399,27 @@ function aRaw(path,opt){
     return r.text().then(function(t){var j=null;try{j=t?JSON.parse(t):null}catch(e){}
       if(!r.ok)throw {status:r.status,body:j};return j})});
 }
-function aEmail(u){return u+"@"+AUTH.domain}
+function aEmail(u){return u.indexOf("@")>-1?u:u+"@"+AUTH.domain}
+function aBack(){return encodeURIComponent(location.origin+location.pathname)}
 function aSet(t){
   var exp=t.expires_at||Math.floor(Date.now()/1000)+(t.expires_in||3600);
-  sess={access_token:t.access_token,refresh_token:t.refresh_token,expires_at:exp,uid:t.user.id,name:(t.user.email||"").split("@")[0]};
+  sess={access_token:t.access_token,refresh_token:t.refresh_token,expires_at:exp,uid:t.user.id,name:t.user.email||""};
   try{localStorage.setItem("pp-sess",JSON.stringify(sess))}catch(e){}
 }
 function aDrop(){sess=null;try{localStorage.removeItem("pp-sess")}catch(e){}aAcct();if(AUTH.required)openAuth("in")}
-function aSignUp(u,pw){
-  return aRaw("/auth/v1/signup",{method:"POST",headers:aHead(),body:JSON.stringify({email:aEmail(u),password:pw})}).then(function(j){
-    if(!j||!j.access_token)throw {status:0,body:{msg:"needs-confirm"}};aSet(j);return j});
+function aSignUp(email,pw){
+  return aRaw("/auth/v1/signup?redirect_to="+aBack(),{method:"POST",headers:aHead(),body:JSON.stringify({email:email,password:pw})}).then(function(j){
+    if(j&&j.access_token){aSet(j);return {session:true}}
+    return {session:false};
+  });
 }
-function aSignIn(u,pw){
-  return aRaw("/auth/v1/token?grant_type=password",{method:"POST",headers:aHead(),body:JSON.stringify({email:aEmail(u),password:pw})}).then(function(j){aSet(j);return j});
+function aSignIn(email,pw){
+  return aRaw("/auth/v1/token?grant_type=password",{method:"POST",headers:aHead(),body:JSON.stringify({email:aEmail(email),password:pw})}).then(function(j){aSet(j);return j});
+}
+function aRecover(email){return aRaw("/auth/v1/recover?redirect_to="+aBack(),{method:"POST",headers:aHead(),body:JSON.stringify({email:email})})}
+function aResend(email){return aRaw("/auth/v1/resend?redirect_to="+aBack(),{method:"POST",headers:aHead(),body:JSON.stringify({type:"signup",email:email})})}
+function aFromToken(tok,ref,exp){
+  return aRaw("/auth/v1/user",{headers:aHead(tok)}).then(function(u){aSet({access_token:tok,refresh_token:ref||"",expires_in:Number(exp)||3600,user:u});return u});
 }
 function aRefresh(){
   return aRaw("/auth/v1/token?grant_type=refresh_token",{method:"POST",headers:aHead(),body:JSON.stringify({refresh_token:sess.refresh_token})}).then(function(j){aSet(j);return j});
@@ -1360,11 +1432,14 @@ function aToken(){
 function aErr(e){
   if(!e||e instanceof TypeError||(typeof e==="object"&&!("status" in e)))return "Can't reach the sign-in service. Check your connection and try again.";
   var b=e.body||{},m=((b.msg||b.message||b.error_description||b.error||"")+" "+(b.error_code||b.code||"")).toLowerCase();
-  if(m.indexOf("needs-confirm")>-1)return "The account was created, but the site owner still has to switch off email confirmation in Supabase.";
-  if(/already|exists|registered/.test(m))return "That username is taken. Try another one.";
-  if(/invalid.*(credentials|login)/.test(m))return "Wrong username or password.";
-  if(e.status===429||/rate limit|too many/.test(m))return "Too many tries. Wait a minute and try again.";
-  if(/password/.test(m)&&/(short|least|weak|characters)/.test(m))return "That password is too weak. Use at least 8 characters.";
+  if(/email.?not.?confirmed|not confirmed/.test(m))return "Please confirm your email first: open the link we sent you, then sign in.";
+  if(/invalid.*(credentials|login)/.test(m))return "Wrong email or password.";
+  if(/same.?password|different from the old/.test(m))return "Choose a password you haven't used before.";
+  if(/weak|pwned|easy to guess/.test(m))return "That password is too easy to guess. Choose a longer or less common one.";
+  if(/password/.test(m)&&/(short|least|characters)/.test(m))return "That password is too short. Use at least 8 characters.";
+  if(/email.*(invalid|valid)|invalid.*email/.test(m))return "That doesn't look like a valid email address.";
+  if(e.status===429||/rate limit|too many|security purposes/.test(m))return "Too many tries or emails sent. Wait a few minutes and try again.";
+  if(/expired|invalid.*(token|jwt)|jwt/.test(m))return "That link has expired. Ask for a new one.";
   return "Something went wrong ("+(e.status||"offline")+"). Try again.";
 }
 /* progress in the cloud */
@@ -1412,25 +1487,60 @@ function aOut(){
   cloudPut().then(done).catch(function(){syncState="error";aq("amenu").hidden=false;aMenu("Couldn't save your latest changes, so you are still signed in. Try again when you are online.")});
 }
 /* the window and the button */
-function aMsg(t){aq("amsg").textContent=t||""}
+var recTok=null,recRef="",pendEmail="";
+function aMsg(t,good){var m=aq("amsg");m.textContent=t||"";m.className="amsg"+(good?" good":"")}
 function openAuth(mode){
   aMode=mode||"in";aq("authm").hidden=false;lockSync();aq("authm").className="amodal"+(AUTH.required?" req":"");
   aq("aclose").hidden=AUTH.required;aq("aguest").hidden=AUTH.required;
-  var up=aMode==="up";aq("tabin").className=up?"":"on";aq("tabup").className=up?"on":"";
-  aq("ap2w").hidden=!up;aq("atitle").textContent=up?"Create an account":"Sign in";aq("asubmit").textContent=up?"Create account":"Sign in";
-  aq("ap").autocomplete=up?"new-password":"current-password";aMsg("");
+  var M=aMode,tabs=(M==="in"||M==="up");
+  aq("tabin").parentNode.hidden=!tabs;aq("tabin").className=M==="in"?"on":"";aq("tabup").className=M==="up"?"on":"";
+  aq("auw").hidden=(M==="reset");aq("apw").hidden=(M==="forgot");aq("ap2w").hidden=!(M==="up"||M==="reset");
+  aq("aforgot").hidden=(M!=="in");aq("aresend").hidden=true;
+  aq("aplbl").textContent=M==="reset"?"New password":"Password";
+  aq("atitle").textContent={in:"Sign in",up:"Create an account",forgot:"Reset your password",reset:"Choose a new password"}[M];
+  aq("asubmit").textContent={in:"Sign in",up:"Create account",forgot:"Send reset link",reset:"Update password"}[M];
+  aq("ap").autocomplete=(M==="in")?"current-password":"new-password";
+  aq("anote").textContent={in:"",up:"We'll email you a link to confirm your address. Your email and progress are all we store.",forgot:"Enter your email and we'll send you a link to choose a new password.",reset:"Use at least 8 characters."}[M];
+  aq("aguest").textContent=(M==="in"||M==="up")?"Continue as a guest":"Back to sign in";
+  aMsg("");
 }
 function closeAuth(){if(AUTH.required&&!sess)return;aq("authm").hidden=true;lockSync()}
+function aDone(msg){aq("authm").hidden=true;lockSync();aq("ap").value="";aq("ap2").value="";aAcct();if(msg)showSave(true,msg)}
 function aSubmit(){
-  var u=(aq("au").value||"").trim().toLowerCase(),pw=aq("ap").value||"";
-  if(!/^[a-z0-9._-]{3,20}$/.test(u))return aMsg("Username: 3 to 20 letters, numbers, dots, dashes or underscores.");
-  if(pw.length<8)return aMsg("Password must be at least 8 characters.");
-  if(aMode==="up"&&pw!==(aq("ap2").value||""))return aMsg("The two passwords don't match.");
-  aMsg("");aq("asubmit").disabled=true;
-  (aMode==="up"?aSignUp(u,pw):aSignIn(u,pw)).then(function(){return afterSignIn()}).then(function(){aq("authm").hidden=true;lockSync();aq("ap").value="";aq("ap2").value="";aAcct()})
-    .catch(function(e){aMsg(aErr(e))}).then(function(){aq("asubmit").disabled=false});
+  var em=(aq("au").value||"").trim().toLowerCase(),pw=aq("ap").value||"",M=aMode;
+  if(M!=="reset"&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)&&!(M==="in"&&/^[a-z0-9._-]{3,20}$/.test(em)))return aMsg("Enter a valid email address.");
+  if(M!=="forgot"&&pw.length<8)return aMsg("Password must be at least 8 characters.");
+  if((M==="up"||M==="reset")&&pw!==(aq("ap2").value||""))return aMsg("The two passwords don't match.");
+  aMsg("");aq("aresend").hidden=true;aq("asubmit").disabled=true;
+  var fin=function(){aq("asubmit").disabled=false},fail=function(e){aMsg(aErr(e));if(M==="in"&&/confirm/i.test(aErr(e))){pendEmail=em;aq("aresend").hidden=false}};
+  if(M==="forgot"){aRecover(em).then(function(){aMsg("If an account exists for that address, a reset link is on its way. Check your inbox and spam folder.",true)}).catch(function(e){
+      if(e&&e.status===429)fail(e);else aMsg("If an account exists for that address, a reset link is on its way. Check your inbox and spam folder.",true)}).then(fin);return}
+  if(M==="reset"){
+    var tok=recTok;
+    aRaw("/auth/v1/user",{method:"PUT",headers:aHead(tok),body:JSON.stringify({password:pw})}).then(function(){return aFromToken(tok,recRef,3600)}).then(function(){recTok=null;return afterSignIn()}).then(function(){aDone("Password updated. You are signed in.")}).catch(fail).then(fin);return}
+  if(M==="up"){
+    aSignUp(em,pw).then(function(r){
+      if(r.session)return afterSignIn().then(function(){aDone("Account created. You are signed in.")});
+      pendEmail=em;aq("aresend").hidden=false;aq("ap").value="";aq("ap2").value="";
+      aMsg("Almost done: if this address can be registered, we've sent a confirmation link to it. Open it, then come back and sign in.",true);
+    }).catch(fail).then(fin);return}
+  aSignIn(em,pw).then(function(){return afterSignIn()}).then(function(){aDone()}).catch(fail).then(fin);
 }
-function aAcct(){aq("acctbtn").textContent=sess?sess.name:"Sign in to sync";aMenu()}
+function aResendClick(){
+  if(!pendEmail)return;aq("aresend").disabled=true;
+  aResend(pendEmail).then(function(){aMsg("Sent again. Check your inbox and spam folder.",true)}).catch(function(e){aMsg(aErr(e))}).then(function(){setTimeout(function(){aq("aresend").disabled=false},20000)});
+}
+/* links in confirmation and reset emails arrive as #access_token=...&type=... */
+function aHashFlow(){
+  var h=location.hash.slice(1);if(h.indexOf("access_token=")<0&&h.indexOf("error=")<0)return false;
+  var p={};h.split("&").forEach(function(kv){var i=kv.indexOf("=");if(i>0){try{p[decodeURIComponent(kv.slice(0,i))]=decodeURIComponent(kv.slice(i+1).replace(/\+/g," "))}catch(e){}}});
+  try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}
+  if(p.error){openAuth("in");aMsg(/expired|invalid/i.test((p.error_description||"")+(p.error_code||""))?"That link has expired or was already used. Sign in, or ask for a new one with \"Forgot your password?\".":"The link didn't work. Try signing in.");return true}
+  if(p.type==="recovery"){recTok=p.access_token;recRef=p.refresh_token||"";openAuth("reset");return true}
+  aFromToken(p.access_token,p.refresh_token,p.expires_in).then(function(){return afterSignIn()}).then(function(){aDone("Email confirmed. You are signed in.")}).catch(function(e){openAuth("in");aMsg(aErr(e))});
+  return true;
+}
+function aAcct(){aq("acctbtn").textContent=sess?sess.name:"Sign in to sync";aq("acctbtn").className="btn"+(sess?" in":"");aMenu()}
 function aMenu(extra){
   var m=aq("amenu");if(!sess){m.innerHTML="";return}
   var st=extra||(syncState==="saving"?"Saving your progress…":syncState==="error"?"Offline. Changes will sync when you are back online.":"Your progress is saved to your account.");
@@ -1445,16 +1555,16 @@ function aInit(){
   var fp=aq("fcPriv"),fn=aq("fcPrivNote");
   if(fp)fp.textContent="Sign in to keep your done papers, saved papers and scores on every device. Without an account they stay in this browser.";
   if(fn)fn.textContent="Signed in: synced across your devices. Guest: saved in this browser only.";
-  var d=document.querySelector(".disc");if(d)d.appendChild(document.createTextNode(" Accounts store only your username and your progress."));
+  var d=document.querySelector(".disc");if(d)d.appendChild(document.createTextNode(" Accounts store only your email address and your progress."));
   aq("acctbtn").onclick=function(){if(sess){var m=aq("amenu");m.hidden=!m.hidden}else openAuth("in")};
-  aq("aclose").onclick=closeAuth;aq("aguest").onclick=closeAuth;
-  aq("tabin").onclick=function(){openAuth("in")};aq("tabup").onclick=function(){openAuth("up")};
+  aq("aclose").onclick=closeAuth;aq("aguest").onclick=function(){if(aMode==="forgot"||aMode==="reset")openAuth("in");else closeAuth()};
+  aq("tabin").onclick=function(){openAuth("in")};aq("tabup").onclick=function(){openAuth("up")};aq("aforgot").onclick=function(){openAuth("forgot")};aq("aresend").onclick=aResendClick;
   aq("asubmit").onclick=aSubmit;
   ["au","ap","ap2"].forEach(function(id){aq(id).onkeydown=function(e){if(e.key==="Enter")aSubmit()}});
   document.addEventListener("keydown",function(e){if(e.key==="Escape")closeAuth()});
   try{var r=localStorage.getItem("pp-sess");if(r)sess=JSON.parse(r)}catch(e){}
   aAcct();
-  if(sess)syncDown();else if(AUTH.required)openAuth("in");
+  if(aHashFlow()){}else if(sess)syncDown();else if(AUTH.required)openAuth("in");
   document.addEventListener("visibilitychange",function(){if(!document.hidden)syncDown()});
   window.addEventListener("online",function(){queueUp();syncDown()});
 }
@@ -1608,6 +1718,59 @@ function progInit(){
   aq("progm").addEventListener("click",function(e){if(e.target===aq("progm"))closeProgress()});
 }
 progInit();
+
+/* ===== UMS calculator ===== */
+function umsCalc(b,raw){
+  var rawMax=b[0],um=b[1],bs=b.slice(2),pc=bs.length===6?[.9,.8,.7,.6,.5,.4]:[.8,.7,.6,.5,.4],pts=[[0,0]];
+  for(var i=bs.length-1;i>=0;i--)pts.push([bs[i],Math.round(um*pc[i])]);
+  pts.push([rawMax,um]);
+  for(var j=1;j<pts.length;j++)if(raw<=pts[j][0]){var x0=pts[j-1][0],y0=pts[j-1][1],x1=pts[j][0],y1=pts[j][1];return x1===x0?y1:Math.round(y0+(y1-y0)*(raw-x0)/(x1-x0))}
+  return um;
+}
+var UB={code:null,def:null};
+function uUnits(){var spec=aq("uspec").value,sub=aq("usub").value,L=(spec==="legacy"?LEGACY:SUBJECTS)[sub]||[],B=spec==="legacy"?BND_LEG:BND_CUR;return L.map(function(u,i){return {code:u[0],label:(u[2]||"Unit "+(i+1))+" · "+u[0]+" · "+u[1]}}).filter(function(u){return B[u.code]})}
+function uFillSubs(){
+  var spec=aq("uspec").value,L=spec==="legacy"?LEGACY:SUBJECTS,B=spec==="legacy"?BND_LEG:BND_CUR,sel=aq("usub"),keep=sel.value;sel.innerHTML="";
+  Object.keys(L).forEach(function(k){if(L[k].some(function(u){return B[u[0]]})){var o=document.createElement("option");o.value=o.textContent=k;sel.appendChild(o)}});
+  if(keep&&Array.prototype.some.call(sel.options,function(o){return o.value===keep}))sel.value=keep;
+  uFillUnits();
+}
+function uFillUnits(){
+  var us=uUnits(),sel=aq("uunit");sel.innerHTML="";
+  us.forEach(function(u){var o=document.createElement("option");o.value=u.code;o.textContent=u.label;sel.appendChild(o)});
+  uBounds();
+}
+function uBounds(){
+  var spec=aq("uspec").value,B=spec==="legacy"?BND_LEG:BND_CUR,code=aq("uunit").value,b=B[code],box=aq("ubnd");box.innerHTML="";
+  if(!b){aq("ures").textContent="No grade boundaries are loaded for this unit.";return}
+  UB.code=code;UB.def=b;
+  var names=b.length===8?["A*","A","B","C","D","E"]:["A","B","C","D","E"];
+  names.forEach(function(n,i){var l=document.createElement("label");l.textContent=n;var inp=document.createElement("input");inp.type="number";inp.min="0";inp.max=String(b[0]);inp.step="1";inp.inputMode="numeric";inp.value=b[2+i];inp.dataset.i=i;inp.setAttribute("aria-label","Raw mark needed for grade "+n);inp.oninput=uRun;l.appendChild(inp);box.appendChild(l)});
+  aq("umark").max=String(b[0]);aq("umark").placeholder="0 to "+b[0];
+  aq("usrc").textContent="Maximum "+b[0]+" raw marks and "+b[1]+" UMS. Boundaries shown: "+(spec==="legacy"?"October 2018":"January 2025")+" (official). Change them to match any other series.";
+  uRun();
+}
+function uRun(){
+  var out=aq("ures");if(!UB.def){return}
+  var b=UB.def.slice(0,2),ins=aq("ubnd").querySelectorAll("input"),prev=Infinity,bad="";
+  ins.forEach(function(i){var v=Number(i.value);if(i.value===""||!isFinite(v)||v<0||v>UB.def[0]||v!==Math.round(v))bad=bad||"Boundaries must be whole numbers from 0 to "+UB.def[0]+".";else if(v>=prev)bad=bad||"Each boundary must be lower than the one before it.";prev=v;b.push(v)});
+  var r=aq("umark").value.trim();
+  if(bad){out.textContent=bad;return}
+  if(r===""){out.textContent="Type your raw mark to see your UMS.";return}
+  var raw=Number(r);if(!isFinite(raw)||raw<0||raw!==Math.round(raw)||raw>b[0]){out.textContent="Use a whole raw mark from 0 to "+b[0]+".";return}
+  var u=umsCalc(b,raw),names=b.length===8?["A*","A","B","C","D","E"]:["A","B","C","D","E"],g="U";
+  for(var i=0;i<names.length;i++)if(raw>=b[2+i]){g=names[i];break}
+  var changed=b.some(function(v,i){return v!==UB.def[i]});
+  out.innerHTML="<b>"+u+"</b> / "+b[1]+" UMS &middot; unit grade <b>"+g+"</b><br><span class=\"snote\">"+raw+" of "+b[0]+" raw marks ("+Math.round(raw/b[0]*100)+"%). "+(changed?"Using the boundaries you typed.":"Using official boundaries for this series.")+"</span>";
+}
+function openUms(){aq("umsm").hidden=false;lockSync();if(!aq("usub").options.length)uFillSubs();aq("umark").focus()}
+function closeUms(){aq("umsm").hidden=true;lockSync();aq("umsbtn").focus()}
+(function(){
+  aq("umsbtn").onclick=openUms;aq("uclose").onclick=closeUms;
+  aq("uspec").onchange=uFillSubs;aq("usub").onchange=uFillUnits;aq("uunit").onchange=uBounds;aq("umark").oninput=uRun;aq("ureset").onclick=uBounds;
+  document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!aq("umsm").hidden)closeUms()});
+  aq("umsm").addEventListener("click",function(e){if(e.target===aq("umsm"))closeUms()});
+})();
 </script>
 </body>
 </html>
