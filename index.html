@@ -9,14 +9,15 @@
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#c8402a">
+<meta name="description" content="Every Edexcel IAL past paper and mark scheme in one place, with difficulty ratings, a UMS calculator, an exam timer and progress tracking.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap">
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
---bg:#fbf5ec;--card:#fffdf9;--text:#2b1b12;--muted:#7a6656;--line:#ecdcc6;--accent:#d3341b;--accent-t:#fff;--caramel:#c98a3c;--ok:#2f7a46;--glow1:rgba(211,52,27,.10);--glow2:rgba(201,138,60,.18)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1a120d;--card:#251a13;--text:#f6ebdc;--muted:#b9a58f;--line:#3a2a1e;--accent:#ee5a3c;--accent-t:#1a0d08;--caramel:#e0a95f;--ok:#6cc58a;--glow1:rgba(238,90,60,.16);--glow2:rgba(224,169,95,.10)}}
-:root[data-theme="dark"]{--bg:#1a120d;--card:#251a13;--text:#f6ebdc;--muted:#b9a58f;--line:#3a2a1e;--accent:#ee5a3c;--accent-t:#1a0d08;--caramel:#e0a95f;--ok:#6cc58a;--glow1:rgba(238,90,60,.16);--glow2:rgba(224,169,95,.10)}
+--bg:#fbf5ec;--card:#fffdf9;--text:#2b1b12;--muted:#7a6656;--line:#ecdcc6;--accent:#d3341b;--accent-t:#fff;--caramel:#c98a3c;--caramel-t:#9a5f1f;--ok:#2f7a46;--glow1:rgba(211,52,27,.10);--glow2:rgba(201,138,60,.18)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1a120d;--card:#251a13;--text:#f6ebdc;--muted:#b9a58f;--line:#3a2a1e;--accent:#ee5a3c;--accent-t:#1a0d08;--caramel:#e0a95f;--caramel-t:#e0a95f;--ok:#6cc58a;--glow1:rgba(238,90,60,.16);--glow2:rgba(224,169,95,.10)}}
+:root[data-theme="dark"]{--bg:#1a120d;--card:#251a13;--text:#f6ebdc;--muted:#b9a58f;--line:#3a2a1e;--accent:#ee5a3c;--accent-t:#1a0d08;--caramel:#e0a95f;--caramel-t:#e0a95f;--ok:#6cc58a;--glow1:rgba(238,90,60,.16);--glow2:rgba(224,169,95,.10)}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
@@ -137,10 +138,10 @@ select{flex:1;padding:9px;border:1px solid var(--line);border-radius:10px;backgr
 .fcard:hover{transform:translateY(-3px);border-color:var(--caramel);box-shadow:0 10px 24px rgba(120,60,15,.14)}
 .ficon{display:grid;place-items:center;width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,var(--accent),var(--caramel));color:#fff;box-shadow:0 4px 10px rgba(211,52,27,.25)}
 .ficon svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.fcard h3{font:700 17px/1.25 var(--serif);margin:6px 0 0;color:var(--text)}
+.fcard h3,.fcard .fh{font:700 17px/1.25 var(--serif);margin:6px 0 0;color:var(--text)}
 .fcard p{margin:0;color:var(--muted);font-size:14px;line-height:1.55}
-.fcard p i{font-family:var(--serif);color:var(--caramel);font-weight:700}
-@media (min-width:1024px){.fcard h3{font-size:19px}.fcard p{font-size:15px}.ficon{width:46px;height:46px}}
+.fcard p i{font-family:var(--serif);color:var(--caramel-t);font-weight:700}
+@media (min-width:1024px){.fcard h3,.fcard .fh{font-size:19px}.fcard p{font-size:15px}.ficon{width:46px;height:46px}}
 @media (prefers-reduced-motion:reduce){.fcard{transition:none}.fcard:hover{transform:none}}
 
 
@@ -261,7 +262,7 @@ body.modal-open{overflow:hidden}
 @media (min-width:1024px){.diff{font-size:14px}.diff .dot{width:11px;height:11px}}
 .gwrap{margin-left:auto;display:flex;align-items:center;gap:8px}
 .gwrap .grade{margin-left:0}
-.ibtn{position:relative;display:inline-flex;align-items:center;justify-content:center;width:17px;height:17px;border-radius:50%;border:1.5px solid var(--caramel);color:var(--caramel);font:italic 700 11px/1 Georgia,serif;cursor:help;margin-left:8px;flex:none;user-select:none;vertical-align:middle;background:transparent}
+.ibtn{position:relative;display:inline-flex;align-items:center;justify-content:center;width:17px;height:17px;border-radius:50%;border:1.5px solid var(--caramel);color:var(--caramel-t);font:italic 700 11px/1 Georgia,serif;cursor:help;margin-left:8px;flex:none;user-select:none;vertical-align:middle;background:transparent}
 .unit{display:flex;align-items:center}
 .ibtn:hover,.ibtn:focus{background:var(--caramel);color:var(--card);outline:none}
 .ibtn[hidden]{display:none}
@@ -275,7 +276,7 @@ body.modal-open{overflow:hidden}
 @media (min-width:1024px){.row2 select{font-size:19px;padding:15px 16px;min-height:58px}}
 .series{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--caramel);border-radius:14px;padding:12px 14px;margin:8px 0 4px}
 .series[hidden]{display:none}
-.stitle{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--caramel);margin-bottom:6px}
+.stitle{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--caramel-t);margin-bottom:6px}
 .srow{display:flex;align-items:center;gap:12px;padding:4px 0}
 .srow span:first-child{font-weight:600}
 .srow span:nth-child(2){color:var(--muted);font-variant-numeric:tabular-nums}
@@ -286,7 +287,7 @@ body.modal-open{overflow:hidden}
 .paper.sel{border-color:var(--accent);box-shadow:0 0 0 2px var(--glow1)}
 .tlabel{flex-basis:100%;font-size:12px;color:var(--muted);margin-top:2px}
 @media (min-width:1024px){.tlabel{font-size:14px}}
-.marks{font-size:12px;font-weight:600;color:var(--caramel);margin-top:3px}
+.marks{font-size:12px;font-weight:600;color:var(--caramel-t);margin-top:3px}
 .score{display:flex;align-items:center;gap:8px;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);flex-wrap:wrap}
 .score .lbl{font-size:13px;color:var(--muted);font-weight:500}
 .score input{width:76px;padding:7px 8px;border:1px solid var(--line);border-radius:10px;background:var(--bg);text-align:center;font-variant-numeric:tabular-nums;font-weight:600}
@@ -298,16 +299,16 @@ body.modal-open{overflow:hidden}
 :root{--serif:"Fraunces","Iowan Old Style","Palatino Linotype",Georgia,serif;--sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 body{font-family:var(--sans);background:radial-gradient(760px 380px at 100% -6%,var(--glow1),transparent 70%),radial-gradient(640px 360px at -6% 0%,var(--glow2),transparent 70%),var(--bg);background-repeat:no-repeat;-webkit-font-smoothing:antialiased}
 h1,.pick,.year,.scard .sn,.unit,.brand{font-family:var(--serif)}
-.v{color:var(--accent)}.c{color:var(--caramel)}
+.v{color:var(--accent)}.c{color:var(--caramel-t)}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 button,.tab,.chip,.btn,.scard,.paper{transition:background .15s,border-color .15s,transform .15s,box-shadow .15s}
-.eyebrow{font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--caramel);margin:0 0 8px}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--caramel-t);margin:0 0 8px}
 .hero{padding:26px 0 10px}
 .hero h1{font-weight:700;line-height:1.08;letter-spacing:-.02em;margin:0 0 12px}
 .hero h1 .pp{display:block;color:var(--text)}
 .lead{color:var(--muted);max-width:60ch;line-height:1.55}
 .feat{list-style:none;padding:0;margin:18px 0 22px;display:grid;grid-template-columns:1fr;gap:10px}
-.feat i{font-family:var(--serif);color:var(--caramel);font-weight:700}
+.feat i{font-family:var(--serif);color:var(--caramel-t);font-weight:700}
 .feat li{position:relative;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px 14px 38px;margin:0;font-size:14px;line-height:1.45}
 .feat li::before{content:"";position:absolute;left:16px;top:20px;width:10px;height:10px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--caramel))}
 .pick{font-weight:700;font-size:26px;margin:28px 0 14px;display:flex;align-items:center;gap:12px}
@@ -318,7 +319,7 @@ button,.tab,.chip,.btn,.scard,.paper{transition:background .15s,border-color .15
 .scard .sn{font-weight:700}
 .note{border-left-color:var(--caramel);border-radius:14px;line-height:1.55}
 .bar{display:flex;align-items:center;gap:14px;margin:0 0 16px}
-.brand{font-weight:700;font-size:18px;letter-spacing:-.01em}
+.brand{font-weight:700;font-size:18px;letter-spacing:-.01em;margin:0;line-height:1.3}
 .btn:hover:not([disabled]):not(.off){border-color:var(--accent);color:var(--accent)}
 .btn.on:hover{color:var(--ok)}
 .tab,.chip{font-weight:500}
@@ -343,6 +344,8 @@ input[type=search]:focus,select:focus{border-color:var(--accent);outline:none;bo
 /* v4: equal-size boxes, red sign-in */
 #list{align-items:stretch}
 #list .paper{display:flex;flex-direction:column;min-height:250px}
+@media (max-width:699px){#list .paper{min-height:0}}
+.abox>*{flex-shrink:0}
 #list .paper .score,#list .paper .moreatt{margin-top:auto}
 .paper .moreatt{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding-top:6px}.paper .moreatt .alink2{margin-top:0}
 .paper .score+.moreatt{margin-top:0}
@@ -354,27 +357,27 @@ input[type=search]:focus,select:focus{border-color:var(--accent);outline:none;bo
 #progbtn{font-weight:600}
 .aboutn{font-size:13px;color:var(--muted)}.aboutn summary{cursor:pointer;font-weight:600;color:var(--text)}.aboutn p{margin:8px 0}
 .plabel2{font:600 13px var(--sans);margin-top:4px}
-.ubnd{display:grid;grid-template-columns:repeat(auto-fit,minmax(64px,1fr));gap:8px}.ubnd label{font:600 12px var(--sans);gap:3px}.ubnd input{padding:8px;text-align:center;width:100%;box-sizing:border-box}
+.ubnd{display:grid;grid-template-columns:repeat(auto-fit,minmax(48px,1fr));gap:6px}.ubnd label{font:600 12px var(--sans);gap:3px}.ubnd input{padding:8px;text-align:center;width:100%;box-sizing:border-box}
 .ures{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--bg);font-size:15px;line-height:1.5;min-height:48px}.ures b{font-family:var(--serif);font-size:30px}
 </style>
 </head>
 <body>
 <div class="acct" id="acct"><button class="btn" id="progbtn" type="button">My progress</button><button class="btn" id="umsbtn" type="button">UMS calculator</button><button class="btn" id="acctbtn" type="button" hidden>Sign in to sync</button><div class="amenu" id="amenu" hidden></div></div>
-<div class="wrap">
+<main class="wrap">
   <section id="home">
     <div class="hero">
       <div class="eyebrow">Edexcel International A Level</div>
       <h1><span class="v">Vermillion</span> <span class="c">Caramel</span> <span class="pp">Past Papers</span></h1>
       <p class="lead">Every Edexcel IAL past paper in one place. Choose your subject, then browse by unit, year and exam session.</p>
       <div class="feats">
-        <div class="fcard" tabindex="0"><span class="ficon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h9a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h9"/><path d="M9 8h5"/></svg></span><h3>14 subjects</h3><p>Physics, Chemistry, Biology, Maths, Further Maths, Economics, Business and more. Covers the current spec (2019 onwards), the legacy spec (2014 to 2018) and older papers back to 2001.</p><div class="fpeek" aria-hidden="true"><div class="pk-bar"><i></i><i></i><i></i><span>All subjects</span></div><div class="pk-body"><div class="pk-grid"><span>Physics</span><span>Biology</span><span>Chemistry</span><span>Maths</span><span>Further Maths</span><span>Economics</span><span>Accounting</span><span>Geography</span><span>History</span><span>Psychology</span><span>ICT</span><span>Law</span><span>Computer Science</span></div></div></div></div>
-        <div class="fcard" tabindex="0"><span class="ficon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg></span><h3>Papers and mark schemes</h3><p>One click opens the PDF, ready to download: Pearson&rsquo;s own where verified, otherwise another trusted online archive. Any paper that is not available says why.</p><div class="fpeek" aria-hidden="true"><div class="pk-bar"><i></i><i></i><i></i><span>Physics · June 2025</span></div><div class="pk-body"><div class="paper"><div><div class="code">Unit 4 · WPH14</div><div class="name">Further Mechanics, Fields and Particles</div><div class="marks">Out of 90 marks · 1h 45m</div></div><div class="acts"><span class="btn">Question paper</span><span class="btn">Mark scheme</span><span class="btn">Mark done</span></div></div><div class="pk-note">Opens the PDF, ready to download.</div></div></div></div>
-        <div class="fcard" tabindex="0"><span class="ficon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.2-4.2"/></svg></span><h3>Find anything fast</h3><p>Filter by unit, year, session, paper code, difficulty or your own progress.</p><div class="fpeek" aria-hidden="true"><div class="pk-bar"><i></i><i></i><i></i><span>Filters</span></div><div class="pk-body"><div class="tabs"><span class="tab on">Physics</span><span class="tab">Chemistry</span><span class="tab">Maths</span></div><div class="pk-input">Search by code, e.g. WPH14</div><div class="pk-input">Any difficulty &#9662;</div><div class="chips"><span class="chip on">All units</span><span class="chip">Unit 1</span><span class="chip">Unit 2</span><span class="chip">Unit 3</span></div></div></div></div>
-        <div class="fcard" tabindex="0"><span class="ficon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16a8 8 0 1 1 16 0"/><path d="M12 16l4-5"/><circle cx="12" cy="16" r="1.2"/></svg></span><h3>Difficulty ratings</h3><p>Papers from 2019 are rated 1 to 10, from Very Easy to Very Hard, wherever grade boundary data exists. Papers marked assessed were read in full; the rest are provisional.</p><div class="fpeek" aria-hidden="true"><div class="pk-bar"><i></i><i></i><i></i><span>Difficulty</span></div><div class="pk-body"><div class="paper"><div><div class="code">Unit 4 · WPH14</div><div class="name">Further Mechanics, Fields and Particles</div><div class="marks">Out of 90 marks · 1h 45m</div><div class="diff"><span class="dot" style="background:hsl(56,65%,48%)"></span>Difficulty 7/10 <span class="dm">· Moderate · assessed (medium confidence)</span></div></div></div><div class="pk-scale"><span>Very Easy</span><i></i><span>Very Hard</span></div></div></div></div>
-        <div class="fcard" tabindex="0"><span class="ficon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></span><h3>Marks and exam timer</h3><p>Total marks and exam time on every paper. Click a paper and the clock sets itself to match.</p><div class="fpeek" aria-hidden="true"><div class="pk-bar"><i></i><i></i><i></i><span>Exam timer</span></div><div class="pk-body"><div class="pk-timer"><span class="time">105:00</span><span class="btn">Start</span><span class="btn">Reset</span></div><div class="tlabel">Timing Unit 4 · WPH14 (1h 45m)</div><div class="paper sel"><div><div class="code">Unit 4 · WPH14</div><div class="name">Further Mechanics, Fields and Particles</div><div class="marks">Out of 90 marks · 1h 45m</div></div></div></div></div></div>
-        <div class="fcard" tabindex="0"><span class="ficon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></span><h3>Log your score</h3><p>Mark a paper as done, type in your mark, and see your percentage and UMS.</p><div class="fpeek" aria-hidden="true"><div class="pk-bar"><i></i><i></i><i></i><span>Your marks</span></div><div class="pk-body"><div class="paper"><div><div class="code">Unit 1 · WPH11</div><div class="name">Mechanics and Materials</div><div class="marks">Out of 80 marks · 1h 30m</div></div><div class="acts"><span class="btn on">Mark done &#10003;</span></div><div class="score"><span class="lbl">Your mark</span><span class="pk-num">61</span><span class="of">/ 80</span><span class="pct">76% · 96/120 UMS</span></div></div></div></div></div>
-        <div class="fcard" tabindex="0"><span class="ficon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="M9 13.5L7.5 21 12 18.5 16.5 21 15 13.5"/></svg></span><h3>Series grades</h3><p>Enter every unit from one exam series to get your AS or A level grade. Hover the <i>i</i> to see what each grade needs.</p><div class="fpeek" aria-hidden="true"><div class="pk-bar"><i></i><i></i><i></i><span>Physics · January 2025</span></div><div class="pk-body"><div class="series"><div class="stitle">Series result</div><div class="srow"><span>AS Physics</span><span>262 / 300 UMS</span><span class="gwrap"><b class="grade">A</b><span class="ibtn">i</span></span></div><div class="srow"><span>A level Physics</span><span>514 / 600 UMS</span><span class="gwrap"><b class="grade">A</b><span class="ibtn">i</span></span></div><div class="snote">Needs 270 of 300 UMS across the A2 units for an A*; you have 252.</div><div class="snote">UMS uses this series&rsquo; official grade boundaries.</div></div></div></div></div>
-        <div class="fcard" tabindex="0"><span class="ficon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><h3>Your progress stays yours</h3><p id="fcPriv">Done and saved papers live in your own browser, so no one else sees or changes them.</p><div class="fpeek" aria-hidden="true"><div class="pk-bar"><i></i><i></i><i></i><span>Saved on this device</span></div><div class="pk-body"><div class="paper"><div><div class="code">Unit 2 · WPH12</div><div class="name">Waves and Electricity</div></div><div class="acts"><span class="btn on">Done &#10003;</span><span class="btn on">&#9733; Saved</span></div></div><div class="pk-note" id="fcPrivNote">Stored in this browser only. No account, and nobody else can see it.</div></div></div></div>
+        <div class="fcard" tabindex="0"><span class="ficon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h9a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h9"/><path d="M9 8h5"/></svg></span><h2 class="fh">14 subjects</h2><p>Physics, Chemistry, Biology, Maths, Further Pure Maths, Economics, Business and more. Covers the current spec (2019 onwards), the legacy spec (2014 to 2018) and older papers back to 2001.</p><div class="fpeek" aria-hidden="true"><div class="pk-bar"><i></i><i></i><i></i><span>All subjects</span></div><div class="pk-body"><div class="pk-grid"><span>Physics</span><span>Biology</span><span>Chemistry</span><span>Maths</span><span>Further Pure Maths</span><span>Economics</span><span>Accounting</span><span>Geography</span><span>History</span><span>Psychology</span><span>ICT</span><span>Law</span><span>Computer Science</span></div></div></div></div>
+        <div class="fcard" tabindex="0"><span class="ficon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg></span><h2 class="fh">Papers and mark schemes</h2><p>One click opens the PDF, ready to download: Pearson&rsquo;s own where verified, otherwise another trusted online archive. Any paper that is not available says why.</p><div class="fpeek" aria-hidden="true"><div class="pk-bar"><i></i><i></i><i></i><span>Physics · June 2025</span></div><div class="pk-body"><div class="paper"><div><div class="code">Unit 4 · WPH14</div><div class="name">Further Mechanics, Fields and Particles</div><div class="marks">Out of 90 marks · 1h 45m</div></div><div class="acts"><span class="btn">Question paper</span><span class="btn">Mark scheme</span><span class="btn">Mark done</span></div></div><div class="pk-note">Opens the PDF, ready to download.</div></div></div></div>
+        <div class="fcard" tabindex="0"><span class="ficon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.2-4.2"/></svg></span><h2 class="fh">Find anything fast</h2><p>Filter by unit, year, session, paper code, difficulty or your own progress.</p><div class="fpeek" aria-hidden="true"><div class="pk-bar"><i></i><i></i><i></i><span>Filters</span></div><div class="pk-body"><div class="tabs"><span class="tab on">Physics</span><span class="tab">Chemistry</span><span class="tab">Maths</span></div><div class="pk-input">Search by code, e.g. WPH14</div><div class="pk-input">Any difficulty &#9662;</div><div class="chips"><span class="chip on">All units</span><span class="chip">Unit 1</span><span class="chip">Unit 2</span><span class="chip">Unit 3</span></div></div></div></div>
+        <div class="fcard" tabindex="0"><span class="ficon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16a8 8 0 1 1 16 0"/><path d="M12 16l4-5"/><circle cx="12" cy="16" r="1.2"/></svg></span><h2 class="fh">Difficulty ratings</h2><p>Papers from 2019 are rated 1 to 10, from Very Easy to Very Hard, wherever grade boundary data exists. Papers marked assessed were read in full; the rest are provisional.</p><div class="fpeek" aria-hidden="true"><div class="pk-bar"><i></i><i></i><i></i><span>Difficulty</span></div><div class="pk-body"><div class="paper"><div><div class="code">Unit 4 · WPH14</div><div class="name">Further Mechanics, Fields and Particles</div><div class="marks">Out of 90 marks · 1h 45m</div><div class="diff"><span class="dot" style="background:hsl(56,65%,48%)"></span>Difficulty 7/10 <span class="dm">· Moderate · assessed (medium confidence)</span></div></div></div><div class="pk-scale"><span>Very Easy</span><i></i><span>Very Hard</span></div></div></div></div>
+        <div class="fcard" tabindex="0"><span class="ficon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></span><h2 class="fh">Marks and exam timer</h2><p>Total marks and exam time on every paper. Click a paper and the clock sets itself to match.</p><div class="fpeek" aria-hidden="true"><div class="pk-bar"><i></i><i></i><i></i><span>Exam timer</span></div><div class="pk-body"><div class="pk-timer"><span class="time">105:00</span><span class="btn">Start</span><span class="btn">Reset</span></div><div class="tlabel">Timing Unit 4 · WPH14 (1h 45m)</div><div class="paper sel"><div><div class="code">Unit 4 · WPH14</div><div class="name">Further Mechanics, Fields and Particles</div><div class="marks">Out of 90 marks · 1h 45m</div></div></div></div></div></div>
+        <div class="fcard" tabindex="0"><span class="ficon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></span><h2 class="fh">Log your score</h2><p>Mark a paper as done, type in your mark, and see your percentage and UMS.</p><div class="fpeek" aria-hidden="true"><div class="pk-bar"><i></i><i></i><i></i><span>Your marks</span></div><div class="pk-body"><div class="paper"><div><div class="code">Unit 1 · WPH11</div><div class="name">Mechanics and Materials</div><div class="marks">Out of 80 marks · 1h 30m</div></div><div class="acts"><span class="btn on">Mark done &#10003;</span></div><div class="score"><span class="lbl">Your mark</span><span class="pk-num">61</span><span class="of">/ 80</span><span class="pct">76% · 96/120 UMS</span></div></div></div></div></div>
+        <div class="fcard" tabindex="0"><span class="ficon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="M9 13.5L7.5 21 12 18.5 16.5 21 15 13.5"/></svg></span><h2 class="fh">Series grades</h2><p>Enter every unit from one exam series to get your AS or A level grade. Tap or hover over the <i>i</i> to see what each grade needs.</p><div class="fpeek" aria-hidden="true"><div class="pk-bar"><i></i><i></i><i></i><span>Physics · January 2025</span></div><div class="pk-body"><div class="series"><div class="stitle">Series result</div><div class="srow"><span>AS Physics</span><span>262 / 300 UMS</span><span class="gwrap"><b class="grade">A</b><span class="ibtn">i</span></span></div><div class="srow"><span>A level Physics</span><span>514 / 600 UMS</span><span class="gwrap"><b class="grade">A</b><span class="ibtn">i</span></span></div><div class="snote">Needs 270 of 300 UMS across the A2 units for an A*; you have 252.</div><div class="snote">UMS uses this series&rsquo; official grade boundaries.</div></div></div></div></div>
+        <div class="fcard" tabindex="0"><span class="ficon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><h2 class="fh">Your progress stays yours</h2><p id="fcPriv">Done and saved papers live in your own browser, so no one else sees or changes them.</p><div class="fpeek" aria-hidden="true"><div class="pk-bar"><i></i><i></i><i></i><span>Saved on this device</span></div><div class="pk-body"><div class="paper"><div><div class="code">Unit 2 · WPH12</div><div class="name">Waves and Electricity</div></div><div class="acts"><span class="btn on">Done &#10003;</span><span class="btn on">&#9733; Saved</span></div></div><div class="pk-note" id="fcPrivNote">Stored in this browser only. No account, and nobody else can see it.</div></div></div></div>
       </div>
     </div>
     <h2 class="pick">Choose a subject</h2>
@@ -383,36 +386,36 @@ input[type=search]:focus,select:focus{border-color:var(--accent);outline:none;bo
     <div class="note" style="margin-top:20px"><b>Unofficial student project.</b> Not affiliated with, endorsed by or sponsored by Pearson or Edexcel. The past papers and mark schemes listed here are all Edexcel IAL materials, and they remain the copyright of Pearson Education Ltd.<br><br><b>Good to know.</b> Not every unit runs in every exam session, so some series have fewer papers. A greyed-out button means no verified copy of that file is available yet.</div>
   </section>
   <div id="app" hidden>
-  <div class="bar"><button class="btn" id="back">&larr; All subjects</button><span class="brand"><span class="v">Vermillion</span> <span class="c">Caramel</span> Past Papers</span></div>
+  <div class="bar"><button class="btn" id="back" type="button">&larr; All subjects</button><h1 class="brand"><span class="v">Vermillion</span> <span class="c">Caramel</span> Past Papers</h1></div>
   <div class="layout">
   <aside class="info">
 
   <div class="timer">
     <span class="time" id="time">90:00</span>
     <input id="mins" type="number" min="1" max="240" value="90" aria-label="Minutes">
-    <button class="btn" id="go">Start</button>
-    <button class="btn" id="reset">Reset</button>
+    <button class="btn" id="go" type="button">Start</button>
+    <button class="btn" id="reset" type="button">Reset</button>
     <div class="tlabel" id="tlabel">Default 90 minutes. Click a paper to set its exam time.</div>
   </div>
 
   <div class="tabs" id="subjects"></div>
-  <input type="search" id="q" placeholder="Search code, unit or year (e.g. WMA12 2022)">
+  <input type="search" id="q" aria-label="Search papers" placeholder="Search code, unit or year (e.g. WMA12 2022)">
   <div class="row2">
-    <select id="spec"><option value="current">Current spec (2019 onwards)</option><option value="legacy">Legacy spec (2014 to 2018)</option><option value="older">Older spec (2009 to 2013)</option></select>
-    <select id="session"><option value="">All sessions</option><option>January</option><option>June</option><option>October</option></select>
+    <select id="spec" aria-label="Specification"><option value="current">Current spec (2019 onwards)</option><option value="legacy">Legacy spec (2014 to 2018)</option><option value="older">Older spec (before 2014)</option></select>
+    <select id="session" aria-label="Exam session"><option value="">All sessions</option><option>January</option><option>June</option><option>October</option></select>
     <select id="diff" aria-label="Filter by difficulty"><option value="">Any difficulty</option><option value="VE">Very Easy (1 to 2)</option><option value="E">Easy (3 to 4)</option><option value="RE">Relatively Easy (5)</option><option value="M">Moderate (6 to 7)</option><option value="H">Hard (8)</option><option value="VH">Very Hard (9 to 10)</option><option value="NR">Not rated</option></select>
   </div>
   <div class="chips" id="units"></div>
   <div class="chips" id="status"></div>
   </aside>
-  <main class="papers">
+  <section class="papers" aria-label="Papers">
   <div class="stat" id="stat"></div>
   <div id="list"></div>
-  </main>
+  </section>
   </div>
   </div>
   <div class="disc"><b class="brandf">Vermillion Caramel Past Papers</b><br>Paper and mark scheme links open Pearson&rsquo;s own PDFs where available, and otherwise PDFs hosted by other trusted archives. Buttons that are greyed out have no verified copy yet.<br>Unofficial student project. Not affiliated with, endorsed by or sponsored by Pearson or Edexcel. All past papers referred to are Edexcel IAL papers, © Pearson Education Ltd.</div>
-</div>
+</main>
 
 <div class="amodal" id="authm" hidden>
   <div class="abox" role="dialog" aria-modal="true" aria-labelledby="atitle">
@@ -436,7 +439,7 @@ input[type=search]:focus,select:focus{border-color:var(--accent);outline:none;bo
     <button class="aclose" id="pclose" type="button" aria-label="Close">&times;</button>
     <h2 id="ptitle">My progress</h2>
     <p class="asub" id="psum"></p>
-    <div class="prow2"><label>Specification<select id="pspec"><option value="current">Current (2019 onwards)</option><option value="legacy">Legacy (2014 to 2018)</option><option value="older">Older (2001 to 2013)</option></select></label>
+    <div class="prow2"><label>Specification<select id="pspec"><option value="current">Current (2019 onwards)</option><option value="legacy">Legacy (2014 to 2018)</option><option value="older">Older (before 2014)</option></select></label>
     </div>
     <div class="vc-plabel">Subjects I take</div><div class="vc-chips" id="pchips"></div>
     <div id="plist"></div>
@@ -448,7 +451,7 @@ input[type=search]:focus,select:focus{border-color:var(--accent);outline:none;bo
   <div class="abox wide" role="dialog" aria-modal="true" aria-labelledby="utitle">
     <button class="aclose" id="uclose" type="button" aria-label="Close">&times;</button>
     <h2 id="utitle">UMS calculator</h2>
-    <p class="asub">Turn a raw mark into UMS and a unit grade, using Edexcel's own method: your raw mark is converted by straight lines between the grade boundaries.</p>
+    <p class="asub">Turn a raw mark into UMS and a unit grade, using the standard method: your raw mark is converted by straight lines between the grade boundaries.</p>
     <div class="prow2"><label>Specification<select id="uspec"><option value="current">Current (2019 onwards)</option><option value="legacy">Legacy (2014 to 2018)</option></select></label>
     <label>Subject<select id="usub"></select></label></div>
     <div class="prow2"><label>Unit<select id="uunit"></select></label>
@@ -469,14 +472,14 @@ input[type=search]:focus,select:focus{border-color:var(--accent);outline:none;bo
 </div>
 <div class="amodal" id="syncm" hidden>
   <div class="abox" role="dialog" aria-modal="true" aria-labelledby="stitle">
-    <h2 id="stitle"></h2><p class="asub" id="stext"></p><div class="sopts" id="sopts"></div>
+    <h2 id="stitle">Sync your progress</h2><p class="asub" id="stext"></p><div class="sopts" id="sopts"></div>
   </div>
 </div>
 <div class="savestat" id="savestat" role="status" aria-live="polite" hidden></div>
 <div class="amodal" id="datam" hidden>
   <div class="abox" role="dialog" aria-modal="true" aria-labelledby="dtitle">
     <button class="aclose" id="dclose" type="button" aria-label="Close">&times;</button>
-    <h2 id="dtitle">Your data</h2>
+    <h2 id="dtitle">Save or restore my data</h2>
     <p class="asub" id="dstat"></p>
     <button class="btn" id="dexport" type="button">Export my progress (.json)</button>
     <button class="btn" id="dimport" type="button">Import from a file</button>
@@ -606,8 +609,6 @@ function diffHTML(p){
 var LYEARS={"History":[2016,2017,2018],"Geography":[2017,2018],"Accounting":[2018],"Law":[2017,2018],"Psychology":[2016,2017,2018]};
 function cur(){return st.spec==="legacy"?LEGACY:st.spec==="older"?OLDER:SUBJECTS}
 function yearsFor(){if(st.spec==="older")return (st.subject==="Maths"||st.subject==="Further Pure Maths")?yrs(2001,2013):[2009,2010,2011,2012,2013];return st.spec==="legacy"?(LYEARS[st.subject]||[2014,2015,2016,2017,2018]):YEARS}
-/* Add links here once permitted, e.g. LINKS["WMA11-2022-June-QP"]="https://..." */
-var LINKS={};
 var STATUS=[["all","All"],["todo","To do"],["done","Done"],["saved","Saved"]];
 var st={subject:"Physics",unit:0,status:"all",spec:"current",session:"",q:"",diff:""};
 /* ---- guest storage (localStorage) ----
@@ -669,7 +670,6 @@ if(loadWarn)showSave(false,loadWarn);
 /* ---- attempts ---- */
 function recount(id){var a=saved.attempts[id];if(a&&a.length)saved.score[id]=pickCount(a,saved.pick[id]);else{delete saved.score[id];delete saved.pick[id]}}
 function setSingle(id,mark){var a=saved.attempts[id];if(a&&a.length){a[0].mark=mark;a[0].ts=Date.now()}else saved.attempts[id]=[{id:"a"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),mark:mark,ts:Date.now()}];saved.done[id]=true;recount(id);persist()}
-function recountAll(){saved.score={};Object.keys(saved.attempts).forEach(recount)}
 function setPick(id,aid){var a=saved.attempts[id]||[],hi=a[0];a.forEach(function(x){if(x.mark>hi.mark)hi=x});if(!aid||(hi&&hi.id===aid))delete saved.pick[id];else saved.pick[id]=aid;recount(id);persist()}
 function addAttempt(id,mark,ts){
   var a=saved.attempts[id]||(saved.attempts[id]=[]);
@@ -930,7 +930,6 @@ function render(){
 var ARC_BASE="https://pmt.physicsandmathstutor.com/download/";
 var PS=["January","June","October"];
 function yrs(a,b){var r=[];for(var y=a;y<=b;y++)r.push(y);return r}
-var CUR_STD={January:yrs(2019,2025),June:[2019].concat(yrs(2021,2025)),October:yrs(2019,2024)};
 var JJ=function(j,n,o){return {January:j,June:n,October:o}};
 var ARC={
  "Physics":{f:"Physics/A-level/Past-Papers/Edexcel-IAL",n:"Physics",u:{
@@ -1084,7 +1083,6 @@ function paperUrl0(p,kind){
   var mu=mfUrl(p,kind);if(mu)return mu;
   var pe=PEARSON[p.code+"|"+p.year+"|"+p.session];
   if(pe&&pe[kind])return {url:PEARSON_ROOT+pe[kind],src:"Pearson"};
-  var ex=EXTRA[st.subject+"|"+p.unit+"|"+p.year+"|"+p.session];
   var s=ARC[st.subject];if(!s||typeof p.year!=="number")return null;
   var uc=s.u[p.unit];if(!uc)return null;
   var m=p.session,y=p.year,base=ARC_BASE+s.f;
@@ -1348,17 +1346,21 @@ document.getElementById("diff").onchange=function(e){st.diff=e.target.value;rend
 
 var left=90*60,tick=null;
 function fmt(){var m=Math.floor(left/60),s=left%60;document.getElementById("time").textContent=(m<10?"0":"")+m+":"+(s<10?"0":"")+s}
+function minsVal(){var v=parseInt(document.getElementById("mins").value,10);if(!isFinite(v)||v<1)v=90;if(v>300)v=300;return v}
+var endAt=0;
 document.getElementById("go").onclick=function(){
   var b=this;
-  if(tick){clearInterval(tick);tick=null;b.textContent="Resume";return}
-  b.textContent="Pause";
-  tick=setInterval(function(){left--;fmt();if(left<=0){clearInterval(tick);tick=null;b.textContent="Start";left=0;fmt()}},1000);
+  if(tick){clearInterval(tick);tick=null;left=Math.max(0,Math.round((endAt-Date.now())/1000));fmt();b.textContent="Resume";return}
+  if(left<=0)left=minsVal()*60;
+  endAt=Date.now()+left*1000;b.textContent="Pause";
+  /* the clock follows real time, so it stays right even if the phone throttles a background tab */
+  tick=setInterval(function(){left=Math.max(0,Math.round((endAt-Date.now())/1000));fmt();if(left<=0){clearInterval(tick);tick=null;b.textContent="Start";document.getElementById("tlabel").textContent="Time's up."}},250);
 };
 document.getElementById("reset").onclick=function(){
   clearInterval(tick);tick=null;document.getElementById("go").textContent="Start";
-  left=(parseInt(document.getElementById("mins").value,10)||90)*60;fmt();
+  left=minsVal()*60;fmt();
 };
-document.getElementById("mins").onchange=function(){if(!tick){left=(parseInt(this.value,10)||90)*60;fmt()}};
+document.getElementById("mins").onchange=function(){if(!tick){left=minsVal()*60;fmt()}};
 function slug(k){return k.toLowerCase().replace(/[^a-z0-9]+/g,"-")}
 function route(){
   var h=location.hash.slice(1),found=null;
@@ -1376,7 +1378,7 @@ function route(){
   Object.keys(SUBJECTS).forEach(function(k){
     var b=document.createElement("button");b.className="scard";
     var n=SUBJECTS[k].length;
-    var meta=k==="Computer Science"?"Sample assessments only (new in 2026)":(k==="Law"?"2 papers":n+" units")+(OLDER[k]?" · papers back to 2009":(LEGACY[k]?" · includes pre-2019 papers":""));
+    var meta=k==="Computer Science"?"Sample assessments only (new in 2026)":(k==="Law"?"2 papers":n+" units")+(OLDER[k]?" · papers back to "+((k==="Maths"||k==="Further Pure Maths")?2001:2009):(LEGACY[k]?" · includes pre-2019 papers":""));
     b.innerHTML='<span class="sn">'+k+'</span><span class="sm">'+meta+'</span>';
     b.onclick=function(){location.hash=slug(k);route()};
     g.appendChild(b);
@@ -1449,7 +1451,7 @@ function aFromToken(tok,ref,exp){
   return aRaw("/auth/v1/user",{headers:aHead(tok)}).then(function(u){aSet({access_token:tok,refresh_token:ref||"",expires_in:Number(exp)||3600,user:u});return u});
 }
 function aRefresh(){
-  return aRaw("/auth/v1/token?grant_type=refresh_token",{method:"POST",headers:aHead(),body:JSON.stringify({refresh_token:sess.refresh_token})}).then(function(j){aSet(j);return j});
+  return aRaw("/auth/v1/token?grant_type=refresh_token",{method:"POST",headers:aHead(),body:JSON.stringify({refresh_token:sess.refresh_token})}).then(function(j){aSet(j);return j},function(e){if(e&&(e.status===400||e.status===401))throw {status:401,body:e.body};throw e});
 }
 function aToken(){
   if(!sess)return Promise.reject({status:401});
@@ -1515,7 +1517,7 @@ function cloudRows(tok){
 }
 function cloudSets(tok){return aRaw("/rest/v1/user_settings?select=data&limit=1",{headers:aHead(tok)}).then(function(a){return a&&a[0]?a[0].data:null})}
 function cloudWrite(tok,upserts,dels,sets){
-  var h=aHead(tok),jobs=[];
+  var jobs=[];
   for(var i=0;i<upserts.length;i+=100){
     var hh=aHead(tok);hh["Prefer"]="resolution=merge-duplicates,return=minimal";
     jobs.push(aRaw("/rest/v1/paper_progress?on_conflict=user_id,paper_id",{method:"POST",headers:hh,body:JSON.stringify(upserts.slice(i,i+100))}));
@@ -1616,6 +1618,11 @@ function queueUp(){
 }
 function afterSignIn(){syLoad();return syncNow()}
 function syncDown(){return syncNow()}
+function keepOut(){
+  try{aRaw("/auth/v1/logout",{method:"POST",headers:aHead(sess&&sess.access_token)}).catch(function(){})}catch(e){}
+  sess=null;try{localStorage.removeItem("pp-sess")}catch(e){}SY.base=null;syncMsg="";aAcct();
+  showSave(true,"Signed out. This browser's progress was never added to your account, so it stays here.");
+}
 function aOut(){
   aq("amenu").hidden=true;
   var done=function(){
@@ -1626,6 +1633,7 @@ function aOut(){
     aAcct();if(AUTH.required)openAuth("in");
   };
   clearTimeout(upT);
+  if(!SY.base){keepOut();return}
   syncNow().then(function(r){if(r.ok)done();else{aq("amenu").hidden=false;aMenu("Couldn't save your latest changes, so you are still signed in. Try again when you are online.")}});
 }
 /* the window and the button */
@@ -1838,7 +1846,7 @@ function renderProgress(){
     var meta=[];
     if(o.att)meta.push(o.att+(o.att===1?" attempt":" attempts"));
     if(o.n)meta.push("average "+Math.round(o.sum/o.n)+"%");
-    if(o.split)meta.push("AS units "+o.as.d+" of "+o.as.t+", A2 units "+o.a2.d+" of "+o.a2.t);
+    if(o.split)meta.push("AS papers "+o.as.d+" of "+o.as.t+", A2 papers "+o.a2.d+" of "+o.a2.t);
     if(meta.length){var mt=document.createElement("div");mt.className="pmeta";mt.textContent=meta.join(" · ");c.appendChild(mt)}
     if(tp){var tb=document.createElement("div");tb.className="pmeta";tb.textContent="Target: "+o.done+" of "+tp+" papers"+(o.done>=tp?" ✓":"");c.appendChild(tb);c.insertAdjacentHTML("beforeend",bar(Math.min(o.done,tp),tp,"tgt"))}
     var tr=document.createElement("div");tr.className="ptarget";
@@ -1850,7 +1858,7 @@ function renderProgress(){
     tr.appendChild(gl);tr.appendChild(pl);c.appendChild(tr);
     box.appendChild(c);
   });
-  aq("psum").textContent=tdone+" of "+ttot+" papers done in this specification, "+tatt+" attempts logged in total.";
+  aq("psum").textContent=ttot?(tdone+" of "+ttot+" papers done in your subjects, "+tatt+(tatt===1?" attempt":" attempts")+" logged."):"Choose the subjects you take to see your progress.";
 }
 function lockSync(){var any=false;document.querySelectorAll(".amodal").forEach(function(m){if(!m.hidden)any=true});document.body.classList.toggle("modal-open",any)}
 function openProgress(){aq("progm").hidden=false;lockSync();renderProgress();aq("pclose").focus()}
