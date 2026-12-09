@@ -1319,8 +1319,8 @@ function card(p){
     var r=inp.value.trim();if(r==="")return {empty:true};
     var v=Number(r);
     if(!isFinite(v)||v<0||v!==Math.round(v)){em.textContent="Use a whole number from 0 to "+cap+".";return null}
-    if(v>cap){em.textContent="The most you can score on this paper is "+cap+".";return null}
-    return {v:v};
+    var capped=false;if(v>cap){v=cap;inp.value=String(cap);capped=true}
+    return {v:v,capped:capped};
   };
   inp.oninput=function(){em.textContent=""};
   var ib=document.createElement("button");ib.type="button";ib.className="vc-info";ib.textContent="i";ib.setAttribute("aria-label","About attempts");ib.setAttribute("aria-expanded","false");
@@ -1333,7 +1333,7 @@ function card(p){
       var c=chk();if(c===null)return;
       if(c.empty){if(A0.length){delAttempt(p.id,A0[0].id);render()}return}
       if(A0.length&&A0[0].mark===c.v)return;
-      setSingle(p.id,c.v);render();
+      setSingle(p.id,c.v);render();if(c.capped)showSave(true,"Changed to "+cap+", the most you can score on this paper");
     };
     sr.onsubmit=function(e){e.preventDefault();saveOne()};inp.onchange=saveOne;
     var pc=document.createElement("span");pc.className="pct";pc.textContent=A0.length?markText(p,A0[0].mark):"";
@@ -1353,7 +1353,7 @@ function card(p){
     var c=chk();if(c===null)return;
     if(c.empty)return em.textContent="Type your mark first.";
     if(!addAttempt(p.id,c.v,dayTs(dt.value)))return em.textContent="You have reached 200 attempts on this paper.";
-    render();
+    render();if(c.capped)showSave(true,"Changed to "+cap+", the most you can score on this paper");
   };
   sr.onsubmit=function(e){e.preventDefault();go()};dt.onkeydown=function(e){if(e.key==="Enter"){e.preventDefault();go()}};
   sr.appendChild(lb);sr.appendChild(inp);sr.appendChild(of);sr.appendChild(dt);sr.appendChild(ad);sr.appendChild(ib);sr.appendChild(em);sr.appendChild(tip);
@@ -1977,7 +1977,8 @@ function uRun(){
   var r=aq("umark").value.trim();
   if(bad){out.textContent=bad;return}
   if(r===""){out.textContent="Type your raw mark to see your UMS.";return}
-  var raw=Number(r);if(!isFinite(raw)||raw<0||raw!==Math.round(raw)||raw>b[0]){out.textContent="Use a whole raw mark from 0 to "+b[0]+".";return}
+  var raw=Number(r);if(isFinite(raw)&&raw>b[0]&&raw===Math.round(raw)){raw=b[0];aq("umark").value=String(raw)}
+  if(!isFinite(raw)||raw<0||raw!==Math.round(raw)||raw>b[0]){out.textContent="Use a whole raw mark from 0 to "+b[0]+".";return}
   var u=umsCalc(b,raw),names=b.length===8?["A*","A","B","C","D","E"]:["A","B","C","D","E"],g="U";
   for(var i=0;i<names.length;i++)if(raw>=b[2+i]){g=names[i];break}
   var changed=b.some(function(v,i){return v!==UB.def[i]});
