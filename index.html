@@ -204,6 +204,7 @@ select{flex:1;padding:9px;border:1px solid var(--line);border-radius:10px;backgr
 .anote{margin:0;color:var(--muted);font-size:12px;line-height:1.5}
 .alink{border:0;background:none;color:var(--muted);text-decoration:underline;cursor:pointer;font:13px var(--sans);padding:4px}
 
+@media (max-width:700px){.acct{position:relative;top:auto;right:auto;display:flex;justify-content:flex-end;padding:10px 14px 0}.acct[hidden]{display:none}}
 /* ===== Vermillion Caramel theme ===== */
 .nolink{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.4}
 .nosr{background:var(--card);border:1px dashed var(--caramel);border-radius:12px;padding:10px 14px;margin:6px 0 2px;font-size:13px;color:var(--muted);line-height:1.45}
@@ -296,6 +297,7 @@ input[type=search]:focus,select:focus{border-color:var(--accent);outline:none;bo
 </style>
 </head>
 <body>
+<div class="acct" id="acct" hidden><button class="btn" id="acctbtn" type="button">Sign in to sync</button><div class="amenu" id="amenu" hidden></div></div>
 <div class="wrap">
   <section id="home">
     <div class="hero">
@@ -350,7 +352,6 @@ input[type=search]:focus,select:focus{border-color:var(--accent);outline:none;bo
   <div class="disc"><b class="brandf">Vermillion Caramel Past Papers</b><br>Paper and mark scheme links open Pearson&rsquo;s own PDFs where available, and otherwise PDFs hosted by other trusted archives. Buttons that are greyed out have no verified copy yet.<br>Unofficial student project. Not affiliated with, endorsed by or sponsored by Pearson or Edexcel. All past papers referred to are Edexcel IAL papers, © Pearson Education Ltd.</div>
 </div>
 
-<div class="acct" id="acct" hidden><button class="btn" id="acctbtn" type="button">Sign in to sync</button><div class="amenu" id="amenu" hidden></div></div>
 <div class="amodal" id="authm" hidden>
   <div class="abox" role="dialog" aria-modal="true" aria-labelledby="atitle">
     <button class="aclose" id="aclose" type="button" aria-label="Close">&times;</button>
