@@ -1953,7 +1953,7 @@ function exportData(){
     var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="vermillion-progress-"+new Date().toISOString().slice(0,10)+".json";
     document.body.appendChild(a);a.click();
     setTimeout(function(){try{URL.revokeObjectURL(a.href);a.remove()}catch(e){}},800);
-    dMsg("Exported. Keep the file somewhere safe.");
+    dMsg("Export prepared. Check your Downloads folder for the file and keep it somewhere safe. If nothing was downloaded, your browser may have blocked it: try again or use another browser.");
   }catch(e){dMsg("Couldn't create the export file in this browser.",true)}
 }
 function attKey(a){return a.id+"|"+a.ts+"|"+a.mark}
@@ -2030,15 +2030,15 @@ dataInit();
 /* ===== MY PROGRESS (public dashboard) ===== */
 function progressFor(sub,spec){
   var os=st.subject,osp=st.spec;st.spec=spec;st.subject=sub;
-  var o={total:0,done:0,att:0,sum:0,n:0,as:{t:0,d:0},a2:{t:0,d:0},asn:[],a2n:[],split:false};
+  var o={total:0,listed:0,done:0,doneOff:0,att:0,sum:0,n:0,as:{t:0,d:0},a2:{t:0,d:0},asn:[],a2n:[],split:false};
   try{
     var q=qualFor(),a2=(q&&!q.linear&&q.A2)?q.A2:null;
     allPapers().forEach(function(p){
-      var dn=!!saved.done[p.id];
-      o.total++;if(dn)o.done++;
+      var dn=!!saved.done[p.id],av=false;try{av=!!(paperUrl(p,"QP")||paperUrl(p,"MS"))}catch(e){}
+      o.listed++;if(av)o.total++;if(dn){if(av)o.done++;else o.doneOff++}
       if(saved.attempts[p.id])o.att+=saved.attempts[p.id].length;
       var sc=dn?saved.score[p.id]:null,mk=marksFor(p);if(sc!=null&&mk){o.sum+=sc/mk*100;o.n++}
-      if(a2){o.split=true;var isA2=a2.indexOf(p.unit)>-1,g=isA2?o.a2:o.as;g.t++;if(dn)g.d++;var nm=p.label||"Unit "+p.unit,L=isA2?o.a2n:o.asn;if(L.indexOf(nm)<0)L.push(nm)}
+      if(a2){o.split=true;var isA2=a2.indexOf(p.unit)>-1,g=isA2?o.a2:o.as;if(av)g.t++;if(dn&&av)g.d++;var nm=p.label||"Unit "+p.unit,L=isA2?o.a2n:o.asn;if(L.indexOf(nm)<0)L.push(nm)}
     });
   }finally{st.subject=os;st.spec=osp}
   return o;
@@ -2069,10 +2069,12 @@ function renderProgress(){
     var tp=saved.targets[sub+".papers"],tg=saved.targets[sub+".grade"];
     var c=document.createElement("div");c.className="psub";
     var h=document.createElement("div");h.className="ph";
-    var nm=document.createElement("b");nm.textContent=sub;var cnt=document.createElement("span");cnt.textContent=o.done+" of "+o.total+" papers done";
+    var nm=document.createElement("b");nm.textContent=sub;var cnt=document.createElement("span");cnt.textContent=o.done+" of "+o.total+" available papers done";
     h.appendChild(nm);h.appendChild(cnt);c.appendChild(h);
     c.insertAdjacentHTML("beforeend",bar(o.done,o.total));
     var meta=[];
+    if(o.doneOff)meta.push(o.doneOff+" more done that have no copy online here");
+    if(o.listed>o.total)meta.push((o.listed-o.total)+" of "+o.listed+" listed papers have no copy online yet, so they aren\u2019t counted");
     if(o.att)meta.push(o.att+(o.att===1?" attempt":" attempts"));
     if(o.n)meta.push("average mark "+Math.round(o.sum/o.n)+"%");
     if(o.split)meta.push("AS units ("+o.asn.join(", ")+"): "+o.as.d+" of "+o.as.t+" papers. A2 units ("+o.a2n.join(", ")+"): "+o.a2.d+" of "+o.a2.t+" papers");
@@ -2087,7 +2089,7 @@ function renderProgress(){
         pr.appendChild(gb);pr.appendChild(pt)}
       c.appendChild(pr)}
     if(tg){var tgl=document.createElement("div");tgl.className="pmeta tgt-grade";tgl.textContent=targetText(tg,P);c.appendChild(tgl)}
-    if(tp){var tb=document.createElement("div");tb.className="pmeta";tb.textContent="Target: "+o.done+" of "+tp+" papers"+(o.done>=tp?" ✓":"");c.appendChild(tb);c.insertAdjacentHTML("beforeend",bar(Math.min(o.done,tp),tp,"tgt"))}
+    if(tp){var tb=document.createElement("div");tb.className="pmeta";var od=o.done+o.doneOff;tb.textContent="Target: "+od+" of "+tp+" papers"+(od>=tp?" ✓":"");c.appendChild(tb);c.insertAdjacentHTML("beforeend",bar(Math.min(od,tp),tp,"tgt"))}
     var tr=document.createElement("div");tr.className="ptarget";
     var gl=document.createElement("label");gl.textContent="Target grade ";var gs=document.createElement("select");
     ["","A*","A","B","C","D","E"].forEach(function(g){var op=document.createElement("option");op.value=g;op.textContent=g||"none";if(g===(tg||""))op.selected=true;gs.appendChild(op)});
@@ -2097,7 +2099,7 @@ function renderProgress(){
     tr.appendChild(gl);tr.appendChild(pl);c.appendChild(tr);
     box.appendChild(c);
   });
-  aq("psum").textContent=ttot?(tdone+" of "+ttot+" papers done in your subjects, "+tatt+(tatt===1?" attempt":" attempts")+" logged."):"Choose the subjects you take to see your progress.";
+  aq("psum").textContent=ttot?(tdone+" of "+ttot+" available papers done in your subjects, "+tatt+(tatt===1?" attempt":" attempts")+" logged."):"Choose the subjects you take to see your progress.";
 }
 function lockSync(){var any=false;document.querySelectorAll(".amodal").forEach(function(m){if(!m.hidden)any=true});document.body.classList.toggle("modal-open",any)}
 function openProgress(){aq("progm").hidden=false;lockSync();renderProgress();aq("pclose").focus()}
