@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://vermillion-caramel-past-papers.netlify.app/sitemap.xml
