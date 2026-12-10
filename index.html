@@ -9,6 +9,11 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="VC Papers">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#c8402a">
 <meta name="description" content="Edexcel IAL past papers and mark schemes in one place, with difficulty ratings, a UMS calculator, an exam timer and progress tracking.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -458,6 +463,61 @@ input[type=search]:focus,select:focus{border-color:var(--accent);outline:none;bo
 #rcm .btn{width:100%;margin-top:8px}
 .amenu .note{font-size:13px;color:var(--accent);margin:4px 0}
 .tgt-grade{font-weight:600;color:var(--text)}
+
+/* ===== home: how it works, install, questions, reviews ===== */
+.info2{margin-top:34px;scroll-margin-top:16px}
+.lead2{color:var(--muted);line-height:1.6;margin:0 0 14px;max-width:70ch}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:0 0 14px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.stat b{display:block;font-family:var(--serif);font-size:26px;line-height:1.1;color:var(--accent)}
+.stat span{color:var(--muted);font-size:13px}
+.steps{list-style:none;counter-reset:st;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.steps li{counter-increment:st;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 16px 16px 58px;position:relative;line-height:1.5;color:var(--muted)}
+.steps li b{color:var(--text)}
+.steps li::before{content:counter(st);position:absolute;left:16px;top:14px;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--accent-t);display:flex;align-items:center;justify-content:center;font-weight:700}
+.itabs{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 10px}
+.itabs button{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:999px;padding:8px 14px;font:500 14px var(--sans);cursor:pointer;min-height:40px}
+.itabs button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-t)}
+.ipanel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px 18px}
+.ipanel ol{margin:10px 0;padding-left:20px;line-height:1.65}
+.ipanel li{margin:6px 0}
+.ico{display:inline-block;border:1.5px solid currentColor;border-radius:4px;padding:0 4px;font-size:12px;line-height:1.3}
+.instbtn{margin:0 0 12px;min-height:44px;padding:8px 18px;font-size:15px}
+.instdone{background:var(--card);border:1px solid var(--ok);color:var(--ok);border-radius:12px;padding:10px 14px;margin:0 0 12px;font-weight:600}
+.faq{display:grid;gap:8px}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0 16px}
+.faq summary{cursor:pointer;font-weight:600;padding:14px 26px 14px 0;list-style:none;position:relative;min-height:22px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:0;top:11px;font-size:22px;color:var(--accent);font-weight:400}
+.faq details[open] summary::after{content:"\2212"}
+.faq p{margin:0 0 14px;color:var(--muted);line-height:1.6}
+.revsum{display:flex;align-items:center;gap:10px;margin:0 0 10px;color:var(--muted)}
+.revsum b{font-family:var(--serif);font-size:28px;color:var(--text)}
+.rstars{color:var(--caramel);letter-spacing:1px}
+.revlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;margin:0 0 14px}
+.rev{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.rev p{margin:6px 0;line-height:1.55;white-space:pre-wrap;word-break:break-word}
+.rev small{color:var(--muted)}
+.fbform{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;display:grid;gap:12px;max-width:720px}
+.fbkinds{display:flex;flex-wrap:wrap;gap:8px}
+.fbkinds input{accent-color:var(--accent)}
+.fbkinds label{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:6px 12px;cursor:pointer;min-height:36px}
+.fbkinds label:has(input:checked){border-color:var(--accent);color:var(--accent);font-weight:600}
+.fbstars{border:0;padding:0;margin:0}.fbstars legend{font-weight:600;margin-bottom:4px;padding:0}
+.stars{display:inline-flex;flex-direction:row-reverse;gap:2px}
+.stars input{position:absolute;opacity:0;width:1px;height:1px}
+.stars label{cursor:pointer;width:38px;height:38px;display:flex;align-items:center;justify-content:center}
+.stars label::before{content:"\2605";font-size:30px;color:var(--line);transition:color .1s}
+.stars input:checked~label::before,.stars label:hover::before,.stars label:hover~label::before{color:var(--caramel)}
+.stars input:focus-visible+label{outline:2px solid var(--accent);border-radius:8px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.fbl{display:grid;gap:6px;font-weight:600}.fbl .opt{font-weight:400;color:var(--muted)}
+.fbl input,.fbl textarea{font:inherit;font-weight:400;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg);color:var(--text);resize:vertical}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.fbfoot{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.fbcount{color:var(--muted);font-size:13px}
+.sel{user-select:all;-webkit-user-select:all;color:var(--text)}
+@media (pointer:coarse){.fbl input,.fbl textarea{font-size:16px}}
 </style>
 </head>
 <body>
@@ -487,6 +547,91 @@ input[type=search]:focus,select:focus{border-color:var(--accent);outline:none;bo
     <div class="subjgrid" id="subjgrid"></div>
 
     <div class="note" style="margin-top:20px"><b>Unofficial student project.</b> Not affiliated with, endorsed by or sponsored by Pearson or Edexcel. The past papers and mark schemes listed here are all Edexcel IAL materials, and they remain the copyright of Pearson Education Ltd. This site only links to them. <button class="alink copybtn" type="button">Copyright and takedown</button><br><br><b>Good to know.</b> Not every unit runs in every exam session, so some series have fewer papers. A greyed-out button means no verified copy of that file is available yet.</div>
+
+    <section class="info2" id="how" aria-labelledby="howh">
+      <h2 class="pick" id="howh">How it works</h2>
+      <div class="stats" id="stats" aria-label="Site in numbers"></div>
+      <ol class="steps">
+        <li><b>Pick a subject.</b> Filter by unit, year, session or difficulty, or search a paper code.</li>
+        <li><b>Do the paper.</b> Open the question paper, start the timer, then check the mark scheme.</li>
+        <li><b>Log your mark.</b> See your percentage, UMS, series grades and a practice-based grade estimate.</li>
+      </ol>
+    </section>
+
+    <section class="info2" id="install" aria-labelledby="insth">
+      <h2 class="pick" id="insth">Use it like an app</h2>
+      <p class="lead2">Add Vermillion Caramel to your home screen or Dock. It opens in its own window with its own icon, like an app, and the site opens even without internet after your first visit. Papers still need internet. It's free and there's nothing to download from an app store.</p>
+      <div class="instdone" id="instDone" hidden>You're using the installed app. Nice!</div>
+      <button class="btn on instbtn" id="instBtn" type="button" hidden>Install the app</button>
+      <div class="itabs" role="tablist" aria-label="Your device">
+        <button type="button" role="tab" id="it-ios" aria-controls="ip-ios">iPhone and iPad</button>
+        <button type="button" role="tab" id="it-and" aria-controls="ip-and">Android</button>
+        <button type="button" role="tab" id="it-mac" aria-controls="ip-mac">Mac</button>
+        <button type="button" role="tab" id="it-win" aria-controls="ip-win">Windows and others</button>
+      </div>
+      <div class="ipanel" role="tabpanel" id="ip-ios" aria-labelledby="it-ios"><ol>
+        <li>Open this site in <b>Safari</b> (Chrome and Edge on iPhone work too).</li>
+        <li>Tap the <b>Share</b> button <span class="ico" aria-hidden="true">&#x2191;</span>: the square with an arrow pointing up. On iPhone it's at the bottom of the screen (or under <b>&middot;&middot;&middot;</b>); on iPad it's at the top.</li>
+        <li>Scroll down and tap <b>Add to Home Screen</b>.</li>
+        <li>Keep <b>Open as Web App</b> switched on if you see it, then tap <b>Add</b>. The icon appears on your home screen.</li>
+      </ol></div>
+      <div class="ipanel" role="tabpanel" id="ip-and" aria-labelledby="it-and" hidden><ol>
+        <li>Open this site in <b>Chrome</b>.</li>
+        <li>If an <b>Install the app</b> button appears above, tap it. Otherwise tap the <b>&#8942;</b> menu at the top right.</li>
+        <li>Tap <b>Add to Home screen</b>, then <b>Install</b>.</li>
+        <li>In <b>Samsung Internet</b>, tap the <b>&#9776;</b> menu, then <b>Add page to</b> and <b>Home screen</b>.</li>
+      </ol></div>
+      <div class="ipanel" role="tabpanel" id="ip-mac" aria-labelledby="it-mac" hidden><ol>
+        <li>In <b>Safari</b> (macOS Sonoma or later): choose <b>File</b> in the menu bar, then <b>Add to Dock</b>, then <b>Add</b>.</li>
+        <li>In <b>Chrome</b>: click the install icon at the right end of the address bar, or open the <b>&#8942;</b> menu, then <b>Cast, save and share</b> and <b>Install page as app</b>.</li>
+        <li>The app appears in your Dock and in Launchpad, and opens in its own window.</li>
+      </ol></div>
+      <div class="ipanel" role="tabpanel" id="ip-win" aria-labelledby="it-win" hidden><ol>
+        <li>In <b>Edge</b>: open the <b>&middot;&middot;&middot;</b> menu, then <b>Apps</b> and <b>Install this site as an app</b>.</li>
+        <li>In <b>Chrome</b>: click the install icon at the right end of the address bar, or open the <b>&#8942;</b> menu, then <b>Cast, save and share</b> and <b>Install page as app</b>.</li>
+        <li>To pin it, right-click the app in the taskbar and choose <b>Pin to taskbar</b>.</li>
+        <li><b>Firefox</b> can't install sites as apps yet. Bookmark the site, or open it in Chrome or Edge to install it.</li>
+      </ol></div>
+      <p class="anote">Menu names can differ slightly between browser versions. Your progress stays the same whether you use the site or the app on the same device; sign in to have it on every device.</p>
+    </section>
+
+    <section class="info2" id="faq" aria-labelledby="faqh">
+      <h2 class="pick" id="faqh">Common questions</h2>
+      <div class="faq">
+        <details><summary>Is it free?</summary><p>Yes. Everything on the site is free, with no ads and no paid features.</p></details>
+        <details><summary>Is this an official Pearson or Edexcel website?</summary><p>No. It's an unofficial student project and isn't affiliated with, endorsed by or sponsored by Pearson or Edexcel. The papers and mark schemes are &copy; Pearson Education Ltd.</p></details>
+        <details><summary>Where do the papers come from?</summary><p>Each button opens a PDF published on Pearson's own website where the address has been checked, or otherwise on another public online archive. Nothing is hosted or changed on this site.</p></details>
+        <details><summary>Why are some buttons greyed out?</summary><p>No verified copy of that file is online yet, or the unit wasn't examined in that session. The paper says why underneath. Pearson usually publishes papers a few months after each exam series, and they're added after that.</p></details>
+        <details><summary>How accurate are the UMS, grades and difficulty ratings?</summary><p>Raw marks, UMS maximums and the loaded official boundaries come from Pearson. UMS for other series uses those boundaries, so it's an estimate and is marked that way. UMS is worked out between boundaries, so it can be 1 or 2 off Pearson's own figure. Difficulty ratings and grade estimates are the site's own guide, not official results.</p></details>
+        <details><summary>Do I need an account?</summary><p>No. Everything works as a guest and your progress is saved in your browser. A free account (username or email and a password) keeps your progress on every device. No email is sent.</p></details>
+        <details><summary>I forgot my password. What can I do?</summary><p>Tap <b>Sign in</b>, then <b>Forgot your password?</b>, and enter your username or email and the recovery code you saved when you made your account. You can make a new code any time from the account menu.</p></details>
+        <details><summary>Is my data private?</summary><p>Accounts store only your username or email, your progress and settings. Passwords and recovery codes are stored scrambled and nobody can read them. There are no ads or tracking. Feedback is anonymous unless you add a name. You can export your progress or use the site without an account.</p></details>
+        <details><summary>Does it work offline?</summary><p>Once you've opened it, the site and your saved progress open without internet. Opening papers, signing in and syncing need internet.</p></details>
+        <details><summary>I found a broken link or a wrong number. How do I report it?</summary><p>Use the feedback form below and choose <b>Report a problem</b>. Say which paper or page it is.</p></details>
+      </div>
+    </section>
+
+    <section class="info2" id="feedback" aria-labelledby="fbh">
+      <h2 class="pick" id="fbh">Reviews and feedback</h2>
+      <div class="revsum" id="revSum"></div>
+      <div class="revlist" id="revList"></div>
+      <form class="fbform" id="fbForm" novalidate>
+        <div class="fbkinds" role="radiogroup" aria-label="What would you like to send?">
+          <label><input type="radio" name="fbk" value="review" checked> Write a review</label>
+          <label><input type="radio" name="fbk" value="idea"> Suggest an idea</label>
+          <label><input type="radio" name="fbk" value="problem"> Report a problem</label>
+        </div>
+        <fieldset class="fbstars" id="fbStars"><legend>Your rating</legend>
+          <span class="stars"><input type="radio" name="fbr" id="fbr5" value="5"><label for="fbr5" title="5 stars"><span class="vh">5 stars</span></label><input type="radio" name="fbr" id="fbr4" value="4"><label for="fbr4" title="4 stars"><span class="vh">4 stars</span></label><input type="radio" name="fbr" id="fbr3" value="3"><label for="fbr3" title="3 stars"><span class="vh">3 stars</span></label><input type="radio" name="fbr" id="fbr2" value="2"><label for="fbr2" title="2 stars"><span class="vh">2 stars</span></label><input type="radio" name="fbr" id="fbr1" value="1"><label for="fbr1" title="1 star"><span class="vh">1 star</span></label></span>
+        </fieldset>
+        <label class="fbl">Your name <span class="opt">(optional, shown with reviews)</span><input id="fbName" type="text" maxlength="40" autocomplete="nickname"></label>
+        <label class="fbl"><span id="fbMsgL">Your review</span><textarea id="fbMsg" maxlength="1000" rows="4" required></textarea></label>
+        <label class="hp" aria-hidden="true">Leave this empty<input id="fbHp" type="text" tabindex="-1" autocomplete="off"></label>
+        <div class="fbfoot"><span class="fbcount" id="fbCount">0 / 1000</span><button class="btn on" id="fbSend" type="submit">Send</button></div>
+        <div class="amsg" id="fbMsgOut" role="status"></div>
+        <p class="anote">Reviews appear here after a quick check, so spam stays out. Ideas and problem reports are only seen by the site's maker. Prefer email? <span class="sel">vermillioncaramelpastpapers@gmail.com</span></p>
+      </form>
+    </section>
   </section>
   <div id="app" hidden>
   <div class="bar"><button class="btn" id="back" type="button">&larr; All subjects</button><h1 class="brand"><span class="v">Vermillion</span> <span class="c">Caramel</span> Past Papers</h1></div>
@@ -2227,6 +2372,74 @@ function closeUms(){aq("umsm").hidden=true;lockSync();aq("umsbtn").focus()}
     box.addEventListener("touchend",function(){if(y0===null)return;var c=box.querySelector(".aclose");box.style.transition="transform .18s";
       if(dy>90&&c&&!c.hidden){box.style.transform="translateY(100%)";setTimeout(function(){box.style.transform="";box.style.transition="";c.click()},170)}else box.style.transform="";y0=null},{passive:true});
   });
+})();
+
+/* ===== home: numbers, install guide, reviews and feedback ===== */
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  /* numbers, worked out from the site's own lists */
+  try{
+    var os=st.subject,osp=st.spec,listed=0,avail=0,first=9999;
+    ["current","legacy","older"].forEach(function(sp){st.spec=sp;Object.keys(cur()).forEach(function(k){st.subject=k;allPapers().forEach(function(p){listed++;if(typeof p.year==="number"&&p.year<first)first=p.year;try{if(paperUrl(p,"QP")||paperUrl(p,"MS"))avail++}catch(e){}})})});
+    st.subject=os;st.spec=osp;
+    var n=Math.floor(avail/100)*100,stat=function(b,t){return '<div class="stat"><b>'+b+'</b><span>'+t+'</span></div>'};
+    $("stats").innerHTML=stat(n.toLocaleString("en-GB")+"+","papers with a copy online")+stat(Object.keys(SUBJECTS).length,"subjects")+stat(first,"oldest papers from")+stat("Free","no ads, no sign-up needed");
+  }catch(e){}
+  /* install guide: open the tab for this device; offer the browser's own install button when it has one */
+  var tabs=["ios","and","mac","win"];
+  function pick(k){tabs.forEach(function(t){var on=t===k;$("it-"+t).setAttribute("aria-selected",on?"true":"false");$("it-"+t).tabIndex=on?0:-1;$("ip-"+t).hidden=!on})}
+  tabs.forEach(function(t,i){var b=$("it-"+t);b.onclick=function(){pick(t)};b.onkeydown=function(e){var j=e.key==="ArrowRight"?i+1:e.key==="ArrowLeft"?i-1:-1;if(j<0&&e.key!=="ArrowLeft")return;j=(j+tabs.length)%tabs.length;pick(tabs[j]);$("it-"+tabs[j]).focus();e.preventDefault()}});
+  var ua=navigator.userAgent||"",ipad=/Macintosh/.test(ua)&&navigator.maxTouchPoints>1;
+  pick(/iPhone|iPad|iPod/.test(ua)||ipad?"ios":/Android/.test(ua)?"and":/Macintosh/.test(ua)?"mac":"win");
+  var standalone=false;try{standalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true}catch(e){}
+  if(standalone)$("instDone").hidden=false;
+  var deferred=null;
+  window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();deferred=e;$("instBtn").hidden=false});
+  $("instBtn").onclick=function(){if(!deferred)return;deferred.prompt();deferred.userChoice.then(function(){deferred=null;$("instBtn").hidden=true})};
+  window.addEventListener("appinstalled",function(){$("instBtn").hidden=true;$("instDone").hidden=false;$("instDone").textContent="Installed. You'll find Vermillion Caramel with your other apps."});
+  try{if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})})}catch(e){}
+
+  /* reviews and feedback: sent to the database; reviews show only after approval */
+  var form=$("fbForm"),msg=$("fbMsg"),out=$("fbMsgOut");
+  function kind(){var r=form.querySelector('input[name="fbk"]:checked');return r?r.value:"review"}
+  function setKind(){var k=kind();$("fbStars").hidden=k!=="review";$("fbMsgL").textContent=k==="review"?"Your review":k==="idea"?"Your idea":"What's wrong? Say which paper or page";
+    $("fbSend").textContent=k==="review"?"Post review":"Send"}
+  form.querySelectorAll('input[name="fbk"]').forEach(function(r){r.onchange=setKind});setKind();
+  msg.oninput=function(){$("fbCount").textContent=msg.value.length+" / 1000"};
+  function say(t,good){out.textContent=t;out.className="amsg"+(good?" good":"")}
+  function esc(t){var d=document.createElement("div");d.textContent=t;return d.innerHTML}
+  function stars(n){return "★★★★★".slice(0,n)+"☆☆☆☆☆".slice(0,5-n)}
+  function loadReviews(){
+    if(!AUTH_ON){$("revSum").textContent="";return}
+    fetch(AUTH.url+"/rest/v1/feedback?select=rating,name,message,created_at&kind=eq.review&approved=eq.true&order=created_at.desc&limit=24",{headers:{apikey:AUTH.key,Authorization:"Bearer "+AUTH.key}})
+      .then(function(r){if(!r.ok)throw r;return r.json()}).then(function(a){
+        a=Array.isArray(a)?a:[];
+        if(!a.length){$("revSum").textContent="No reviews yet. Be the first to write one.";$("revList").innerHTML="";return}
+        var t=0;a.forEach(function(x){t+=x.rating});var av=t/a.length;
+        $("revSum").innerHTML='<b>'+av.toFixed(1)+'</b><span class="rstars" aria-hidden="true">'+stars(Math.round(av))+'</span><span>from '+a.length+(a.length===1?" review":" reviews")+(a.length===24?" (latest 24)":"")+'</span>';
+        $("revList").innerHTML=a.map(function(x){var d=new Date(x.created_at);return '<div class="rev"><span class="rstars" role="img" aria-label="'+x.rating+' out of 5 stars">'+stars(x.rating)+'</span><p>'+esc(x.message)+'</p><small>'+esc(x.name||"A student")+' · '+d.toLocaleDateString("en-GB",{month:"short",year:"numeric"})+'</small></div>'}).join("");
+      }).catch(function(){$("revSum").textContent="Reviews can't be loaded right now."});
+  }
+  loadReviews();
+  form.onsubmit=function(e){
+    e.preventDefault();
+    var k=kind(),text=msg.value.trim(),name=$("fbName").value.trim(),r=form.querySelector('input[name="fbr"]:checked'),rating=r?Number(r.value):null;
+    if($("fbHp").value)return say("Thanks!",true);
+    if(k==="review"&&!rating)return say("Choose a star rating first.");
+    if(text.length<3)return say("Write a little more first.");
+    var last=0;try{last=Number(localStorage.getItem("pp-fb-last"))||0}catch(x){}
+    if(Date.now()-last<60000)return say("Thanks, you just sent one. Please wait a minute before sending another.");
+    if(!AUTH_ON)return say("Feedback isn't available here. Email vermillioncaramelpastpapers@gmail.com instead.");
+    $("fbSend").disabled=true;say("Sending…",true);
+    var h={apikey:AUTH.key,Authorization:"Bearer "+AUTH.key,"Content-Type":"application/json",Prefer:"return=minimal"};
+    fetch(AUTH.url+"/rest/v1/feedback",{method:"POST",headers:h,body:JSON.stringify({kind:k,rating:k==="review"?rating:null,name:name||null,message:text})})
+      .then(function(res){if(!res.ok)throw res;
+        try{localStorage.setItem("pp-fb-last",String(Date.now()))}catch(x){}
+        msg.value="";$("fbCount").textContent="0 / 1000";if(r)r.checked=false;
+        say(k==="review"?"Thanks for your review! It will appear here after a quick check.":"Thanks! Your message was sent.",true)})
+      .catch(function(res){say(res&&res.status===400?"That couldn't be sent. Check the message and try again.":"Couldn't send right now. Check your connection, or email vermillioncaramelpastpapers@gmail.com.")})
+      .then(function(){$("fbSend").disabled=false});
+  };
 })();
 </script>
 </body>
