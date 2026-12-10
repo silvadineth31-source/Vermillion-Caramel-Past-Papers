@@ -455,6 +455,7 @@ input[type=search]:focus,select:focus{border-color:var(--accent);outline:none;bo
 .rcode{font:700 24px/1.2 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.06em;text-align:center;padding:16px 10px;margin:12px 0;border:2px dashed var(--accent);border-radius:14px;background:var(--bg);color:var(--text);user-select:all;-webkit-user-select:all;word-break:break-all}
 #rcm .btn{width:100%;margin-top:8px}
 .amenu .note{font-size:13px;color:var(--accent);margin:4px 0}
+.tgt-grade{font-weight:600;color:var(--text)}
 </style>
 </head>
 <body>
@@ -757,7 +758,7 @@ function cleanStore(o){
   if(bareObj(o.score))for(k in o.score){x=o.score[k];if(okId(k)&&okMark(x))r.score[k]=lim(k,Math.round(x))}
   if(bareObj(o.attempts))for(k in o.attempts){
     if(!okId(k)||!Array.isArray(o.attempts[k]))continue;
-    var arr=[];o.attempts[k].slice(0,200).forEach(function(a){if(bareObj(a)&&okMark(a.mark)&&typeof a.ts==="number"&&isFinite(a.ts))arr.push({id:String(a.id==null?"":a.id).slice(0,40),mark:lim(k,Math.round(a.mark)),ts:a.ts})});
+    var arr=[];o.attempts[k].slice(-200).forEach(function(a){if(bareObj(a)&&okMark(a.mark)&&typeof a.ts==="number"&&isFinite(a.ts))arr.push({id:String(a.id==null?"":a.id).slice(0,40),mark:lim(k,Math.round(a.mark)),ts:a.ts})});
     if(arr.length)r.attempts[k]=arr;
   }
   if(bareObj(o.targets))for(k in o.targets){x=o.targets[k];if(okId(k)&&((typeof x==="string"&&x.length<=60)||(typeof x==="number"&&isFinite(x))))r.targets[k]=x}
@@ -945,6 +946,7 @@ function predictFor(sub,spec){
   var useAL=al&&!al.miss,r=useAL?al:as,pct=r.t/r.m*100,g=letter(pct,100),a2=null;
   if(useAL){var ss=starScore(q,r.units,function(x){var a=avg(x);return a?{t:a.u,m:a.m}:null});a2=ss.m?ss.t/ss.m*100:null;if(g==="A"&&a2!=null&&a2>=90)g="A*"}
   out.starLbl=starName(q,true);
+  out.t=r.t;out.m=r.m;if(useAL){var s2=starScore(q,r.units,function(x){var a=avg(x);return a?{t:a.u,m:a.m}:null});out.st=s2.t;out.sm=s2.m}
   out.grade=g;out.level=useAL?"A level":"AS";out.pct=Math.round(pct);out.a2=a2==null?null:Math.round(a2);
   out.units=r.units.length;out.nextNeed=(!useAL&&al&&al.miss)?names(al.miss):"";
   return out;
@@ -1551,7 +1553,7 @@ document.getElementById("go").onclick=function(){
   if(left<=0)left=minsVal()*60;
   endAt=Date.now()+left*1000;b.textContent="Pause";
   /* the clock follows real time, so it stays right even if the phone throttles a background tab */
-  tick=setInterval(function(){left=Math.max(0,Math.round((endAt-Date.now())/1000));fmt();if(left<=0){clearInterval(tick);tick=null;b.textContent="Start";document.getElementById("tlabel").textContent="Time's up."}},250);
+  tick=setInterval(function(){left=Math.max(0,Math.round((endAt-Date.now())/1000));fmt();if(left<=0){clearInterval(tick);tick=null;b.textContent="Start";document.getElementById("tlabel").textContent="Time's up.";fmt()}},250);
 };
 document.getElementById("reset").onclick=function(){
   clearInterval(tick);tick=null;document.getElementById("go").textContent="Start";
@@ -1681,9 +1683,17 @@ function pSet(st,id,x){
   if(x.attempts.length)st.attempts[id]=x.attempts.map(function(a){return {id:a.id,mark:a.mark,ts:a.ts}});
   if(x.pick)st.pick[id]=x.pick;
 }
+var MAX_ATT=200,dropN=0;
+/* keep at most MAX_ATT attempts: the one chosen to count, then the newest; counts what was left out */
+function capAtts(list,pick){
+  if(list.length<=MAX_ATT)return list;
+  var keep=list.slice().sort(function(a,b){return (b.id===pick)-(a.id===pick)||b.ts-a.ts}).slice(0,MAX_ATT);
+  dropN+=list.length-keep.length;return keep.sort(function(a,b){return a.ts-b.ts});
+}
 function pMerge(l,c){
   var have={},list=[];
-  l.attempts.concat(c.attempts).forEach(function(a){var k=attKey(a);if(!have[k]&&list.length<200){have[k]=1;list.push(a)}});
+  l.attempts.concat(c.attempts).forEach(function(a){var k=attKey(a);if(!have[k]){have[k]=1;list.push(a)}});
+  list=capAtts(list,l.pick||c.pick);
   var pick=(l.pick&&list.some(function(a){return a.id===l.pick}))?l.pick:((c.pick&&list.some(function(a){return a.id===c.pick}))?c.pick:null);
   return {done:l.done||c.done,saved:l.saved||c.saved,attempts:list,pick:pick};
 }
@@ -1734,7 +1744,7 @@ function askSync(title,text,opts){
 function askMigrate(nl,nc,nd){
   if(nc===0)return askSync("Add this device's progress to your account?","This browser already has progress on "+nl+(nl===1?" paper":" papers")+". Add it to your account so it is saved and available on all your devices?",
     [{label:"Add it to my account",mode:"merge",on:true},{label:"Not now: start my account empty (a copy of this device's progress is kept)",mode:"fresh"},{label:"Decide later",mode:"later"}]);
-  return askSync("Your progress differs","This browser has progress on "+nl+(nl===1?" paper":" papers")+" and your account has "+nc+". "+nd+(nd===1?" paper differs":" papers differ")+" between them. Merging keeps every attempt from both and removes nothing.",
+  return askSync("Your progress differs","This browser has progress on "+nl+(nl===1?" paper":" papers")+" and your account has "+nc+". "+nd+(nd===1?" paper differs":" papers differ")+" between them. Merging keeps every attempt from both (up to 200 per paper).",
     [{label:"Merge both (recommended)",mode:"merge",on:true},{label:"Use my account's progress (a copy of this device's is kept)",mode:"account"},
      {label:"Use this device's progress and replace my account's",mode:"device",confirm:"This replaces the progress saved in your account with what is in this browser. Continue?"},{label:"Decide later",mode:"later"}]);
 }
@@ -1747,6 +1757,9 @@ function syncCore(tok,rows,setRow){
   if(first&&nl&&(nc===0||nd))pre=askMigrate(nl,nc,nd);
   return pre.then(function(mode){
     if(mode==="later")return {later:true};
+    /* the question may have been open for a while, and this or another tab may have saved since:
+       work from the progress as it is now, so nothing saved meanwhile is left out of the upload */
+    local=cleanStore(saved);ls=setsOf(local);paperIds(local).forEach(function(k){ids[k]=1});dropN=0;
     var base=SY.base||{v:1,p:{},s:null},nb={v:1,p:{},s:null},m=cleanStore(local),push=[],del=[],took=0,mergedN=0;
     if(mode==="fresh"||mode==="account")syBackup(local);
     if(mode==="fresh"){m=cleanStore(null);Object.keys(ids).forEach(function(k){if(pState(cloud,k))del.push(k)});}
@@ -1782,7 +1795,7 @@ function syncCore(tok,rows,setRow){
     nb.s=setsHash(setsOf(fin));
     return cloudWrite(tok,ups,del,pushSets?setsOf(fin):null).then(function(){
       SY.base=nb;sySave();
-      return {took:took,merged:mergedN,sets:setsMerged,pushed:ups.length+del.length};
+      return {took:took,merged:mergedN,sets:setsMerged,pushed:ups.length+del.length,dropped:dropN};
     });
   });
 }
@@ -1794,7 +1807,7 @@ function syncNow(){
   var p=aToken().then(function(tok){return Promise.all([cloudRows(tok),cloudSets(tok)]).then(function(r){return syncCore(tok,r[0],r[1])})}).then(function(r){
     if(r.later){setSync("saved","Not synced yet. You chose to decide later.");return {ok:true}}
     var note="";
-    if(r.merged)note="Merged changes to "+r.merged+(r.merged===1?" paper":" papers")+" made on two devices. Nothing was removed.";
+    if(r.merged)note="Merged changes to "+r.merged+(r.merged===1?" paper":" papers")+" made on two devices."+(r.dropped?" "+r.dropped+" of the oldest attempts were left out, because a paper can hold 200.":" Nothing was removed.");
     else if(r.took)note="Updated "+r.took+(r.took===1?" paper":" papers")+" from your account.";
     setSync("saved",note);if(note)showSave(true,note);
     return {ok:true};
@@ -1931,10 +1944,12 @@ function dStat(){
 }
 function openData(){var hasB=false;try{hasB=!!localStorage.getItem("pp-guest-backup")}catch(e){}aq("dback").hidden=!hasB;aq("datam").hidden=false;lockSync();aq("dimp").hidden=true;aq("dimp").innerHTML="";dMsg("");dStat();aq("dexport").focus()}
 function closeData(){aq("datam").hidden=true;lockSync();aq("databtn").focus()}
+var MAX_FILE=40000000;   // the same limit for export and import (about 40 MB)
 function exportData(){
   try{
     var payload={app:"vermillion-caramel-past-papers",format:2,exported:new Date().toISOString(),data:cleanStore(saved)};
-    var blob=new Blob([JSON.stringify(payload,null,1)],{type:"application/json"});
+    var blob=new Blob([JSON.stringify(payload)],{type:"application/json"});
+    if(blob.size>MAX_FILE){dMsg("Your progress is too large to export as one file ("+Math.round(blob.size/1e6)+" MB; the limit is "+MAX_FILE/1e6+" MB). Please contact the site so this can be fixed.",true);return}
     var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="vermillion-progress-"+new Date().toISOString().slice(0,10)+".json";
     document.body.appendChild(a);a.click();
     setTimeout(function(){try{URL.revokeObjectURL(a.href);a.remove()}catch(e){}},800);
@@ -1958,8 +1973,8 @@ function mergeStores(cur,inc,pref){
   for(k in inc.attempts){
     var have={},list=(o.attempts[k]||[]).slice();
     list.forEach(function(a){have[attKey(a)]=1});
-    inc.attempts[k].forEach(function(a){if(!have[attKey(a)]&&list.length<200)list.push(a)});
-    o.attempts[k]=list;
+    inc.attempts[k].forEach(function(a){if(!have[attKey(a)]){have[attKey(a)]=1;list.push(a)}});
+    o.attempts[k]=capAtts(list,(pref==="theirs"&&inc.pick[k])||o.pick[k]||inc.pick[k]);
   }
   for(k in inc.targets)if(o.targets[k]==null||pref==="theirs")o.targets[k]=inc.targets[k];
   for(k in inc.pick)if(!o.pick[k]||pref==="theirs")o.pick[k]=inc.pick[k];
@@ -1980,18 +1995,19 @@ function applyStore(ns,what){
 function showImport(inc){
   var d=diffStores(saved,inc),box=aq("dimp");box.innerHTML="";box.hidden=false;
   var na=0;Object.keys(inc.attempts).forEach(function(k){na+=inc.attempts[k].length});
+  dropN=0;mergeStores(saved,inc,"mine");var willDrop=dropN;dropN=0;
   var p=document.createElement("div");
-  p.textContent="The file has "+Object.keys(inc.done).length+" done, "+Object.keys(inc.saved).length+" saved and "+na+" attempts. New to this device: "+d.newDone+" done, "+d.newSaved+" saved, "+d.newAtt+" attempts. Merging keeps every attempt from both."+(d.conf.length?" Your targets or settings differ in "+d.conf.length+" place"+(d.conf.length===1?"":"s")+".":"");
+  p.textContent="The file has "+Object.keys(inc.done).length+" done, "+Object.keys(inc.saved).length+" saved and "+na+" attempts. New to this device: "+d.newDone+" done, "+d.newSaved+" saved, "+d.newAtt+" attempts. "+(willDrop?"Warning: a paper can hold 200 attempts, so merging would leave out "+willDrop+" of the oldest attempts.":"Merging keeps every attempt from both.")+(d.conf.length?" Your targets or settings differ in "+d.conf.length+" place"+(d.conf.length===1?"":"s")+".":"");
   box.appendChild(p);
   var add=function(label,fn,on){var b=document.createElement("button");b.type="button";b.className="btn"+(on?" on":"");b.textContent=label;b.onclick=fn;box.appendChild(b)};
-  add(d.conf.length?"Merge, keep my targets and settings where they differ":"Merge into my progress",function(){applyStore(mergeStores(saved,inc,"mine"),"Merged. Nothing was removed.")},true);
+  add(d.conf.length?"Merge, keep my targets and settings where they differ":"Merge into my progress",function(){applyStore(mergeStores(saved,inc,"mine"),willDrop?"Merged. "+willDrop+" of the oldest attempts were left out (200 per paper).":"Merged. Nothing was removed.")},true);
   if(d.conf.length)add("Merge, use the file's targets and settings where they differ",function(){applyStore(mergeStores(saved,inc,"theirs"),"Merged. The file's targets and settings were used where they differed.")});
   add("Replace everything with the file",function(){applyStore(cleanStore(inc),"Replaced with the file's progress. Your previous data was kept as a backup in this browser.")});
   add("Cancel",function(){box.hidden=true;box.innerHTML="";dMsg("")});
 }
 function readImport(file){
   if(!file)return;
-  if(file.size>5000000)return dMsg("That file is too big to be a progress export.",true);
+  if(file.size>MAX_FILE)return dMsg("That file is too big to be a progress export (over "+MAX_FILE/1e6+" MB).",true);
   var fr=new FileReader();
   fr.onerror=function(){dMsg("Couldn't read that file.",true)};
   fr.onload=function(){
@@ -2014,7 +2030,7 @@ dataInit();
 /* ===== MY PROGRESS (public dashboard) ===== */
 function progressFor(sub,spec){
   var os=st.subject,osp=st.spec;st.spec=spec;st.subject=sub;
-  var o={total:0,done:0,att:0,sum:0,n:0,as:{t:0,d:0},a2:{t:0,d:0},split:false};
+  var o={total:0,done:0,att:0,sum:0,n:0,as:{t:0,d:0},a2:{t:0,d:0},asn:[],a2n:[],split:false};
   try{
     var q=qualFor(),a2=(q&&!q.linear&&q.A2)?q.A2:null;
     allPapers().forEach(function(p){
@@ -2022,12 +2038,24 @@ function progressFor(sub,spec){
       o.total++;if(dn)o.done++;
       if(saved.attempts[p.id])o.att+=saved.attempts[p.id].length;
       var sc=dn?saved.score[p.id]:null,mk=marksFor(p);if(sc!=null&&mk){o.sum+=sc/mk*100;o.n++}
-      if(a2){o.split=true;var g=a2.indexOf(p.unit)>-1?o.a2:o.as;g.t++;if(dn)g.d++}
+      if(a2){o.split=true;var isA2=a2.indexOf(p.unit)>-1,g=isA2?o.a2:o.as;g.t++;if(dn)g.d++;var nm=p.label||"Unit "+p.unit,L=isA2?o.a2n:o.asn;if(L.indexOf(nm)<0)L.push(nm)}
     });
   }finally{st.subject=os;st.spec=osp}
   return o;
 }
 function bar(d,t,cls){var w=t?Math.round(d/t*100):0;return '<div class="pbar '+(cls||"")+'"><i style="width:'+w+'%"></i></div>'}
+var GR=["U","E","D","C","B","A","A*"],GF={A:.8,B:.7,C:.6,D:.5,E:.4};
+function targetText(tg,P){
+  if(!P||P.na)return "Target grade "+tg+" saved as your goal.";
+  if(P.locked)return "Target grade "+tg+": you\u2019ll see how close you are once the grade estimate below unlocks.";
+  var lv=P.level;
+  if(GR.indexOf(P.grade)>=GR.indexOf(tg))return "Target "+tg+": on track. Your "+lv+" estimate is "+P.grade+".";
+  var need=0,parts=[];
+  var f=tg==="A*"?.8:GF[tg];need=Math.max(0,Math.ceil(f*P.m-P.t));if(need)parts.push("about "+need+" more UMS in total");
+  if(tg==="A*"&&lv==="A level"&&P.sm){var ns=Math.max(0,Math.ceil(.9*P.sm-P.st));if(ns)parts.push("about "+ns+" more UMS across "+P.starLbl)}
+  if(tg==="A*"&&lv!=="A level")parts.push("A* is only awarded for the full A level");
+  return "Target "+tg+": your "+lv+" estimate is "+P.grade+". To reach "+tg+" you need "+(parts.join(", and ")||"a little more")+".";
+}
 function renderProgress(){
   var spec=aq("pspec").value,subs=Object.keys(spec==="legacy"?LEGACY:spec==="older"?OLDER:SUBJECTS),box=aq("plist");
   box.innerHTML="";var mine=Array.isArray(saved.prefs.subjects)?saved.prefs.subjects:[],ch=aq("pchips");ch.innerHTML="";
@@ -2047,7 +2075,7 @@ function renderProgress(){
     var meta=[];
     if(o.att)meta.push(o.att+(o.att===1?" attempt":" attempts"));
     if(o.n)meta.push("average mark "+Math.round(o.sum/o.n)+"%");
-    if(o.split)meta.push("AS papers "+o.as.d+" of "+o.as.t+", A2 papers "+o.a2.d+" of "+o.a2.t);
+    if(o.split)meta.push("AS units ("+o.asn.join(", ")+"): "+o.as.d+" of "+o.as.t+" papers. A2 units ("+o.a2n.join(", ")+"): "+o.a2.d+" of "+o.a2.t+" papers");
     if(meta.length){var mt=document.createElement("div");mt.className="pmeta";mt.textContent=meta.join(" · ");c.appendChild(mt)}
     var P=predictFor(sub,spec);
     if(!P.na){var pr=document.createElement("div");pr.className="pred"+(P.locked?" lock":"");
@@ -2058,11 +2086,12 @@ function renderProgress(){
         pt.textContent="Practice-based "+P.level+" estimate · "+P.pct+"% UMS"+(P.a2!=null?" ("+P.starLbl+" "+P.a2+"%)":"")+" · one figure per unit, from your "+P.perUnit+" most recent marked papers of each"+(P.spec==="legacy"?", legacy spec":"")+"."+(P.nextNeed?" Mark "+P.nextNeed+" for an A level estimate.":"")+" Based on your practice marks and estimated UMS. Not an official or predicted result.";
         pr.appendChild(gb);pr.appendChild(pt)}
       c.appendChild(pr)}
+    if(tg){var tgl=document.createElement("div");tgl.className="pmeta tgt-grade";tgl.textContent=targetText(tg,P);c.appendChild(tgl)}
     if(tp){var tb=document.createElement("div");tb.className="pmeta";tb.textContent="Target: "+o.done+" of "+tp+" papers"+(o.done>=tp?" ✓":"");c.appendChild(tb);c.insertAdjacentHTML("beforeend",bar(Math.min(o.done,tp),tp,"tgt"))}
     var tr=document.createElement("div");tr.className="ptarget";
     var gl=document.createElement("label");gl.textContent="Target grade ";var gs=document.createElement("select");
     ["","A*","A","B","C","D","E"].forEach(function(g){var op=document.createElement("option");op.value=g;op.textContent=g||"none";if(g===(tg||""))op.selected=true;gs.appendChild(op)});
-    gs.onchange=function(){if(gs.value)saved.targets[sub+".grade"]=gs.value;else delete saved.targets[sub+".grade"];persist()};gl.appendChild(gs);
+    gs.onchange=function(){if(gs.value)saved.targets[sub+".grade"]=gs.value;else delete saved.targets[sub+".grade"];persist();renderProgress()};gl.appendChild(gs);
     var pl=document.createElement("label");pl.textContent="Papers to finish ";var pi=document.createElement("input");pi.type="number";pi.min="0";pi.max="999";pi.step="1";pi.value=tp!=null?tp:"";
     pi.onchange=function(){var v=Math.round(Number(pi.value));if(pi.value===""||!isFinite(v)||v<=0){delete saved.targets[sub+".papers"]}else saved.targets[sub+".papers"]=Math.min(v,999);persist();renderProgress()};pl.appendChild(pi);
     tr.appendChild(gl);tr.appendChild(pl);c.appendChild(tr);
@@ -2141,7 +2170,7 @@ function openUms(){aq("umsm").hidden=false;lockSync();if(!aq("usub").options.len
 function closeUms(){aq("umsm").hidden=true;lockSync();aq("umsbtn").focus()}
 (function(){
   aq("umsbtn").onclick=openUms;aq("uclose").onclick=closeUms;
-  aq("uspec").onchange=uFillSubs;aq("usub").onchange=uFillUnits;aq("uunit").onchange=uBounds;aq("umark").oninput=uRun;aq("ureset").onclick=uBounds;
+  aq("uspec").onchange=function(){aq("umark").value="";uFillSubs()};aq("usub").onchange=function(){aq("umark").value="";uFillUnits()};aq("uunit").onchange=function(){aq("umark").value="";uBounds()};aq("umark").oninput=uRun;aq("ureset").onclick=uBounds;
   document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!aq("umsm").hidden)closeUms()});
   aq("umsm").addEventListener("click",function(e){if(e.target===aq("umsm"))closeUms()});
 })();
