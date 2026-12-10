@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Vermillion Caramel Past Papers</title>
-<meta name="claude:search" content="A past papers site for Edexcel International A Level students. Browse papers by subject and unit, track marks, convert raw marks to UMS and grades, see predicted grades, and optionally sign in to sync progress. Works on phones with a bottom tab bar and on tablets. Warm cream and red design; also known as a past paper tracker.">
+<meta name="claude:search" content="A past papers site for Edexcel International A Level students. Browse papers by subject and unit, track marks, convert raw marks to UMS and grades, see practice-based grade estimates, and optionally sign in to sync progress. Works on phones with a bottom tab bar and on tablets. Warm cream and red design; also known as a past paper tracker.">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
@@ -289,6 +289,7 @@ body.modal-open{overflow:hidden}
 @media (min-width:1024px){#list .series{grid-column:1/-1}.stitle{font-size:13px}.srow{font-size:17px}.grade{font-size:38px}.snote{font-size:14px}}
 .paper{cursor:pointer}
 .paper.sel{border-color:var(--accent);box-shadow:0 0 0 2px var(--glow1)}
+.paper:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .tlabel{flex-basis:100%;font-size:12px;color:var(--muted);margin-top:2px}
 @media (min-width:1024px){.tlabel{font-size:14px}}
 .marks{font-size:12px;font-weight:600;color:var(--caramel-t);margin-top:3px}
@@ -451,6 +452,9 @@ input[type=search]:focus,select:focus{border-color:var(--accent);outline:none;bo
 @media (max-width:380px){.acts .btn{font-size:13px;padding:6px 3px;white-space:normal}.mnav button{font-size:10.5px}}
 @keyframes vcSheet{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
 @media (prefers-reduced-motion:reduce){.amodal .abox{animation:none!important}}
+.rcode{font:700 24px/1.2 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.06em;text-align:center;padding:16px 10px;margin:12px 0;border:2px dashed var(--accent);border-radius:14px;background:var(--bg);color:var(--text);user-select:all;-webkit-user-select:all;word-break:break-all}
+#rcm .btn{width:100%;margin-top:8px}
+.amenu .note{font-size:13px;color:var(--accent);margin:4px 0}
 </style>
 </head>
 <body>
@@ -462,7 +466,7 @@ input[type=search]:focus,select:focus{border-color:var(--accent);outline:none;bo
       <h1><span class="v">Vermillion</span> <span class="c">Caramel</span> <span class="pp">Past Papers</span></h1>
       <p class="lead">Every Edexcel IAL past paper in one place. Choose your subject, then browse by unit, year and exam session.</p>
       <div class="feats">
-        <div class="fcard" tabindex="0"><span class="ficon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h9a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h9"/><path d="M9 8h5"/></svg></span><h2 class="fh">14 subjects</h2><p>Physics, Chemistry, Biology, Maths, Further Pure Maths, Economics, Business and more. Covers the current spec (2019 onwards), the legacy spec (2014 to 2018) and older papers back to 2001.</p><div class="fpeek" aria-hidden="true"><div class="pk-bar"><i></i><i></i><i></i><span>All subjects</span></div><div class="pk-body"><div class="pk-grid"><span>Physics</span><span>Biology</span><span>Chemistry</span><span>Maths</span><span>Further Pure Maths</span><span>Economics</span><span>Accounting</span><span>Geography</span><span>History</span><span>Psychology</span><span>ICT</span><span>Law</span><span>Computer Science</span></div></div></div></div>
+        <div class="fcard" tabindex="0"><span class="ficon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h9a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h9"/><path d="M9 8h5"/></svg></span><h2 class="fh">14 subjects</h2><p>Physics, Chemistry, Biology, Maths, Further Pure Maths, Economics, Business and more. Covers the current spec (2019 onwards), the legacy spec (2014 to 2018) and older papers back to 2001.</p><div class="fpeek" aria-hidden="true"><div class="pk-bar"><i></i><i></i><i></i><span>All subjects</span></div><div class="pk-body"><div class="pk-grid"><span>Physics</span><span>Biology</span><span>Chemistry</span><span>Maths</span><span>Further Pure Maths</span><span>Economics</span><span>Business</span><span>Accounting</span><span>Geography</span><span>History</span><span>Psychology</span><span>ICT</span><span>Law</span><span>Computer Science</span></div></div></div></div>
         <div class="fcard" tabindex="0"><span class="ficon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg></span><h2 class="fh">Papers and mark schemes</h2><p>One click opens the PDF, ready to download: Pearson&rsquo;s own where verified, otherwise another trusted online archive. Any paper that is not available says why.</p><div class="fpeek" aria-hidden="true"><div class="pk-bar"><i></i><i></i><i></i><span>Physics · June 2025</span></div><div class="pk-body"><div class="paper"><div><div class="code">Unit 4 · WPH14</div><div class="name">Further Mechanics, Fields and Particles</div><div class="marks">Out of 90 marks · 1h 45m</div></div><div class="acts"><span class="btn">Question paper</span><span class="btn">Mark scheme</span><span class="btn">Mark done</span></div></div><div class="pk-note">Opens the PDF, ready to download.</div></div></div></div>
         <div class="fcard" tabindex="0"><span class="ficon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.2-4.2"/></svg></span><h2 class="fh">Find anything fast</h2><p>Filter by unit, year, session, paper code, difficulty or your own progress.</p><div class="fpeek" aria-hidden="true"><div class="pk-bar"><i></i><i></i><i></i><span>Filters</span></div><div class="pk-body"><div class="tabs"><span class="tab on">Physics</span><span class="tab">Chemistry</span><span class="tab">Maths</span></div><div class="pk-input">Search by code, e.g. WPH14</div><div class="pk-input">Any difficulty &#9662;</div><div class="chips"><span class="chip on">All units</span><span class="chip">Unit 1</span><span class="chip">Unit 2</span><span class="chip">Unit 3</span></div></div></div></div>
         <div class="fcard" tabindex="0"><span class="ficon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16a8 8 0 1 1 16 0"/><path d="M12 16l4-5"/><circle cx="12" cy="16" r="1.2"/></svg></span><h2 class="fh">Difficulty ratings</h2><p>Every paper is rated 1 to 10, from Very Easy to Very Hard. Most come from how many marks an A needed that series; where there is no boundary data, the rating is the unit&rsquo;s typical level and says so.</p><div class="fpeek" aria-hidden="true"><div class="pk-bar"><i></i><i></i><i></i><span>Difficulty</span></div><div class="pk-body"><div class="paper"><div><div class="code">Unit 4 · WPH14</div><div class="name">Further Mechanics, Fields and Particles</div><div class="marks">Out of 90 marks · 1h 45m</div><div class="diff"><span class="dot" style="background:hsl(56,65%,48%)"></span>Difficulty 7/10 <span class="dm">· Moderate · assessed (medium confidence)</span></div></div></div><div class="pk-scale"><span>Very Easy</span><i></i><span>Very Hard</span></div></div></div></div>
@@ -470,10 +474,10 @@ input[type=search]:focus,select:focus{border-color:var(--accent);outline:none;bo
         <div class="fcard" tabindex="0"><span class="ficon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></span><h2 class="fh">Log your score</h2><p>Mark a paper as done, type your mark and press Enter to see your percentage and UMS. Sat it again? Add more attempts and tick the one that counts.</p><div class="fpeek" aria-hidden="true"><div class="pk-bar"><i></i><i></i><i></i><span>Your marks</span></div><div class="pk-body"><div class="paper"><div><div class="code">Unit 1 · WPH11</div><div class="name">Mechanics and Materials</div><div class="marks">Out of 80 marks · 1h 30m</div></div><div class="acts"><span class="btn on">&#10003; Done</span></div><div class="score"><span class="lbl">Your marks</span><span class="pk-num">61</span><span class="of">/ 80</span><span class="pct">76% · 96/120 UMS</span></div></div></div></div></div>
         <div class="fcard" tabindex="0"><span class="ficon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="M9 13.5L7.5 21 12 18.5 16.5 21 15 13.5"/></svg></span><h2 class="fh">Series grades</h2><p>Enter every unit from one exam series to get your AS or A level grade. Tap or hover over the <i>i</i> to see what each grade needs.</p><div class="fpeek" aria-hidden="true"><div class="pk-bar"><i></i><i></i><i></i><span>Physics · January 2025</span></div><div class="pk-body"><div class="series"><div class="stitle">Series result</div><div class="srow"><span>AS Physics</span><span>262 / 300 UMS</span><span class="gwrap"><b class="grade">A</b><span class="ibtn">i</span></span></div><div class="srow"><span>A level Physics</span><span>514 / 600 UMS</span><span class="gwrap"><b class="grade">A</b><span class="ibtn">i</span></span></div><div class="snote">Needs 270 of 300 UMS across the A2 units for an A*; you have 252.</div><div class="snote">UMS uses this series&rsquo; official grade boundaries.</div></div></div></div></div>
         <div class="fcard" tabindex="0"><span class="ficon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8"/><path d="M8 11h2M12 11h2M16 11h0M8 15h2M12 15h2M8 18h2M12 18h2"/></svg></span><h2 class="fh">UMS calculator</h2><p>Turn any raw mark into UMS and a unit grade. The January 2025 boundaries are loaded, and you can type in any other series&rsquo; boundaries for an exact result.</p><div class="fpeek" aria-hidden="true"><div class="pk-bar"><i></i><i></i><i></i><span>UMS calculator</span></div><div class="pk-body"><div class="ures"><b>91</b> / 120 UMS &middot; unit grade <b>B</b><br><span class="snote">58 of 80 raw marks (73%). WPH11, January 2025 boundaries.</span></div></div></div></div>
-        <div class="fcard" tabindex="0"><span class="ficon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18l5-6 4 3 7-9"/><path d="M15 6h5v5"/></svg></span><h2 class="fh">Predicted grade</h2><p>Once you have marked 10 papers in a subject, the site predicts your AS or A level grade from your most recent UMS, including the A* rule.</p><div class="fpeek" aria-hidden="true"><div class="pk-bar"><i></i><i></i><i></i><span>My progress · Physics</span></div><div class="pk-body"><div class="pred"><b class="pg">A</b><span class="pl">Predicted A level grade &middot; average 83% UMS (A2 units 86%) &middot; from 14 marked papers.</span></div></div></div></div>
+        <div class="fcard" tabindex="0"><span class="ficon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18l5-6 4 3 7-9"/><path d="M15 6h5v5"/></svg></span><h2 class="fh">Grade estimate</h2><p>Mark 10 papers in a subject, with at least one for every unit, and see a practice-based AS or A level estimate from your recent UMS, including the A* rule. It is a guide, not an official grade.</p><div class="fpeek" aria-hidden="true"><div class="pk-bar"><i></i><i></i><i></i><span>My progress · Physics</span></div><div class="pk-body"><div class="pred"><b class="pg">A</b><span class="pl">Practice-based A level estimate &middot; 83% UMS (A2 units 86%) &middot; one figure per unit.</span></div></div></div></div>
         <div class="fcard" tabindex="0"><span class="ficon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/></svg></span><h2 class="fh">My progress</h2><p>Pick the subjects you take and see papers done, attempts, AS and A2 progress, and your own target grade and paper goals for each one.</p><div class="fpeek" aria-hidden="true"><div class="pk-bar"><i></i><i></i><i></i><span>My progress</span></div><div class="pk-body"><div class="tabs"><span class="tab on">Physics</span><span class="tab on">Maths</span><span class="tab">Chemistry</span></div><div class="psub"><div class="ph"><b>Physics</b><span>18 of 132 papers done</span></div><div class="pbar"><i style="width:14%"></i></div><div class="pmeta">Target grade A* &middot; 25 attempts</div></div></div></div></div>
         <div class="fcard" tabindex="0"><span class="ficon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><h2 class="fh">Your progress stays yours</h2><p id="fcPriv">Use the site as a guest and your progress stays in this browser, or create a free account with a username to keep it on every device. You can export a backup any time.</p><div class="fpeek" aria-hidden="true"><div class="pk-bar"><i></i><i></i><i></i><span>Saved on this device</span></div><div class="pk-body"><div class="paper"><div><div class="code">Unit 2 · WPH12</div><div class="name">Waves and Electricity</div></div><div class="acts"><span class="btn on">Done &#10003;</span><span class="btn on">&#9733; Saved</span></div></div><div class="pk-note" id="fcPrivNote">Stored in this browser only. No account, and nobody else can see it.</div></div></div></div>
-        <div class="fcard" tabindex="0"><span class="ficon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 11v5"/><circle cx="12" cy="8" r=".6"/></svg></span><h2 class="fh">Honest numbers</h2><p>Official figures and estimates are always labelled. UMS for other series is marked (est.), and the UMS calculator explains exactly what comes from Pearson and what does not.</p><div class="fpeek" aria-hidden="true"><div class="pk-bar"><i></i><i></i><i></i><span>How accurate?</span></div><div class="pk-body"><div class="pmeta"><b>Official:</b> raw marks, UMS maximums, January 2025 boundaries, the A* rule.<br><b>Estimated:</b> UMS for other series, difficulty ratings, predicted grades.</div></div></div></div>
+        <div class="fcard" tabindex="0"><span class="ficon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 11v5"/><circle cx="12" cy="8" r=".6"/></svg></span><h2 class="fh">Honest numbers</h2><p>Official figures and estimates are always labelled. UMS for other series is marked (estimate), and the UMS calculator explains exactly what comes from Pearson and what does not.</p><div class="fpeek" aria-hidden="true"><div class="pk-bar"><i></i><i></i><i></i><span>How accurate?</span></div><div class="pk-body"><div class="pmeta"><b>Official:</b> raw marks, UMS maximums, January 2025 boundaries, the A* rule.<br><b>Estimated:</b> UMS for other series, difficulty ratings, grade estimates.</div></div></div></div>
       </div>
     </div>
     <h2 class="pick">Choose a subject</h2>
@@ -521,12 +525,24 @@ input[type=search]:focus,select:focus{border-color:var(--accent);outline:none;bo
     <p class="asub">Keep your progress on every device. You can still use the site without an account.</p>
     <div class="atabs"><button id="tabin" type="button" class="on">Sign in</button><button id="tabup" type="button">Create account</button></div>
     <label id="auw">Username or email<input id="au" type="text" autocomplete="username" maxlength="120" autocapitalize="none" spellcheck="false"></label>
+    <label id="arcw" hidden>Recovery code<input id="arc" type="text" autocomplete="off" maxlength="24" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX-XXXX"></label>
     <label id="apw"><span id="aplbl">Password</span><input id="ap" type="password" autocomplete="current-password"></label>
     <label id="ap2w" hidden>Repeat password<input id="ap2" type="password" autocomplete="new-password"></label>
     <div class="amsg" id="amsg" role="alert"></div>
     <button class="btn on" id="asubmit" type="button">Sign in</button>
     <p class="anote" id="anote"></p>
+    <button class="alink" id="aforgot" type="button">Forgot your password?</button>
     <button class="alink" id="aguest" type="button">Continue as a guest</button>
+  </div>
+</div>
+<div class="amodal" id="rcm" hidden>
+  <div class="abox" role="dialog" aria-modal="true" aria-labelledby="rctitle">
+    <h2 id="rctitle">Save your recovery code</h2>
+    <p class="asub">If you ever forget your password, this code lets you set a new one. It is shown only once and nobody, including this site, can see it again. Write it down or keep it somewhere safe.</p>
+    <div class="rcode" id="rcode"></div>
+    <div class="amsg" id="rcmsg" role="status"></div>
+    <button class="btn" id="rccopy" type="button">Copy code</button>
+    <button class="btn on" id="rcok" type="button">I've saved it</button>
   </div>
 </div>
 <div class="amodal" id="progm" hidden>
@@ -558,7 +574,7 @@ input[type=search]:focus,select:focus{border-color:var(--accent);outline:none;bo
     <button class="btn" id="ureset" type="button">Reset boundaries</button>
     <details class="aboutn"><summary>How accurate are the numbers on this site?</summary>
       <p><b>Official (from Pearson).</b> Maximum raw marks and UMS for each unit; which units make up each AS and A level; the grade boundaries for January 2025 (current specification), which I checked against Pearson's published January 2025 boundaries; the A* rule (an overall A plus at least 90% of the A2 UMS).</p>
-      <p><b>Estimated.</b> UMS and series grades for every other series. They reuse the January 2025 (current) or October 2018 (legacy) boundaries, and real boundaries move a little each series, so these can be a few UMS out. The pages say "(est.)" when this applies. Law and ICT boundaries come from a single series each. The straight-line conversion between boundaries is the standard method, but Pearson does not publish the formula, so treat it as a close guide, not a certificate.</p>
+      <p><b>Estimated.</b> UMS and series grades for every other series. They reuse the January 2025 (current) or October 2018 (legacy) boundaries, and real boundaries move a little each series, so these can be a few UMS out. The pages say "(estimate)" when this applies. Law and ICT boundaries come from a single series each. The straight-line conversion between boundaries is the standard method, but Pearson does not publish the formula, so treat it as a close guide, not a certificate.</p>
       <p><b>The site's own opinion.</b> Difficulty ratings are my estimates from boundary history, not Pearson's.</p>
       <p><b>Not calculated.</b> Legacy Further Pure Maths and Geography (boundaries not loaded), papers from 2009 to 2013, and Computer Science (not examined yet).</p>
       <p>For an exact result for any series, type that series' published boundaries into the boxes above.</p></details>
@@ -576,7 +592,7 @@ input[type=search]:focus,select:focus{border-color:var(--accent);outline:none;bo
     <h2 id="ctitle">Copyright and takedown</h2>
     <p class="asub">Vermillion Caramel Past Papers is an unofficial student project. It is not affiliated with, endorsed by or sponsored by Pearson or Edexcel.</p>
     <p class="cp"><b>No papers are hosted here.</b> Every Question paper and Mark scheme button is a link to a PDF published on Pearson&rsquo;s own website or on another public online archive. This site does not copy, store or change those files.</p>
-    <p class="cp"><b>Who owns what.</b> The past papers, mark schemes, examiner reports and grade boundaries are &copy; Pearson Education Ltd. Edexcel is a Pearson brand. The difficulty ratings, UMS estimates and predicted grades are this site&rsquo;s own work and are not Pearson&rsquo;s.</p>
+    <p class="cp"><b>Who owns what.</b> The past papers, mark schemes, examiner reports and grade boundaries are &copy; Pearson Education Ltd. Edexcel is a Pearson brand. The difficulty ratings, UMS estimates and grade estimates are this site&rsquo;s own work and are not Pearson&rsquo;s.</p>
     <p class="cp"><b>Asking for a link to be removed.</b> If you own the copyright in something linked here and want the link taken down, email <a href="mailto:vermillioncaramelpastpapers@gmail.com?subject=Takedown%20request">vermillioncaramelpastpapers@gmail.com</a>. Say which paper or link it is and that you are the owner or act for them. Links are removed as soon as possible after a valid request.</p>
     <a class="btn on" id="cmail" href="mailto:vermillioncaramelpastpapers@gmail.com?subject=Takedown%20request">Email a takedown request</a>
   </div>
@@ -731,16 +747,17 @@ var st={subject:"Physics",unit:0,status:"all",spec:"current",session:"",q:"",dif
 var SAVE_KEY="pp-state",STORE_OK=true,loadWarn="",raw=null,saveTimer=0;
 var BADK={"__proto__":1,"constructor":1,"prototype":1};
 function bareObj(o){return !!o&&typeof o==="object"&&!Array.isArray(o)}
-function okId(k){return typeof k==="string"&&k.length<=90&&!BADK[k]&&/^[A-Za-z0-9._ -]+$/.test(k)}
+function okId(k){return typeof k==="string"&&k.length<=90&&!BADK[k]&&/^[A-Za-z0-9._ \/-]+$/.test(k)}
 function okMark(x){return typeof x==="number"&&isFinite(x)&&x>=0&&x<=1000}
 function cleanStore(o){
   var r={v:2,done:{},saved:{},score:{},attempts:{},pick:{},targets:{},prefs:{},_t:0},k,x;
   if(!bareObj(o))return r;
   ["done","saved"].forEach(function(f){if(bareObj(o[f]))for(k in o[f])if(okId(k)&&o[f][k]===true)r[f][k]=true});
-  if(bareObj(o.score))for(k in o.score){x=o.score[k];if(okId(k)&&okMark(x))r.score[k]=Math.round(x)}
+  var lim=function(k,m){return /^YLA1\//.test(k)?Math.min(100,m):m};
+  if(bareObj(o.score))for(k in o.score){x=o.score[k];if(okId(k)&&okMark(x))r.score[k]=lim(k,Math.round(x))}
   if(bareObj(o.attempts))for(k in o.attempts){
     if(!okId(k)||!Array.isArray(o.attempts[k]))continue;
-    var arr=[];o.attempts[k].slice(0,200).forEach(function(a){if(bareObj(a)&&okMark(a.mark)&&typeof a.ts==="number"&&isFinite(a.ts))arr.push({id:String(a.id==null?"":a.id).slice(0,40),mark:Math.round(a.mark),ts:a.ts})});
+    var arr=[];o.attempts[k].slice(0,200).forEach(function(a){if(bareObj(a)&&okMark(a.mark)&&typeof a.ts==="number"&&isFinite(a.ts))arr.push({id:String(a.id==null?"":a.id).slice(0,40),mark:lim(k,Math.round(a.mark)),ts:a.ts})});
     if(arr.length)r.attempts[k]=arr;
   }
   if(bareObj(o.targets))for(k in o.targets){x=o.targets[k];if(okId(k)&&((typeof x==="string"&&x.length<=60)||(typeof x==="number"&&isFinite(x))))r.targets[k]=x}
@@ -813,7 +830,7 @@ function dayTs(v){
 function umsOfficial(p){return (p.year===2025&&p.session==="January"&&p.code.indexOf("WIT")!==0)||(p.year===2018&&p.session==="October")}
 function markText(p,v){
   var mk=marksFor(p),b=bnd(p),u=(v!=null)?umsFor(p,v):null;
-  return (mk&&v!=null)?Math.round(v/mk*100)+"%"+(u!=null&&b?" · "+u+"/"+b[1]+" UMS"+(umsOfficial(p)?"":" (est.)"):""):"";
+  return (mk&&v!=null)?Math.round(v/mk*100)+"%"+(u!=null&&b?" · "+u+"/"+b[1]+" UMS"+(umsOfficial(p)?"":" (estimate)"):""):"";
 }
 window.addEventListener("storage",function(e){
   if(e.key!==SAVE_KEY||!e.newValue)return;
@@ -821,7 +838,7 @@ window.addEventListener("storage",function(e){
 });
 var MARKS={WBS11:80,WBS12:80,WBS13:80,WBS14:80,WIT11:80,WIT12:80,WIT13:80,WIT14:80,WAC11:200,WAC12:200,WBI11:80,WBI12:80,WBI13:50,WBI14:90,WBI15:90,WBI16:50,WCH11:80,WCH12:80,WCH13:50,WCH14:90,WCH15:90,WCH16:50,WEC11:80,WEC12:80,WEC13:80,WEC14:80,WFM01:75,WFM02:75,WFM03:75,WME01:75,WME02:75,WME03:75,WST01:75,WST02:75,WGE01:90,WGE02:60,WGE03:90,WGE04:60,WHI01:50,WHI02:50,WHI03:50,WHI04:50,WMA11:75,WMA12:75,WMA13:75,WMA14:75,WPH11:80,WPH12:80,WPH13:50,WPH14:90,WPH15:90,WPH16:50,WPS01:64,WPS02:96,WPS03:64,WPS04:96};
 var MARKS_LEG={WPH01:80,WPH02:80,WPH03:40,WPH04:80,WPH05:80,WPH06:40,WBI01:80,WBI02:80,WBI03:40,WBI04:90,WBI05:90,WBI06:50,WCH01:80,WCH02:80,WCH03:50,WCH04:90,WCH05:90,WCH06:50,WMA01:125,WMA02:125,WME01:75,WME02:75,WST01:72,WST02:75,WEC01:80,WEC02:80,WEC03:80,WEC04:80,WHI01:50,WHI02:50,WHI03:50,WHI04:50,WAC11:200,WAC12:200,WPS01:64,WPS02:96,WPS03:64,WPS04:96};
-function marksFor(p){return p.year<=2013?MARKS_OLD[p.code]:p.year<=2018?MARKS_LEG[p.code]:MARKS[p.code]}
+function marksFor(p){if(p.code.indexOf("YLA1")===0)return 100;return p.year<=2013?MARKS_OLD[p.code]:p.year<=2018?MARKS_LEG[p.code]:MARKS[p.code]}
 var DUR={WBS11:120,WBS12:120,WBS13:120,WBS14:120,WAC11:180,WAC12:180,WBI11:90,WBI12:90,WBI13:80,WBI14:105,WBI15:105,WBI16:80,WCH11:90,WCH12:90,WCH13:80,WCH14:105,WCH15:105,WCH16:80,WEC11:105,WEC12:105,WEC13:120,WEC14:120,WFM01:90,WFM02:90,WFM03:90,WME01:90,WME02:90,WME03:90,WST01:90,WST02:90,WGE01:105,WGE02:90,WGE03:120,WGE04:90,WHI01:120,WHI02:120,WHI03:120,WHI04:120,WIT11:120,WIT12:180,WIT13:120,WIT14:180,"YLA1/01":180,"YLA1/02":180,WMA11:90,WMA12:90,WMA13:90,WMA14:90,WPH11:90,WPH12:90,WPH13:80,WPH14:105,WPH15:105,WPH16:80,WPS01:90,WPS02:120,WPS03:90,WPS04:120};
 var DUR_LEG={WPH01:90,WPH02:90,WPH03:80,WPH04:95,WPH05:95,WPH06:80,WBI01:90,WBI02:90,WBI03:90,WBI04:90,WBI05:105,WBI06:90,WCH01:90,WCH02:90,WCH03:75,WCH04:100,WCH05:100,WCH06:75,WMA01:150,WMA02:150,WME01:90,WME02:90,WST01:90,WST02:90,WEC01:90,WEC02:90,WEC03:120,WEC04:120,WAC11:180,WAC12:180,WHI01:120,WHI02:120,WHI03:120,WHI04:120,"YLA1/01":180,"YLA1/02":180,WPS01:90,WPS02:120,WPS03:90,WPS04:120};
 function durFor(p){return p.year<=2013?undefined:p.year<=2018?DUR_LEG[p.code]:DUR[p.code]}
@@ -878,33 +895,48 @@ function umsFor(p,raw){
 }
 function letter(t,m){var r=t/m;return r>=.8?"A":r>=.7?"B":r>=.6?"C":r>=.5?"D":r>=.4?"E":"U"}
 
-/* ===== predicted grade: unlocks after PRED_N marked papers in a subject ===== */
-var PRED_N=10,PRED_MAX=20;
+/* ===== practice-based grade estimate =====
+   Needs PRED_N marked papers in a subject AND a marked paper for every unit an AS (or A level) needs.
+   Uses one specification only (whichever you have marked more of), one figure per unit
+   (the average UMS % of your PER_UNIT most recent marked papers of that unit), and only calls it
+   an A level estimate when every A level unit is covered. */
+var PRED_N=10,PER_UNIT=3;
 function predictFor(sub){
-  if(NEW[sub])return {na:"Computer Science has not been examined yet, so there is nothing to predict from."};
+  if(NEW[sub])return {na:"Computer Science has not been examined yet, so there is nothing to estimate from."};
   if(QUAL[sub]&&QUAL[sub].linear)return {na:"Law is graded on both papers of one series together, so use the series result instead."};
-  var os=st.subject,osp=st.spec,rows=[];
+  var os=st.subject,osp=st.spec,specs={};
   try{
     st.subject=sub;
     ["current","legacy"].forEach(function(spec){
       if(!(spec==="legacy"?LEGACY:SUBJECTS)[sub])return;
       st.spec=spec;var q=qualFor();if(!q||q.linear)return;
+      var rows=[],labels={};
+      cur()[sub].forEach(function(u,i){labels[i+1]=u[2]||"Unit "+(i+1)});
       allPapers().forEach(function(p){
         if(!saved.done[p.id]||saved.score[p.id]==null)return;
         var b=bnd(p);if(!b)return;var u=umsFor(p,saved.score[p.id]);if(u==null)return;
         var ts=0;(saved.attempts[p.id]||[]).forEach(function(x){if(x.ts>ts)ts=x.ts});
-        rows.push({pct:u/b[1]*100,w:b[1],a2:!!(q.A2&&q.A2.indexOf(p.unit)>-1),ts:ts});
+        rows.push({unit:p.unit,ums:u,max:b[1],ts:ts});
       });
+      specs[spec]={rows:rows,q:q,labels:labels};
     });
   }finally{st.subject=os;st.spec=osp}
-  var n=rows.length;
-  if(n<PRED_N)return {locked:true,n:n};
-  rows.sort(function(x,y){return y.ts-x.ts});
-  var use=rows.slice(0,PRED_MAX),tw=0,tp=0,aw=0,ap=0,hasAS=false,hasA2=false;
-  use.forEach(function(r){tw+=r.w;tp+=r.pct*r.w;if(r.a2){hasA2=true;aw+=r.w;ap+=r.pct*r.w}else hasAS=true});
-  var pct=tp/tw,a2=aw?ap/aw:null,g=letter(pct,100),level=hasA2?"A level":"AS";
-  if(hasA2&&g==="A"&&a2>=90)g="A*";
-  return {n:n,used:use.length,grade:g,level:level,pct:Math.round(pct),a2:a2==null?null:Math.round(a2),mixed:hasAS&&hasA2};
+  var pick=null;Object.keys(specs).forEach(function(k){if(!pick||specs[k].rows.length>specs[pick].rows.length)pick=k});
+  if(!pick)return {na:"There is no UMS data for this subject."};
+  var S=specs[pick],n=S.rows.length,q=S.q,per={};
+  S.rows.sort(function(a,b){return b.ts-a.ts}).forEach(function(r){var e=per[r.unit]||(per[r.unit]={sum:0,max:r.max,k:0});if(e.k<PER_UNIT){e.sum+=r.ums;e.k++}});
+  var avg=function(n){var e=per[n];return e?{u:e.sum/e.k,m:e.max}:null};
+  var best=function(opts){var res=null,near=null;opts.forEach(function(o){var t=0,m=0,miss=[];o.forEach(function(x){var a=avg(x);if(a){t+=a.u;m+=a.m}else miss.push(x)});
+    if(!miss.length){if(!res||t/m>res.t/res.m)res={t:t,m:m,units:o}}else if(!near||miss.length<near.miss.length)near={miss:miss}});return res||near};
+  var al=best(q.AL),as=best(q.AS),out={n:n,spec:pick,perUnit:PER_UNIT};
+  var names=function(a){return a.map(function(x){return S.labels[x]||"Unit "+x}).join(", ")};
+  if(n<PRED_N)return {locked:true,n:n,need:as&&as.miss?names(as.miss):""};
+  if(!as||as.miss)return {locked:true,n:n,need:names(as?as.miss:[])};
+  var useAL=al&&!al.miss,r=useAL?al:as,pct=r.t/r.m*100,g=letter(pct,100),a2=null;
+  if(useAL){var at=0,am=0;r.units.forEach(function(x){if(q.A2.indexOf(x)>-1){var a=avg(x);at+=a.u;am+=a.m}});a2=am?at/am*100:null;if(g==="A"&&a2!=null&&a2>=90)g="A*"}
+  out.grade=g;out.level=useAL?"A level":"AS";out.pct=Math.round(pct);out.a2=a2==null?null:Math.round(a2);
+  out.units=r.units.length;out.nextNeed=(!useAL&&al&&al.miss)?names(al.miss):"";
+  return out;
 }
 function sumUms(byUnit,units){
   var t=0,m=0,miss=[];
@@ -968,7 +1000,7 @@ function seriesInfo(y,s){
   if(q.linear){
     var a=byUnit[1],b=byUnit[2],ok=function(p){return p&&saved.done[p.id]&&saved.score[p.id]!=null};
     if(ok(a)&&ok(b)){
-      var tot=saved.score[a.id]+saved.score[b.id],L=y<=2018?LAW_LEG:LAW_CUR;
+      var tot=Math.min(100,saved.score[a.id])+Math.min(100,saved.score[b.id]),L=y<=2018?LAW_LEG:LAW_CUR;
       var g=tot>=L[0]?"A*":tot>=L[1]?"A":tot>=L[2]?"B":tot>=L[3]?"C":tot>=L[4]?"D":tot>=L[5]?"E":"U";
       out+=row("Law (both papers)",tot+" / 200 marks",g);
       out+='<div class="snote">Law is graded on both papers together. The boundaries are an estimate from '+srcLabel(y)+'.</div>';
@@ -1001,8 +1033,9 @@ function fillPanels(){
     if(P.inf)P.inf.hidden=r.graded;
   });
 }
-var selId=null;
+var selId=null,kbPick=null;
 function setClock(min,p,known){
+  if(!tick)document.getElementById("go").textContent="Start";
   left=min*60;document.getElementById("mins").value=min;fmt();
   document.getElementById("tlabel").textContent=p?"Timing "+p.label+" · "+p.code+" ("+fmtDur(min)+(known?")":", default: time not confirmed)"):"";
 }
@@ -1011,7 +1044,7 @@ function allPapers(){
   var out=[];
   cur()[st.subject].forEach(function(u,i){
     (NEW[st.subject]?["Sample assessment materials"]:yearsFor()).forEach(function(y){(NEW[st.subject]?["Specimen"]:SESSIONS).forEach(function(s){
-      if(!NEW[st.subject]&&!seriesHappened(y,s))return;
+      if(!NEW[st.subject]&&!seriesHappened(y,s,u[0]))return;
       out.push({id:u[0]+"-"+y+"-"+s,code:u[0],name:u[1],unit:i+1,label:u[2]||"Unit "+(i+1),year:y,session:s});
     })});
   });
@@ -1035,6 +1068,9 @@ function tabs(){
   });
 }
 function render(){
+  try{renderList()}finally{if(kbPick){var k=document.querySelector('.paper[data-pid="'+kbPick.replace(/"/g,"")+'"]');kbPick=null;if(k)k.focus()}}
+}
+function renderList(){
   var list=document.getElementById("list");list.innerHTML="";PANELS={};TIP=tipHTML();
   var q=st.q.trim().toLowerCase();
   var items=allPapers().filter(function(p){
@@ -1052,7 +1088,7 @@ function render(){
   });
   var all=allPapers(),doneN=all.filter(function(p){return saved.done[p.id]}).length;
   var PT=(st.spec!=="older")?predictFor(st.subject):null;
-  document.getElementById("stat").textContent=items.length+" shown · "+doneN+" of "+all.length+" done in "+st.subject+(PT&&!PT.na&&!PT.locked?" · predicted "+PT.level+" grade "+PT.grade:"");
+  document.getElementById("stat").textContent=items.length+" shown · "+doneN+" of "+all.length+" done in "+st.subject+(PT&&!PT.na&&!PT.locked?" · practice estimate "+PT.level+" "+PT.grade:"");
   if(!items.length){list.innerHTML='<div class="empty">Nothing matches.</div>';return}
   var years=[];items.forEach(function(p){if(years.indexOf(p.year)<0)years.push(p.year)});
   years.sort(function(a,b){return b-a}).forEach(function(y){
@@ -1330,13 +1366,15 @@ function gapReason(p){
 }
 function m2Y(y){return y}
 /* exam series that never took place are not listed (for subjects whose links have been added) */
-function seriesHappened(y,sess){
+/* units sat in October 2026 (Pearson final timetable) */
+var OCT26={};"WAC11 WAC12 WBI11 WBI12 WBI13 WBI14 WBI15 WBI16 WBS11 WBS12 WBS13 WBS14 WCH11 WCH12 WCH13 WCH14 WCH15 WCH16 WEC11 WEC12 WEC13 WEC14 WMA11 WMA12 WMA13 WMA14 WME01 WME02 WST01 WST02 WPH11 WPH12 WPH13 WPH14 WPH15 WPH16".split(" ").forEach(function(c){OCT26[c]=1});
+function seriesHappened(y,sess,code){
   if(typeof y!=="number")return true;
+  if(y===2026&&sess==="October")return st.spec==="current"&&(code?!!OCT26[code]:(cur()[st.subject]||[]).some(function(u){return OCT26[u[0]]}));
   if(typeof PLS!=="undefined"&&PLS[st.subject]&&y>=2019&&PLS[st.subject].indexOf(y+"|"+sess)<0)return false;
   if(y===2020&&sess==="June")return false;                       // cancelled because of COVID-19
   if(st.subject==="History"&&((y>=2019&&sess==="October")||(y===2016&&sess==="January")))return false;   // no listed papers for these series
   if(st.subject==="Psychology"&&y===2016&&sess==="January")return false;
-  if(y===2026&&sess==="October")return false;                     // the 2026 series listed are January and June
   if(st.subject==="Geography"&&sess==="October")return false;     // Geography is only examined in January and June
   if(st.spec==="older"&&sess==="October")return false;            // UK exams of this era were only held in January and June
   if(st.spec==="legacy"&&sess==="October"&&y<2016)return false;   // no October papers exist before October 2016
@@ -1382,6 +1420,8 @@ function hisBlock(p){
 }
 function card(p){
   var d=document.createElement("div");d.className="paper"+(selId===p.id?" sel":"");
+  d.tabIndex=0;d.setAttribute("data-pid",p.id);d.title="Press Enter to set the exam timer for this paper";
+  d.onkeydown=function(e){if(e.target===d&&(e.key==="Enter"||e.key===" ")){e.preventDefault();kbPick=p.id;d.onclick(e)}};
   d.onclick=function(e){
     if(e&&e.target&&e.target.closest&&e.target.closest("button,input,a,label"))return;
     if(tick){var tl=document.getElementById("tlabel"),old=tl.textContent;tl.textContent="Pause or reset the timer to switch papers";setTimeout(function(){tl.textContent=old},2500);return}
@@ -1390,7 +1430,7 @@ function card(p){
   var top=document.createElement("div");top.className="top";
   var l=document.createElement("div");
   var mk=marksFor(p);
-  l.innerHTML='<div class="code">'+p.label+' · '+p.code+'</div><div class="name">'+p.name+'</div><div class="marks">'+(mk?'Out of '+mk+' marks':(p.code.indexOf("YLA1")===0?'Out of 200 combined with the other paper':'Total marks not confirmed'))+' · '+(durFor(p)?fmtDur(durFor(p)):'time not confirmed')+'</div>'+diffHTML(p);
+  l.innerHTML='<div class="code">'+p.label+' · '+p.code+'</div><div class="name">'+p.name+'</div><div class="marks">'+(mk?'Out of '+mk+' marks'+(p.code.indexOf("YLA1")===0?' (200 with the other paper)':''):'Total marks not confirmed')+' · '+(durFor(p)?fmtDur(durFor(p)):'time not confirmed')+'</div>'+diffHTML(p);
   var s=document.createElement("button");s.className="star"+(saved.saved[p.id]?" on":"");s.textContent="★";s.setAttribute("aria-label","Save");
   s.onclick=function(){saved.saved[p.id]=!saved.saved[p.id];if(!saved.saved[p.id])delete saved.saved[p.id];persist();render()};
   top.appendChild(l);top.appendChild(s);d.appendChild(top);
@@ -1651,10 +1691,10 @@ function setsMerge(l,c){var t={},u=l.subjects.slice(),k;for(k in c.targets)t[k]=
 function paperIds(st){var m={};["done","saved","attempts"].forEach(function(f){Object.keys(st[f]).forEach(function(k){m[k]=1})});return Object.keys(m)}
 function cloudRows(tok){
   var out=[];
-  function page(off){return aRaw("/rest/v1/paper_progress?select=paper_id,done,saved,attempts,pick&order=paper_id&limit=1000&offset="+off,{headers:aHead(tok)}).then(function(a){a=a||[];out=out.concat(a);return a.length===1000?page(off+1000):out})}
+  function page(off){return aRaw("/rest/v1/paper_progress?user_id=eq."+sess.uid+"&select=paper_id,done,saved,attempts,pick&order=paper_id&limit=1000&offset="+off,{headers:aHead(tok)}).then(function(a){a=a||[];out=out.concat(a);return a.length===1000?page(off+1000):out})}
   return page(0);
 }
-function cloudSets(tok){return aRaw("/rest/v1/user_settings?select=data&limit=1",{headers:aHead(tok)}).then(function(a){return a&&a[0]?a[0].data:null})}
+function cloudSets(tok){return aRaw("/rest/v1/user_settings?user_id=eq."+sess.uid+"&select=data&limit=1",{headers:aHead(tok)}).then(function(a){return a&&a[0]?a[0].data:null})}
 function cloudWrite(tok,upserts,dels,sets){
   var jobs=[];
   for(var i=0;i<upserts.length;i+=100){
@@ -1663,7 +1703,7 @@ function cloudWrite(tok,upserts,dels,sets){
   }
   for(var j=0;j<dels.length;j+=50){
     var hd=aHead(tok);hd["Prefer"]="return=minimal";
-    jobs.push(aRaw("/rest/v1/paper_progress?paper_id=in.("+dels.slice(j,j+50).join(",")+")",{method:"DELETE",headers:hd}));
+    jobs.push(aRaw("/rest/v1/paper_progress?user_id=eq."+sess.uid+"&paper_id=in."+encodeURIComponent("("+dels.slice(j,j+50).map(function(x){return '"'+x+'"'}).join(",")+")"),{method:"DELETE",headers:hd}));
   }
   if(sets){var hs=aHead(tok);hs["Prefer"]="resolution=merge-duplicates,return=minimal";
     jobs.push(aRaw("/rest/v1/user_settings?on_conflict=user_id",{method:"POST",headers:hs,body:JSON.stringify({user_id:sess.uid,data:sets})}))}
@@ -1755,7 +1795,7 @@ function queueUp(){
   if(!sess)return;clearTimeout(upT);
   upT=setTimeout(function(){if(sess)syncNow()},1500);
 }
-function afterSignIn(){syLoad();return syncNow()}
+function afterSignIn(){syLoad();rcCheck();return syncNow()}
 function syncDown(){return syncNow()}
 function keepOut(){
   try{aRaw("/auth/v1/logout",{method:"POST",headers:aHead(sess&&sess.access_token)}).catch(function(){})}catch(e){}
@@ -1778,37 +1818,69 @@ function aOut(){
 /* the window and the button */
 function aMsg(t,good){var m=aq("amsg");m.textContent=t||"";m.className="amsg"+(good?" good":"")}
 function openAuth(mode){
-  aMode=mode==="up"?"up":"in";aq("authm").hidden=false;lockSync();aq("authm").className="amodal"+(AUTH.required?" req":"");
+  aMode=/^(up|rec|chg)$/.test(mode)?mode:"in";aq("authm").hidden=false;lockSync();aq("authm").className="amodal"+(AUTH.required?" req":"");
   aq("aclose").hidden=AUTH.required;aq("aguest").hidden=AUTH.required;
   var M=aMode;
   aq("tabin").className=M==="in"?"on":"";aq("tabup").className=M==="up"?"on":"";
-  aq("ap2w").hidden=M!=="up";
-  aq("atitle").textContent=M==="up"?"Create an account":"Sign in";
-  aq("asubmit").textContent=M==="up"?"Create account":"Sign in";
+  aq("tabin").parentNode.hidden=M==="chg";
+  aq("ap2w").hidden=M==="in";aq("arcw").hidden=M!=="rec";aq("auw").hidden=M==="chg";
+  aq("aforgot").hidden=M!=="in";
+  aq("aplbl").textContent=M==="in"||M==="up"?"Password":"New password";
+  aq("atitle").textContent={up:"Create an account",rec:"Reset your password",chg:"Change your password"}[M]||"Sign in";
+  aq("asubmit").textContent={up:"Create account",rec:"Reset password",chg:"Change password"}[M]||"Sign in";
   aq("ap").autocomplete=M==="in"?"current-password":"new-password";
-  aq("anote").textContent=M==="up"?"Pick a username, or use your email. No email is sent and nothing needs confirming. There is no password reset, so keep your password safe and export a backup now and then.":"";
-  aq("aguest").textContent="Continue as a guest";
+  aq("anote").textContent={up:"Pick a username, or use your email. No email is sent and nothing needs confirming. After you sign up you get a recovery code: keep it, because it is the only way to reset a forgotten password.",
+    rec:"Enter your username or email and the recovery code you saved when you made your account, then choose a new password. You will get a new recovery code afterwards.",
+    chg:"Choose a new password for "+(sess?sess.name:"your account")+"."}[M]||"";
+  aq("aguest").textContent=M==="rec"?"Back to sign in":M==="chg"?"Cancel":"Continue as a guest";
+  aq("aguest").hidden=AUTH.required&&M!=="rec"&&M!=="chg";
   aMsg("");
 }
 function closeAuth(){if(AUTH.required&&!sess)return;aq("authm").hidden=true;lockSync()}
 function aDone(msg){aq("authm").hidden=true;lockSync();aq("ap").value="";aq("ap2").value="";aAcct();if(msg)showSave(true,msg)}
 function aSubmit(){
   var id=(aq("au").value||"").trim().toLowerCase(),pw=aq("ap").value||"",M=aMode;
-  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(id)&&!/^[a-z0-9._-]{3,20}$/.test(id))return aMsg("Enter a username (3 to 20 letters, numbers, dots, dashes or underscores) or a valid email.");
+  if(M!=="chg"&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(id)&&!/^[a-z0-9._-]{3,20}$/.test(id))return aMsg("Enter a username (3 to 20 letters, numbers, dots, dashes or underscores) or a valid email.");
+  if(M==="rec"&&rcNorm(aq("arc").value).length!==16)return aMsg("Enter the 16-character recovery code you saved, like ABCD-EFGH-JKLM-NPQR.");
   if(pw.length<8)return aMsg("Password must be at least 8 characters.");
-  if(M==="up"&&pw!==(aq("ap2").value||""))return aMsg("The two passwords don't match.");
+  if(pw.length>72)return aMsg("Password must be 72 characters or fewer.");
+  if(M!=="in"&&pw!==(aq("ap2").value||""))return aMsg("The two passwords don't match.");
   aMsg("");aq("asubmit").disabled=true;
   var fin=function(){aq("asubmit").disabled=false},fail=function(e){aMsg(aErr(e))};
   if(M==="up"){
-    aSignUp(id,pw).then(function(r){return r.session?r:aSignIn(id,pw)}).then(function(){return afterSignIn()}).then(function(){aDone("Account created. You are signed in.")}).catch(fail).then(fin);return}
+    aSignUp(id,pw).then(function(r){return r.session?r:aSignIn(id,pw)}).then(function(){return afterSignIn()}).then(function(){aDone("Account created. You are signed in.");return rcNew()}).catch(fail).then(fin);return}
+  if(M==="rec"){
+    aRaw("/functions/v1/reset-password",{method:"POST",headers:aHead(),body:JSON.stringify({id:id,code:rcNorm(aq("arc").value),password:pw})}).then(function(j){
+      return aSignIn(id,pw).then(function(){return afterSignIn()}).then(function(){aq("arc").value="";aDone("Password changed. You are signed in.");if(j&&j.code)rcShow(j.code);else rcNew()});
+    }).catch(function(e){var b=e&&e.body||{};
+      aMsg(b.error==="no_match"?"That username or email and recovery code don't match. After 5 wrong tries the code is locked for an hour.":b.error==="weak_password"?"That password is too short or too easy to guess. Choose another.":aErr(e))}).then(fin);return}
+  if(M==="chg"){
+    aToken().then(function(tok){return aRaw("/auth/v1/user",{method:"PUT",headers:aHead(tok),body:JSON.stringify({password:pw})})}).then(function(){aDone("Password changed.")}).catch(function(e){
+      var b=e&&e.body||{},m=JSON.stringify(b).toLowerCase();aMsg(/same_password|different from the old/.test(m)?"That is already your password. Choose a new one.":/reauth/.test(m)?"For safety, sign out and sign back in, then change your password.":aErr(e))}).then(fin);return}
   aSignIn(id,pw).then(function(){return afterSignIn()}).then(function(){aDone()}).catch(fail).then(fin);
 }
+/* recovery codes: made in the browser, only a SHA-256 hash is stored */
+var RC_A="ABCDEFGHJKLMNPQRSTUVWXYZ23456789",rcHave=null;
+function rcNorm(c){return String(c||"").toUpperCase().replace(/[^A-Z0-9]/g,"")}
+function rcMake(){var r=new Uint8Array(16);crypto.getRandomValues(r);var c="";for(var i=0;i<16;i++)c+=RC_A[r[i]%32];return c}
+function rcFmt(c){return c.replace(/(.{4})(?=.)/g,"$1-")}
+function rcHash(c){return crypto.subtle.digest("SHA-256",new TextEncoder().encode(rcNorm(c))).then(function(b){return Array.prototype.map.call(new Uint8Array(b),function(x){return ("0"+x.toString(16)).slice(-2)}).join("")})}
+function rcShow(code){aq("rcode").textContent=rcFmt(code);aq("rcmsg").textContent="";aq("rcm").hidden=false;lockSync();rcHave=true;aMenu()}
+function rcNew(){
+  if(!sess)return Promise.resolve();
+  var code;try{code=rcMake()}catch(e){return Promise.resolve()}
+  return rcHash(code).then(function(h){return aToken().then(function(tok){return aRaw("/rest/v1/rpc/set_recovery_code",{method:"POST",headers:aHead(tok),body:JSON.stringify({p_hash:h})})})})
+    .then(function(){rcShow(code)},function(){rcHave=false;aMenu();showSave(false,"Couldn't make a recovery code. Try again from the account menu.")});
+}
+function rcCheck(){if(!sess)return;aToken().then(function(tok){return aRaw("/rest/v1/rpc/has_recovery_code",{method:"POST",headers:aHead(tok),body:"{}"})}).then(function(v){rcHave=v===true;aMenu()},function(){})}
 function aAcct(){aq("acctbtn").textContent=sess?sess.name:"Sign in to sync";aq("acctbtn").className="btn"+(sess?" in":"");aMenu()}
 function aMenu(extra){
   var m=aq("amenu");if(!sess){m.innerHTML="";return}
   var st=extra||(syncState==="saving"?"Syncing your progress…":syncState==="error"?"Offline. Changes will sync when you are back online.":(syncMsg||"Your progress is saved to your account."));
-  m.innerHTML='<div>Signed in as <b></b></div><div class="st"></div><button class="btn" id="async" type="button">Sync now</button><button class="btn" id="aout" type="button">Sign out</button>';
+  m.innerHTML='<div>Signed in as <b></b></div><div class="st"></div>'+(rcHave===false?'<div class="note">You have no recovery code yet, so a forgotten password can\u2019t be reset.</div>':'')+'<button class="btn" id="async" type="button">Sync now</button><button class="btn" id="achg" type="button">Change password</button><button class="btn" id="arcn" type="button">'+(rcHave===false?'Make a recovery code':'New recovery code')+'</button><button class="btn" id="aout" type="button">Sign out</button>';
   m.getElementsByTagName("b")[0].textContent=sess.name;m.querySelector(".st").textContent=st;
+  aq("achg").onclick=function(){m.hidden=true;openAuth("chg")};
+  aq("arcn").onclick=function(){m.hidden=true;rcNew()};
   aq("async").onclick=function(){syncNow()};
   aq("aout").onclick=aOut;
 }
@@ -1820,15 +1892,18 @@ function aInit(){
   if(fn)fn.textContent="Signed in: synced across your devices. Guest: saved in this browser only.";
   var d=document.querySelector(".disc");if(d)d.insertBefore(document.createTextNode("Accounts store only your username or email and your progress. "),d.querySelector(".copybtn"));
   aq("acctbtn").onclick=function(){if(sess){var m=aq("amenu");m.hidden=!m.hidden}else openAuth("in")};
-  aq("aclose").onclick=closeAuth;aq("aguest").onclick=closeAuth;
+  aq("aclose").onclick=closeAuth;aq("aguest").onclick=function(){if(aMode==="rec")openAuth("in");else closeAuth()};
   aq("tabin").onclick=function(){openAuth("in")};aq("tabup").onclick=function(){openAuth("up")};
   aq("asubmit").onclick=aSubmit;
-  ["au","ap","ap2"].forEach(function(id){aq(id).onkeydown=function(e){if(e.key==="Enter")aSubmit()}});
+  aq("aforgot").onclick=function(){openAuth("rec")};
+  aq("rcok").onclick=function(){aq("rcm").hidden=true;lockSync()};
+  aq("rccopy").onclick=function(){var t=aq("rcode").textContent;try{navigator.clipboard.writeText(t).then(function(){aq("rcmsg").textContent="Copied."},function(){aq("rcmsg").textContent="Couldn't copy. Select the code and copy it, or write it down."})}catch(e){aq("rcmsg").textContent="Couldn't copy. Select the code and copy it, or write it down."}};
+  ["au","arc","ap","ap2"].forEach(function(id){aq(id).onkeydown=function(e){if(e.key==="Enter")aSubmit()}});
   document.addEventListener("keydown",function(e){if(e.key==="Escape")closeAuth()});
   try{var r=localStorage.getItem("pp-sess");if(r)sess=JSON.parse(r)}catch(e){}
   if(sess&&sess.uid)syLoad();else sess=null;
   aAcct();
-  if(sess)syncDown();else if(AUTH.required)openAuth("in");
+  if(sess){syncDown();rcCheck()}else if(AUTH.required)openAuth("in");
   document.addEventListener("visibilitychange",function(){if(!document.hidden)syncDown()});
   window.addEventListener("online",function(){queueUp();syncDown()});
   setInterval(function(){if(sess&&!document.hidden)syncNow()},90000);
@@ -1963,9 +2038,11 @@ function renderProgress(){
     if(meta.length){var mt=document.createElement("div");mt.className="pmeta";mt.textContent=meta.join(" · ");c.appendChild(mt)}
     var P=predictFor(sub);
     if(!P.na){var pr=document.createElement("div");pr.className="pred"+(P.locked?" lock":"");
-      if(P.locked){pr.innerHTML='<span class="pl"></span>';pr.firstChild.textContent="Predicted grade: "+P.n+" of "+PRED_N+" marked papers";pr.insertAdjacentHTML("beforeend",bar(P.n,PRED_N,"tgt"))}
+      if(P.locked){pr.innerHTML='<span class="pl"></span>';
+        pr.firstChild.textContent="Practice-based grade estimate: "+(P.n<PRED_N?P.n+" of "+PRED_N+" marked papers"+(P.need?". It also needs a marked paper for "+P.need:""):"needs a marked paper for "+P.need)+".";
+        if(P.n<PRED_N)pr.insertAdjacentHTML("beforeend",bar(P.n,PRED_N,"tgt"))}
       else{var gb=document.createElement("b");gb.className="pg";gb.textContent=P.grade;var pt=document.createElement("span");pt.className="pl";
-        pt.textContent="Predicted "+P.level+" grade · average "+P.pct+"% UMS"+(P.a2!=null&&P.level==="A level"?" (A2 units "+P.a2+"%)":"")+" · from "+(P.used<P.n?"your "+P.used+" most recent":P.used)+" marked papers. An estimate from your practice marks, not an official grade.";
+        pt.textContent="Practice-based "+P.level+" estimate · "+P.pct+"% UMS"+(P.a2!=null?" (A2 units "+P.a2+"%)":"")+" · one figure per unit, from your "+P.perUnit+" most recent marked papers of each"+(P.spec==="legacy"?", legacy spec":"")+"."+(P.nextNeed?" Mark "+P.nextNeed+" for an A level estimate.":"")+" Based on your practice marks and estimated UMS. Not an official or predicted result.";
         pr.appendChild(gb);pr.appendChild(pt)}
       c.appendChild(pr)}
     if(tp){var tb=document.createElement("div");tb.className="pmeta";tb.textContent="Target: "+o.done+" of "+tp+" papers"+(o.done>=tp?" ✓":"");c.appendChild(tb);c.insertAdjacentHTML("beforeend",bar(Math.min(o.done,tp),tp,"tgt"))}
@@ -2045,7 +2122,7 @@ function uRun(){
   var u=umsCalc(b,raw),names=b.length===8?["A*","A","B","C","D","E"]:["A","B","C","D","E"],g="U";
   for(var i=0;i<names.length;i++)if(raw>=b[2+i]){g=names[i];break}
   var changed=b.some(function(v,i){return v!==UB.def[i]});
-  out.innerHTML="<b>"+u+"</b> / "+b[1]+" UMS &middot; unit grade <b>"+g+"</b><br><span class=\"snote\">"+raw+" of "+b[0]+" raw marks ("+Math.round(raw/b[0]*100)+"%). "+(changed?"Using the boundaries you typed.":"Using official boundaries for this series.")+"</span>";
+  out.innerHTML="<b>"+u+"</b> / "+b[1]+" UMS &middot; unit grade <b>"+g+"</b><br><span class=\"snote\">"+raw+" of "+b[0]+" raw marks ("+Math.round(raw/b[0]*100)+"%). "+(changed?"Using the boundaries you typed.":"Using the official "+(aq("uspec").value==="legacy"?"October 2018":"January 2025")+" boundaries. For any other series this UMS is an estimate, because boundaries change every series. Type that series\u2019 boundaries in above for its exact figure.")+"</span>";
 }
 function openUms(){aq("umsm").hidden=false;lockSync();if(!aq("usub").options.length)uFillSubs();aq("umark").focus()}
 function closeUms(){aq("umsm").hidden=true;lockSync();aq("umsbtn").focus()}
