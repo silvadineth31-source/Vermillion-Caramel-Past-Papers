@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Vermillion Caramel Past Papers</title>
-<meta name="claude:search" content="A past papers site for Edexcel International A Level students. Browse papers by subject and unit, track marks, convert raw marks to UMS and grades, see predicted grades, and optionally sign in to sync progress. Warm cream and red design; also known as a past paper tracker.">
+<meta name="claude:search" content="A past papers site for Edexcel International A Level students. Browse papers by subject and unit, track marks, convert raw marks to UMS and grades, see predicted grades, and optionally sign in to sync progress. Works on phones with a bottom tab bar and on tablets. Warm cream and red design; also known as a past paper tracker.">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
@@ -365,6 +365,92 @@ input[type=search]:focus,select:focus{border-color:var(--accent);outline:none;bo
 .plabel2{font:600 13px var(--sans);margin-top:4px}
 .ubnd{display:grid;grid-template-columns:repeat(auto-fit,minmax(48px,1fr));gap:6px}.ubnd label{font:600 12px var(--sans);gap:3px}.ubnd input{padding:8px;text-align:center;width:100%;box-sizing:border-box}
 .ures{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--bg);font-size:15px;line-height:1.5;min-height:48px}.ures b{font-family:var(--serif);font-size:30px}
+
+/* ===== phones and tablets (desktop with a mouse is unchanged) ===== */
+.mnav,.tpill,.ftog{display:none}
+@media (pointer:coarse){
+  input,select,textarea,.abox input,.abox select{font-size:16px!important}
+  .btn,.tab,.chip,.alink2{min-height:44px}
+  .btn{display:inline-flex;align-items:center;justify-content:center}
+  .star{position:relative;font-size:23px}.star::after{content:"";position:absolute;inset:-11px -9px}
+  .aclose{min-width:44px;min-height:44px}
+  .alink,.copybtn{padding:10px 6px;min-height:44px}
+  .ibtn,.vc-info{position:relative}
+  .ibtn::after,.vc-info::after{content:"";position:absolute;inset:-12px}
+  .diff{flex-wrap:wrap;row-gap:2px}.diff>*:not(.dm){white-space:nowrap}.diff .dm{min-width:0}
+  .paper,.tab,.chip,.btn,.fcard{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+  .btn:active,.tab:active,.chip:active{transform:scale(.97)}
+  .timer input,.paper .score input,.ubnd input{min-height:44px}
+}
+@media (min-width:700px) and (max-width:1023px){
+  .wrap{max-width:none;padding:20px 24px}
+  #list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:stretch}
+  #list .paper{margin-bottom:0;min-height:0}
+  #list .unit,#list .year,#list .empty{grid-column:1/-1}
+  .row2{display:grid;grid-template-columns:1.4fr 1fr 1fr}
+  .row2 select{min-width:0}
+  .info .tabs{grid-template-columns:repeat(auto-fill,minmax(120px,1fr))}
+  .acct{position:relative;top:auto;right:auto;display:flex;justify-content:flex-end;gap:8px;padding:14px 24px 0}
+  .acct .amenu{right:24px;top:calc(100% + 6px)}
+}
+@media (max-width:699px){
+  body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+  .wrap{padding:12px max(14px,env(safe-area-inset-right,0px)) 12px max(14px,env(safe-area-inset-left,0px))}
+  .acct{position:static;padding:0!important;height:0}
+  .acct>.btn{display:none!important}
+  .amenu{position:fixed;left:12px;right:12px;top:auto;bottom:calc(82px + env(safe-area-inset-bottom,0px));min-width:0;z-index:90}
+  .hero{padding-top:calc(10px + env(safe-area-inset-top,0px))}
+  .bar{gap:10px;margin-bottom:12px;padding-top:env(safe-area-inset-top,0px)}
+  .bar .btn{white-space:nowrap;flex:none}
+  .bar .brand{font-size:18px;line-height:1.2}
+  .timer{gap:8px;padding:10px 12px}
+  .timer .time{font-size:30px;font-variant-numeric:tabular-nums;margin-right:auto}
+  .timer input{width:64px}
+  .timer .tlabel{flex-basis:100%}
+  .tabs,.chips{scroll-snap-type:x proximity;scroll-padding:0 14px;margin-left:-14px;margin-right:-14px;padding-left:14px;padding-right:14px;scrollbar-width:none}
+  .tabs::-webkit-scrollbar,.chips::-webkit-scrollbar{display:none}
+  .tab,.chip{scroll-snap-align:start}
+  .ftog{display:flex;align-items:center;gap:10px;width:100%;margin:0 0 10px;min-height:48px;padding:0 16px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--text);font:600 15px var(--sans);cursor:pointer}
+  .ftog .chev{margin-left:auto}
+  .ftog .fn{color:var(--accent-t2,var(--caramel-t,var(--muted)));font-weight:600}
+  .ftog .chev{transition:transform .2s}
+  .info.fopen .ftog .chev{transform:rotate(180deg)}
+  .info:not(.fopen) .row2,.info:not(.fopen) #units,.info:not(.fopen) #status{display:none}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .row2 select{min-height:48px;padding:10px 12px;font-size:15px;min-width:0;width:100%;flex:none}
+  .row2 select:first-child{grid-column:1/-1}
+  .acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .acts .btn{padding:6px 4px;font-size:13.5px;text-align:center;line-height:1.15;white-space:nowrap;min-width:0}
+  .paper .score{flex-wrap:wrap}
+  .paper .score input{width:96px;min-height:44px}
+  #list .unit{position:sticky;top:0;z-index:3;background:linear-gradient(90deg,var(--card),var(--bg));box-shadow:0 6px 10px -8px rgba(60,30,10,.35)}
+  .savestat{left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom,0px));max-width:none;text-align:center}
+  /* dialogs become bottom sheets that open where the thumb is */
+  .amodal{align-items:flex-end;padding:0;padding-top:env(safe-area-inset-top,0px)}
+  .amodal .abox,.amodal .abox.wide{margin:0;max-width:none;width:100%;border-radius:22px 22px 0 0;max-height:92vh;max-height:92dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:12px 18px calc(18px + env(safe-area-inset-bottom,0px));animation:vcSheet .22s ease-out}
+  .amodal .abox::before{content:"";display:block;width:40px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 6px;flex:none}
+  .amodal.req .abox{border-radius:22px;margin:auto 12px}
+  .amodal .aclose{top:8px;right:8px}
+  .mnav{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;position:fixed;left:0;right:0;bottom:0;z-index:80;background:var(--card);border-top:1px solid var(--line);box-shadow:0 -6px 18px rgba(60,30,10,.10);padding:6px max(6px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(6px,env(safe-area-inset-left,0px))}
+  .mnav[hidden]{display:none}
+  .mnav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:54px;border:0;background:none;color:var(--muted);font:600 11px var(--sans);border-radius:12px;padding:4px 2px;cursor:pointer;-webkit-tap-highlight-color:transparent;min-width:0}
+  .mnav button[hidden]{display:none}
+  .mnav button span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .mnav button svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+  .mnav button.on{color:var(--accent)}
+  .mnav button:active{background:var(--line)}
+  .mnav .mn-acct.in{color:var(--text)}
+  .mnav .mn-acct:not(.in){color:var(--accent)}
+  .tpill{position:fixed;right:12px;bottom:calc(82px + env(safe-area-inset-bottom,0px));z-index:79;display:flex;align-items:center;gap:8px;padding:0 16px;min-height:46px;border-radius:999px;border:0;background:var(--accent);color:#fff;font:700 17px var(--sans);font-variant-numeric:tabular-nums;box-shadow:0 8px 20px rgba(120,40,20,.35);cursor:pointer}
+  .tpill[hidden]{display:none}
+  .tpill.paused{background:var(--text);color:var(--card)}
+  .tpill svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2}
+  body.modal-open .tpill,body.modal-open .mnav{visibility:hidden}
+  body.timing{padding-bottom:calc(140px + env(safe-area-inset-bottom,0px))}
+}
+@media (max-width:380px){.acts .btn{font-size:13px;padding:6px 3px;white-space:normal}.mnav button{font-size:10.5px}}
+@keyframes vcSheet{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.amodal .abox{animation:none!important}}
 </style>
 </head>
 <body>
@@ -402,14 +488,15 @@ input[type=search]:focus,select:focus{border-color:var(--accent);outline:none;bo
 
   <div class="timer">
     <span class="time" id="time">90:00</span>
-    <input id="mins" type="number" min="1" max="240" value="90" aria-label="Minutes">
+    <input id="mins" type="number" min="1" max="240" value="90" aria-label="Minutes" inputmode="numeric" pattern="[0-9]*">
     <button class="btn" id="go" type="button">Start</button>
     <button class="btn" id="reset" type="button">Reset</button>
     <div class="tlabel" id="tlabel">Default 90 minutes. Click a paper to set its exam time.</div>
   </div>
 
   <div class="tabs" id="subjects"></div>
-  <input type="search" id="q" aria-label="Search papers" placeholder="Search code, unit or year (e.g. WMA12 2022)">
+  <input type="search" id="q" aria-label="Search papers" placeholder="Search code, unit or year (e.g. WMA12 2022)" enterkeyhint="search">
+  <button class="ftog" id="ftog" type="button" aria-expanded="false" aria-controls="units">Filters <span class="fn" id="fnum"></span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></button>
   <div class="row2">
     <select id="spec" aria-label="Specification"><option value="current">Current spec (2019 onwards)</option><option value="legacy">Legacy spec (2014 to 2018)</option><option value="older">Older spec (before 2014)</option></select>
     <select id="session" aria-label="Exam session"><option value="">All sessions</option><option>January</option><option>June</option><option>October</option></select>
@@ -463,7 +550,7 @@ input[type=search]:focus,select:focus{border-color:var(--accent);outline:none;bo
     <div class="prow2"><label>Specification<select id="uspec"><option value="current">Current (2019 onwards)</option><option value="legacy">Legacy (2014 to 2018)</option></select></label>
     <label>Subject<select id="usub"></select></label></div>
     <div class="prow2"><label>Unit<select id="uunit"></select></label>
-    <label>Your raw mark<input id="umark" type="number" min="0" step="1" inputmode="decimal" placeholder="Mark"></label></div>
+    <label>Your raw mark<input id="umark" type="number" min="0" step="1" inputmode="numeric" pattern="[0-9]*" placeholder="Mark"></label></div>
     <div class="plabel2">Grade boundaries (raw marks)</div>
     <div class="ubnd" id="ubnd"></div>
     <p class="anote" id="usrc"></p>
@@ -495,6 +582,14 @@ input[type=search]:focus,select:focus{border-color:var(--accent);outline:none;bo
   </div>
 </div>
 <div class="savestat" id="savestat" role="status" aria-live="polite" hidden></div>
+<button class="tpill" id="tpill" type="button" hidden aria-label="Exam timer"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg><span id="tptime">90:00</span></button>
+<nav class="mnav" id="mnav" aria-label="Main">
+  <button type="button" id="mnHome"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg><span>Subjects</span></button>
+  <button type="button" id="mnFilt" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg><span>Filters</span></button>
+  <button type="button" id="mnProg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Progress</span></button>
+  <button type="button" id="mnUms"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M12 12h2M16 12h0M8 16h2M12 16h2M16 16h0"/></svg><span>UMS</span></button>
+  <button type="button" class="mn-acct" id="mnAcct" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span id="mnAcctT">Sign in</span></button>
+</nav>
 <div class="amodal" id="datam" hidden>
   <div class="abox" role="dialog" aria-modal="true" aria-labelledby="dtitle">
     <button class="aclose" id="dclose" type="button" aria-label="Close">&times;</button>
@@ -1311,7 +1406,7 @@ function card(p){
   var cap=mk||200;
   var sr=document.createElement("form");sr.className="score";sr.noValidate=true;sr.setAttribute("autocomplete","off");
   var lb=document.createElement("span");lb.className="lbl";lb.textContent="Your marks";
-  var inp=document.createElement("input");inp.type="number";inp.min="0";inp.step="1";inp.inputMode="decimal";inp.enterKeyHint="done";inp.placeholder="Mark";inp.max=String(cap);
+  var inp=document.createElement("input");inp.type="number";inp.min="0";inp.step="1";inp.inputMode="numeric";inp.pattern="[0-9]*";inp.enterKeyHint="done";inp.placeholder="Mark";inp.max=String(cap);
   var of=document.createElement("span");of.className="of";of.textContent=mk?"/ "+mk:"";
   var em=document.createElement("span");em.className="aerr";em.setAttribute("role","alert");
   var chk=function(){
@@ -1959,6 +2054,52 @@ function closeUms(){aq("umsm").hidden=true;lockSync();aq("umsbtn").focus()}
   aq("uspec").onchange=uFillSubs;aq("usub").onchange=uFillUnits;aq("uunit").onchange=uBounds;aq("umark").oninput=uRun;aq("ureset").onclick=uBounds;
   document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!aq("umsm").hidden)closeUms()});
   aq("umsm").addEventListener("click",function(e){if(e.target===aq("umsm"))closeUms()});
+})();
+
+/* ===== phone and tablet helpers ===== */
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  var info=document.querySelector(".info"),ft=$("ftog"),mq=window.matchMedia?window.matchMedia("(max-width:699px)"):{matches:false};
+  function fcount(){var n=0;if(st.spec!=="current")n++;if(st.session)n++;if(st.diff)n++;if(st.unit)n++;if(st.status!=="all")n++;return n}
+  function fsync(){var n=fcount();$("fnum").textContent=n?n+" on":"";ft.setAttribute("aria-expanded",info.classList.contains("fopen")?"true":"false")}
+  ft.onclick=function(){info.classList.toggle("fopen");fsync()};
+  var r0=render;render=function(){r0.apply(this,arguments);try{fsync()}catch(e){}};
+  /* bottom bar */
+  var nav=$("mnav");
+  function view(){var inApp=!$("app").hidden;$("mnFilt").hidden=!inApp;$("mnHome").classList.toggle("on",!inApp)}
+  var ro=route;route=function(){ro.apply(this,arguments);view()};
+  $("mnHome").onclick=function(){if(!$("app").hidden){location.hash="";route()}else window.scrollTo({top:0,behavior:"smooth"})};
+  $("mnFilt").onclick=function(){info.classList.add("fopen");fsync();$("q").scrollIntoView({behavior:"smooth",block:"start"})};
+  /* on a phone, opening a sheet should not pop the keyboard up over it */
+  function noKb(){try{var a=document.activeElement;if(a&&/INPUT|SELECT|TEXTAREA/.test(a.tagName))a.blur()}catch(e){}}
+  $("mnProg").onclick=function(){$("progbtn").click();noKb()};
+  $("mnUms").onclick=function(){$("umsbtn").click();noKb()};
+  $("mnAcct").onclick=function(e){e.stopPropagation();$("acctbtn").click()};
+  function acct(){var b=$("acctbtn"),m=$("mnAcct");m.hidden=b.hidden;var signed=/\bin\b/.test(b.className);m.classList.toggle("in",signed);$("mnAcctT").textContent=signed?b.textContent:"Sign in";m.setAttribute("aria-label",signed?"Account: "+b.textContent:"Sign in to sync")}
+  try{new MutationObserver(acct).observe($("acctbtn"),{attributes:true,childList:true,characterData:true,subtree:true})}catch(e){}
+  window.addEventListener("hashchange",view);
+  acct();view();fsync();
+  document.addEventListener("click",function(e){var m=$("amenu");if(m&&!m.hidden&&!m.contains(e.target)&&e.target!==$("acctbtn")&&!$("mnAcct").contains(e.target)&&mq.matches)m.hidden=true});
+  /* timer pill: stays in reach while you scroll the papers; keeps the screen awake during a timed paper */
+  var pill=$("tpill"),lock=null;
+  function wake(on){try{if(on&&navigator.wakeLock&&!lock){navigator.wakeLock.request("screen").then(function(l){lock=l;l.addEventListener&&l.addEventListener("release",function(){lock=null})}).catch(function(){})}else if(!on&&lock){lock.release();lock=null}}catch(e){}}
+  function pstate(){var t=$("time").textContent,run=!!tick,paused=!run&&$("go").textContent==="Resume";
+    $("tptime").textContent=t;pill.classList.toggle("paused",paused);
+    var tr=$("time").getBoundingClientRect(),vis=tr.bottom>0&&tr.top<innerHeight;
+    pill.hidden=!(run||paused)||$("app").hidden||vis;document.body.classList.toggle("timing",run||paused);wake(run)}
+  var f0=fmt;fmt=function(){f0.apply(this,arguments);pstate()};
+  ["go","reset"].forEach(function(id){var h=$(id).onclick;$(id).onclick=function(){var r=h.apply(this,arguments);pstate();return r}});
+  window.addEventListener("scroll",function(){if(tick||$("go").textContent==="Resume")pstate()},{passive:true});
+  pill.onclick=function(){$("time").scrollIntoView({behavior:"smooth",block:"center"})};
+  document.addEventListener("visibilitychange",function(){if(!document.hidden&&tick)wake(true)});
+  /* swipe a bottom sheet down to close it */
+  document.querySelectorAll(".amodal").forEach(function(m){
+    var box=m.querySelector(".abox"),y0=null,dy=0;if(!box)return;
+    box.addEventListener("touchstart",function(e){if(!mq.matches||box.scrollTop>0){y0=null;return}y0=e.touches[0].clientY;dy=0},{passive:true});
+    box.addEventListener("touchmove",function(e){if(y0===null)return;dy=e.touches[0].clientY-y0;if(dy>0){box.style.transform="translateY("+dy+"px)";box.style.transition="none"}},{passive:true});
+    box.addEventListener("touchend",function(){if(y0===null)return;var c=box.querySelector(".aclose");box.style.transition="transform .18s";
+      if(dy>90&&c&&!c.hidden){box.style.transform="translateY(100%)";setTimeout(function(){box.style.transform="";box.style.transition="";c.click()},170)}else box.style.transform="";y0=null},{passive:true});
+  });
 })();
 </script>
 </body>
