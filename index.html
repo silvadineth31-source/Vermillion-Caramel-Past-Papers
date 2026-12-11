@@ -498,12 +498,12 @@ input[type=search]:focus,select:focus{border-color:var(--accent);outline:none;bo
 .rev{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
 .rev p{margin:6px 0;line-height:1.55;white-space:pre-wrap;word-break:break-word}
 .rev small{color:var(--muted)}
-.fbform{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;display:grid;gap:12px;max-width:720px}
+.fbform{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;display:grid;grid-template-columns:minmax(0,1fr);gap:12px;max-width:720px;min-width:0}
 .fbkinds{display:flex;flex-wrap:wrap;gap:8px}
 .fbkinds input{accent-color:var(--accent)}
 .fbkinds label{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:6px 12px;cursor:pointer;min-height:36px}
 .fbkinds label:has(input:checked){border-color:var(--accent);color:var(--accent);font-weight:600}
-.fbstars{border:0;padding:0;margin:0}.fbstars legend{font-weight:600;margin-bottom:4px;padding:0}
+.fbstars{border:0;padding:0;margin:0;min-width:0}.fbstars legend{font-weight:600;margin-bottom:4px;padding:0}
 .stars{display:inline-flex;flex-direction:row-reverse;gap:2px}
 .stars input{position:absolute;opacity:0;width:1px;height:1px}
 .stars label{cursor:pointer;width:38px;height:38px;display:flex;align-items:center;justify-content:center}
@@ -512,7 +512,7 @@ input[type=search]:focus,select:focus{border-color:var(--accent);outline:none;bo
 .stars input:focus-visible+label{outline:2px solid var(--accent);border-radius:8px}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .fbl{display:grid;gap:6px;font-weight:600}.fbl .opt{font-weight:400;color:var(--muted)}
-.fbl input,.fbl textarea{font:inherit;font-weight:400;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg);color:var(--text);resize:vertical}
+.fbl input,.fbl textarea{width:100%;min-width:0;box-sizing:border-box;font:inherit;font-weight:400;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg);color:var(--text);resize:vertical}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .fbfoot{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .fbcount{color:var(--muted);font-size:13px}
@@ -641,7 +641,7 @@ input[type=search]:focus,select:focus{border-color:var(--accent);outline:none;bo
 
   <div class="timer">
     <span class="time" id="time">90:00</span>
-    <input id="mins" type="number" min="1" max="240" value="90" aria-label="Minutes" inputmode="numeric" pattern="[0-9]*">
+    <input id="mins" type="number" min="1" max="300" value="90" aria-label="Minutes" inputmode="numeric" pattern="[0-9]*">
     <button class="btn" id="go" type="button">Start</button>
     <button class="btn" id="reset" type="button">Reset</button>
     <div class="tlabel" id="tlabel">Default 90 minutes. Choose a paper to set its exam time.</div>
@@ -1127,7 +1127,7 @@ function srcLabel(y){
 }
 function tipHTML(){
   if(NEW[st.subject])return "<b>No grades yet.</b> Computer Science has not been examined yet (first exams: IAS May/June 2027, IAL May/June 2028), so there are no grade boundaries to work from.";
-  if(st.spec==="older")return "<b>No grades for these papers.</b> UMS and series grades are not calculated for the 2009 to 2013 papers, because I have not loaded their grade boundaries.";
+  if(st.spec==="older")return "<b>No grades for these papers.</b> UMS and series grades are not calculated for papers from before 2014, because their grade boundaries aren\u2019t loaded.";
   var q=qualFor();if(!q)return "";
   if(!q.linear&&!hasBnd())return "<b>No grades for these papers.</b> I have not loaded the grade boundaries for this subject in this specification, so UMS and series grades are not calculated. Your marks are still saved.";
   var out="<b>Units needed</b><br>"+q.req;
@@ -2316,7 +2316,7 @@ function uRun(){
   var changed=b.some(function(v,i){return v!==UB.def[i]});
   out.innerHTML="<b>"+u+"</b> / "+b[1]+" UMS &middot; unit grade <b>"+g+"</b><br><span class=\"snote\">"+raw+" of "+b[0]+" raw marks ("+Math.round(raw/b[0]*100)+"%). "+(changed?"Using the boundaries you typed.":"Using the official "+bndSrc(UB.code,aq("uspec").value==="legacy")+" boundaries. For any other series this UMS is an estimate, because boundaries change every series: type that series\u2019 boundaries in above.")+" UMS is worked out between the boundaries, so it can be 1 or 2 off Pearson\u2019s own figure; the grade at each boundary is exact."+"</span>";
 }
-function openUms(){aq("umsm").hidden=false;lockSync();if(!aq("usub").options.length)uFillSubs();aq("umark").focus()}
+function openUms(){aq("umsm").hidden=false;lockSync();if(!aq("usub").options.length)uFillSubs();var tch=false;try{tch=matchMedia("(pointer:coarse)").matches}catch(e){}(tch?aq("uclose"):aq("umark")).focus()}
 function closeUms(){aq("umsm").hidden=true;lockSync();aq("umsbtn").focus()}
 (function(){
   aq("umsbtn").onclick=openUms;aq("uclose").onclick=closeUms;
@@ -2380,9 +2380,9 @@ function closeUms(){aq("umsm").hidden=true;lockSync();aq("umsbtn").focus()}
   var $=function(id){return document.getElementById(id)};
   /* numbers, worked out from the site's own lists */
   try{
-    var os=st.subject,osp=st.spec,listed=0,avail=0,first=9999;
-    ["current","legacy","older"].forEach(function(sp){st.spec=sp;Object.keys(cur()).forEach(function(k){st.subject=k;allPapers().forEach(function(p){listed++;if(typeof p.year==="number"&&p.year<first)first=p.year;try{if(paperUrl(p,"QP")||paperUrl(p,"MS"))avail++}catch(e){}})})});
-    st.subject=os;st.spec=osp;
+    var os=st.subject,osp=st.spec,avail=0,first=9999;
+    try{["current","legacy","older"].forEach(function(sp){st.spec=sp;Object.keys(cur()).forEach(function(k){st.subject=k;allPapers().forEach(function(p){if(typeof p.year==="number"&&p.year<first)first=p.year;try{if(paperUrl(p,"QP")||paperUrl(p,"MS"))avail++}catch(e){}})})})}
+    finally{st.subject=os;st.spec=osp}
     var n=Math.floor(avail/100)*100,stat=function(b,t){return '<div class="stat"><b>'+b+'</b><span>'+t+'</span></div>'};
     $("stats").innerHTML=stat(n.toLocaleString("en-GB")+"+","papers with a copy online")+stat(Object.keys(SUBJECTS).length,"subjects")+stat(first,"oldest papers from")+stat("Free","no ads, no sign-up needed");
   }catch(e){}
