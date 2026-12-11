@@ -99,7 +99,7 @@ select{flex:1;padding:9px;border:1px solid var(--line);border-radius:10px;backgr
   #list{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px;align-items:start}
   #list .paper{margin-bottom:0}
   #list .unit,#list .year,#list .empty{grid-column:1/-1}
-  #list .unit{position:sticky;top:calc(0px + env(safe-area-inset-top,0px));z-index:2;margin:18px 0 0}
+  #list .unit{position:sticky;top:calc(0px + env(safe-area-inset-top,0px));z-index:2;margin:18px 0 0;background:linear-gradient(90deg,var(--card),var(--bg))}
   #list .year{margin:8px 0 0}
 }
 [hidden]{display:none!important}
@@ -144,6 +144,7 @@ select{flex:1;padding:9px;border:1px solid var(--line);border-radius:10px;backgr
 .sheet .bars{display:flex;align-items:flex-end;gap:.45em;height:4.2em;margin:.7em .2em 0}
 .sheet .bars b{flex:1;background:linear-gradient(var(--accent),var(--caramel));border-radius:.2em .2em 0 0}
 .sheet .big{font:700 3.4em/1 var(--serif);color:var(--accent);margin:.15em 0 .1em .12em}
+@media (max-width:1319px){.sheet .hand{top:-.8em!important;right:.5em!important}}
 .sheet .hand{position:absolute;top:.55em;right:.9em;font:italic 700 1.15em var(--serif);color:var(--accent);transform:rotate(-6deg)}
 .sheet .stamp{position:absolute;right:-.6em;bottom:-1em;display:grid;place-items:center;width:2.7em;height:2.7em;border-radius:50%;border:.1em solid var(--accent);background:var(--card);color:var(--accent);font:700 1.5em/1 var(--serif);transform:rotate(-14deg);box-shadow:0 .2em .5em rgba(90,45,12,.18)}
 .rosette{position:absolute;width:5.2em;height:7.2em;transform:rotate(var(--r,0deg));animation:drift 8s ease-in-out infinite;animation-delay:var(--d,0s)}
@@ -255,6 +256,7 @@ select{flex:1;padding:9px;border:1px solid var(--line);border-radius:10px;backgr
 
 .acct{position:fixed;top:12px;right:14px;z-index:60}
 .acct .btn{box-shadow:0 2px 8px rgba(80,40,10,.18)}
+.acct>.btn{background:var(--bg)}
 .amenu{position:absolute;right:0;top:calc(100% + 8px);min-width:230px;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 30px rgba(60,30,10,.25);padding:12px;display:flex;flex-direction:column;gap:8px;font-size:13px}
 .amenu[hidden],.amodal[hidden],.acct[hidden]{display:none}
 .amenu .st{color:var(--muted);font-size:12px}
@@ -310,7 +312,8 @@ body.modal-open{overflow:hidden}
 .srow span:nth-child(2){color:var(--muted);font-variant-numeric:tabular-nums}
 .grade{margin-left:auto;font-family:var(--serif);font-size:30px;font-weight:700;color:var(--accent);line-height:1}
 .snote{font-size:12px;color:var(--muted);margin-top:4px;line-height:1.45}
-@media (min-width:1024px){#list .series{grid-column:1/-1}.stitle{font-size:13px}.srow{font-size:17px}.grade{font-size:38px}.snote{font-size:14px}}
+#list .series{grid-column:1/-1}
+@media (min-width:1024px){.stitle{font-size:13px}.srow{font-size:17px}.grade{font-size:38px}.snote{font-size:14px}}
 .paper{cursor:pointer}
 .paper.sel{border-color:var(--accent);box-shadow:0 0 0 2px var(--glow1)}
 .paper:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
@@ -379,7 +382,8 @@ input[type=search]:focus,select:focus{border-color:var(--accent);outline:none;bo
 #list .paper .score,#list .paper .moreatt{margin-top:auto}
 .paper .moreatt{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding-top:6px}.paper .moreatt .alink2{margin-top:0}
 .paper .score+.moreatt{margin-top:0}
-.subjgrid{align-items:stretch}.scard{min-height:120px;justify-content:flex-start}
+.subjgrid{align-items:stretch}
+@media (max-width:699px){#subjgrid:empty{min-height:900px}} /* 7 rows of 120px cards + 10px gaps: stops the page jumping while the script loads */.scard{min-height:120px;justify-content:flex-start}
 @media (min-width:700px){.info .tabs,.info .chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px;overflow:visible}.info .tab,.info .chip{text-align:center;white-space:normal;display:flex;align-items:center;justify-content:center;min-height:44px;padding:8px 10px}}
 #acctbtn{background:#c8402a;border-color:#c8402a;color:#fff;font-weight:700}
 #acctbtn:hover{background:#b23622;border-color:#b23622}
@@ -412,15 +416,16 @@ input[type=search]:focus,select:focus{border-color:var(--accent);outline:none;bo
   #feedback .stars label{width:44px;height:44px}
 }
 @media (min-width:700px) and (max-width:1023px){
-  .wrap{max-width:none;padding:20px 24px}
+  .wrap{max-width:none;padding:20px max(24px,env(safe-area-inset-right,0px)) 20px max(24px,env(safe-area-inset-left,0px))}
+  .savestat{left:max(14px,env(safe-area-inset-left,0px));bottom:max(14px,env(safe-area-inset-bottom,0px))}
   #list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:stretch}
   #list .paper{margin-bottom:0;min-height:0}
   #list .unit,#list .year,#list .empty{grid-column:1/-1}
   .row2{display:grid;grid-template-columns:1.4fr 1fr 1fr}
   .row2 select{min-width:0}
   .info .tabs{grid-template-columns:repeat(auto-fill,minmax(120px,1fr))}
-  .acct{position:relative;top:auto;right:auto;display:flex;justify-content:flex-end;gap:8px;padding:14px 24px 0}
-  .acct .amenu{right:24px;top:calc(100% + 6px)}
+  .acct{position:relative;top:auto;right:auto;display:flex;justify-content:flex-end;gap:8px;padding:14px max(24px,env(safe-area-inset-right,0px)) 0 max(24px,env(safe-area-inset-left,0px))}
+  .acct .amenu{right:max(24px,env(safe-area-inset-right,0px));top:calc(100% + 6px)}
 }
 @media (max-width:699px){
   body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
@@ -436,6 +441,7 @@ input[type=search]:focus,select:focus{border-color:var(--accent);outline:none;bo
   .timer .time{font-size:30px;font-variant-numeric:tabular-nums;margin-right:auto}
   .timer input{width:64px}
   .timer .tlabel{flex-basis:100%}
+  .ibtn .tip{font-size:13px}.ibtn .tn{font-size:12px}
   .tabs,.chips{scroll-snap-type:x proximity;scroll-padding:0 14px;margin-left:-14px;margin-right:-14px;padding-left:14px;padding-right:14px;scrollbar-width:none}
   .tabs::-webkit-scrollbar,.chips::-webkit-scrollbar{display:none}
   #subjects{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:8px;overflow:visible;margin-left:0;margin-right:0;padding-left:0;padding-right:0;scroll-snap-type:none}
@@ -483,7 +489,7 @@ input[type=search]:focus,select:focus{border-color:var(--accent);outline:none;bo
 }
 /* phones: the subject list comes straight after the intro, the feature cards after it */
 @media (max-width:699px){#home{display:flex;flex-direction:column}#home>.hero{display:contents}#home .eyebrow{margin-top:calc(10px + env(safe-area-inset-top,0px))}#home .feats{order:1;margin-top:28px}#home>.info2,#home>.note{order:2}#home>.pick:first-of-type{margin-top:16px}}
-@media (max-width:380px){.acts .btn{font-size:13px;padding:6px 3px;white-space:normal}.mnav button{font-size:10.5px}}
+@media (max-width:380px){.timer{gap:6px}.timer .time{font-size:26px}.timer input{width:56px}.acts .btn{font-size:13px;padding:6px 3px;white-space:normal}.mnav button{font-size:10.5px}}
 @keyframes vcSheet{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
 @media (prefers-reduced-motion:reduce){.amodal .abox{animation:none!important}}
 .rcode{font:700 24px/1.2 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.06em;text-align:center;padding:16px 10px;margin:12px 0;border:2px dashed var(--accent);border-radius:14px;background:var(--bg);color:var(--text);user-select:all;-webkit-user-select:all;word-break:break-all}
@@ -546,6 +552,24 @@ input[type=search]:focus,select:focus{border-color:var(--accent);outline:none;bo
 span.sel{user-select:all;-webkit-user-select:all;color:var(--text)}
 @media (pointer:coarse){.fbl input,.fbl textarea{font-size:16px}}
 #faq .faqsteps{margin:.4em 0 0;padding-left:1.2em;color:var(--muted)}#faq .faqsteps b{color:var(--text)}#faq .faqsteps li{margin:.35em 0}
+/* ===== a11y: field outlines 3:1, placeholder contrast, info button state contrast ===== */
+:root{--field:#9c846f}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--field:#806b59}}
+:root[data-theme="dark"]{--field:#806b59}
+input[type=search]:not(:focus),select:not(:focus),.timer input:not(:focus),.abox input:not(:focus),.score input:not(:focus),.fbl input:not(:focus),.fbl textarea:not(:focus){border-color:var(--field)}
+::placeholder{color:var(--muted);opacity:1}
+.ibtn:hover,.ibtn:focus{background:var(--caramel-t)}
+/* Escape hides a hover/focus pop-up without moving focus */
+.ibtn.shut .tip,.fcard.shut .fpeek{display:none!important}
+/* keep the focused control clear of the sticky series bar, the top-right buttons and the phone's bottom bar */
+html{scroll-padding-top:calc(56px + env(safe-area-inset-top,0px))}
+@media (max-width:699px){html{scroll-padding-top:calc(50px + env(safe-area-inset-top,0px));scroll-padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}}
+/* Windows contrast themes: focus rings and on/off states stay visible */
+@media (forced-colors:active){
+ input:focus,select:focus,textarea:focus,.ibtn:focus,.scard:focus-visible{outline:2px solid Highlight!important;outline-offset:2px}
+ .tab.on,.chip.on,.vc-chip[aria-pressed=true],.itabs [aria-selected=true],.atabs button.on,.star.on{forced-color-adjust:none;background:Highlight!important;color:HighlightText!important;border-color:Highlight!important}
+ .star.on{border-radius:6px}
+}
 </style>
 </head>
 <body>
@@ -565,7 +589,7 @@ span.sel{user-select:all;-webkit-user-select:all;color:var(--text)}
         <div class="fcard" tabindex="0"><span class="ficon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></span><h2 class="fh">Marks and exam timer</h2><p>Total marks and exam time on nearly every paper. Choose a paper and the clock sets itself to match.</p><div class="fpeek" aria-hidden="true"><div class="pk-bar"><i></i><i></i><i></i><span>Exam timer</span></div><div class="pk-body"><div class="pk-timer"><span class="time">105:00</span><span class="btn">Start</span><span class="btn">Reset</span></div><div class="tlabel">Timing Unit 4 · WPH14 (1h 45m)</div><div class="paper sel"><div><div class="code">Unit 4 · WPH14</div><div class="name">Further Mechanics, Fields and Particles</div><div class="marks">Out of 90 marks · 1h 45m</div></div></div></div></div></div>
         <div class="fcard" tabindex="0"><span class="ficon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></span><h2 class="fh">Log your score</h2><p>Mark a paper as done, type your mark and press Enter to see your percentage and UMS. Sat it again? Add more attempts and tick the one that counts.</p><div class="fpeek" aria-hidden="true"><div class="pk-bar"><i></i><i></i><i></i><span>Your marks</span></div><div class="pk-body"><div class="paper"><div><div class="code">Unit 1 · WPH11</div><div class="name">Mechanics and Materials</div><div class="marks">Out of 80 marks · 1h 30m</div></div><div class="acts"><span class="btn on">&#10003; Done</span></div><div class="score"><span class="lbl">Your marks</span><span class="pk-num">61</span><span class="of">/ 80</span><span class="pct">76% · 96/120 UMS</span></div></div></div></div></div>
         <div class="fcard" tabindex="0"><span class="ficon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="M9 13.5L7.5 21 12 18.5 16.5 21 15 13.5"/></svg></span><h2 class="fh">Series grades</h2><p>Enter every unit from one exam series to get your AS or A level grade. Tap or hover over the <i>i</i> to see what each grade needs.</p><div class="fpeek" aria-hidden="true"><div class="pk-bar"><i></i><i></i><i></i><span>Physics · January 2025</span></div><div class="pk-body"><div class="series"><div class="stitle">Series result</div><div class="srow"><span>AS Physics</span><span>262 / 300 UMS</span><span class="gwrap"><b class="grade">A</b><span class="ibtn">i</span></span></div><div class="srow"><span>A level Physics</span><span>514 / 600 UMS</span><span class="gwrap"><b class="grade">A</b><span class="ibtn">i</span></span></div><div class="snote">Needs 270 of 300 UMS across the A2 units for an A*; you have 252.</div><div class="snote">UMS uses this series&rsquo; official grade boundaries.</div></div></div></div></div>
-        <div class="fcard" tabindex="0"><span class="ficon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8"/><path d="M8 11h2M12 11h2M16 11h0M8 15h2M12 15h2M8 18h2M12 18h2"/></svg></span><h2 class="fh">UMS calculator</h2><p>Turn any raw mark into UMS and a unit grade. The January 2025 boundaries are loaded, and you can type in any other series&rsquo; boundaries. UMS is worked out between the boundaries, so treat it as a close estimate.</p><div class="fpeek" aria-hidden="true"><div class="pk-bar"><i></i><i></i><i></i><span>UMS calculator</span></div><div class="pk-body"><div class="ures"><b>91</b> / 120 UMS &middot; unit grade <b>B</b><br><span class="snote">58 of 80 raw marks (73%). WPH11, January 2025 boundaries.</span></div></div></div></div>
+        <div class="fcard" tabindex="0"><span class="ficon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8"/><path d="M8 11h2M12 11h2M16 11h0M8 15h2M12 15h2M8 18h2M12 18h2"/></svg></span><h2 class="fh">UMS calculator</h2><p>Turn any raw mark into UMS and a unit grade. Official boundaries from one series are loaded for each unit, and you can type in any other series&rsquo; boundaries. UMS is worked out between the boundaries, so treat it as a close estimate.</p><div class="fpeek" aria-hidden="true"><div class="pk-bar"><i></i><i></i><i></i><span>UMS calculator</span></div><div class="pk-body"><div class="ures"><b>91</b> / 120 UMS &middot; unit grade <b>B</b><br><span class="snote">58 of 80 raw marks (73%). WPH11, January 2025 boundaries.</span></div></div></div></div>
         <div class="fcard" tabindex="0"><span class="ficon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18l5-6 4 3 7-9"/><path d="M15 6h5v5"/></svg></span><h2 class="fh">Grade estimate</h2><p>Mark 10 papers in a subject, with at least one for every unit, and see a practice-based AS or A level estimate from your recent UMS, including the A* rule. It is a guide, not an official grade.</p><div class="fpeek" aria-hidden="true"><div class="pk-bar"><i></i><i></i><i></i><span>My progress · Physics</span></div><div class="pk-body"><div class="pred"><b class="pg">A</b><span class="pl">Practice-based A level estimate &middot; 83% UMS (A2 units 86%) &middot; one figure per unit.</span></div></div></div></div>
         <div class="fcard" tabindex="0"><span class="ficon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/></svg></span><h2 class="fh">My progress</h2><p>Pick the subjects you take and see papers done, attempts, AS and A2 progress, and your own target grade and paper goals for each one.</p><div class="fpeek" aria-hidden="true"><div class="pk-bar"><i></i><i></i><i></i><span>My progress</span></div><div class="pk-body"><div class="tabs"><span class="tab on">Physics</span><span class="tab on">Maths</span><span class="tab">Chemistry</span></div><div class="psub"><div class="ph"><b>Physics</b><span>18 of 132 papers done</span></div><div class="pbar"><i style="width:14%"></i></div><div class="pmeta">Target grade A* &middot; 25 attempts</div></div></div></div></div>
         <div class="fcard" tabindex="0"><span class="ficon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><h2 class="fh">Your progress stays yours</h2><p id="fcPriv">Use the site as a guest and your progress stays in this browser, or create a free account with a username or email to keep it on every device. You can export a backup any time.</p><div class="fpeek" aria-hidden="true"><div class="pk-bar"><i></i><i></i><i></i><span>Saved on this device</span></div><div class="pk-body"><div class="paper"><div><div class="code">Unit 2 · WPH12</div><div class="name">Waves and Electricity</div></div><div class="acts"><span class="btn on">Done &#10003;</span><span class="btn on">&#9733; Saved</span></div></div><div class="pk-note" id="fcPrivNote">Stored in this browser only. No account, and nobody else can see it.</div></div></div></div>
@@ -629,7 +653,7 @@ span.sel{user-select:all;-webkit-user-select:all;color:var(--text)}
         <details><summary>Is it free?</summary><p>Yes. Everything on the site is free, with no ads and no paid features.</p></details>
         <details><summary>Is this an official Pearson or Edexcel website?</summary><p>No. It's an unofficial student project and isn't affiliated with, endorsed by or sponsored by Pearson or Edexcel. The papers and mark schemes are &copy; Pearson Education Ltd.</p></details>
         <details><summary>Where do the papers come from?</summary><p>Each button opens a PDF published on Pearson's own website where the address has been checked, or otherwise on another public online archive. Nothing is hosted or changed on this site.</p></details>
-        <details><summary>How do I save or download a paper?</summary><p>The paper opens in your browser's own PDF viewer, so the save button depends on your device:</p><ul class="faqsteps"><li><b>iPhone or iPad:</b> tap the paper once so the bars appear, tap the Share button (the square with an arrow), then <b>Save to Files</b>. Or press and hold the QP or MS button here and choose <b>Download Linked File</b>.</li><li><b>Android:</b> many papers download straight away. If one opens in a viewer, tap the download arrow or the <b>&#8942;</b> menu, then <b>Download</b>.</li><li><b>Mac with Safari:</b> move the pointer to the bottom of the paper. The download arrow saves it straight to your Downloads folder without opening anything (check the Downloads button in Safari's toolbar). <b>Open in Preview</b> saves a copy and opens it in Preview.</li><li><b>Computer with Chrome or Edge:</b> use the download arrow at the top right of the paper.</li></ul></details>
+        <details><summary>How do I save or download a paper?</summary><p>The paper opens in your browser's own PDF viewer, so the save button depends on your device:</p><ul class="faqsteps"><li><b>iPhone or iPad:</b> tap the paper once so the bars appear, tap the Share button (the square with an arrow), then <b>Save to Files</b>. Or press and hold the Question paper or Mark scheme button here and choose <b>Download Linked File</b>.</li><li><b>Android:</b> many papers download straight away. If one opens in a viewer, tap the download arrow or the <b>&#8942;</b> menu, then <b>Download</b>.</li><li><b>Mac with Safari:</b> move the pointer to the bottom of the paper. The download arrow saves it straight to your Downloads folder without opening anything (check the Downloads button in Safari's toolbar). <b>Open in Preview</b> saves a copy and opens it in Preview.</li><li><b>Computer with Chrome or Edge:</b> use the download arrow at the top right of the paper.</li></ul></details>
          <details><summary>Why are some buttons greyed out?</summary><p>No verified copy of that file is online yet, or the unit wasn't examined in that session. The paper says why underneath. Pearson usually publishes papers a few months after each exam series, and they're added after that.</p></details>
         <details><summary>How accurate are the UMS, grades and difficulty ratings?</summary><p>Raw marks, UMS maximums and the loaded official boundaries come from Pearson. UMS for other series uses those boundaries, so it's an estimate and is marked that way. UMS is worked out between boundaries, so it can be 1 or 2 off Pearson's own figure. Difficulty ratings and grade estimates are the site's own guide, not official results.</p></details>
         <details><summary>Do I need an account?</summary><p>No. Everything works as a guest and your progress is saved in your browser. A free account (username or email and a password) keeps your progress on every device. No email is sent.</p></details>
@@ -674,7 +698,7 @@ span.sel{user-select:all;-webkit-user-select:all;color:var(--text)}
     <input id="mins" type="number" min="1" max="300" value="90" aria-label="Minutes" inputmode="numeric" pattern="[0-9]*">
     <button class="btn" id="go" type="button">Start</button>
     <button class="btn" id="reset" type="button">Reset</button>
-    <div class="tlabel" id="tlabel">Default 90 minutes. Choose a paper to set its exam time.</div>
+    <div class="tlabel" id="tlabel" role="status">Default 90 minutes. Choose a paper to set its exam time.</div>
   </div>
 
   <div class="tabs" id="subjects"></div>
@@ -752,12 +776,12 @@ span.sel{user-select:all;-webkit-user-select:all;color:var(--text)}
     <div class="ures" id="ures" role="status" aria-live="polite"></div>
     <button class="btn" id="ureset" type="button">Reset boundaries</button>
     <details class="aboutn"><summary>How accurate are the numbers on this site?</summary>
-      <p><b>Official (from Pearson).</b> Maximum raw marks and UMS for each unit; which units make up each AS and A level; the grade boundaries for January 2025 (current specification, June 2026 for ICT) and October 2018 (legacy), checked against Pearson's published boundaries; the A* rules (an overall A plus 90% of the A2 UMS; for Maths, 90% across P3 and P4; for Further Maths, 90% across your best three A2 units).</p>
+      <p><b>Official (from Pearson).</b> Maximum raw marks and UMS for each unit; which units make up each AS and A level; the grade boundaries for January 2025 (current specification; June 2026 for ICT and Law) and October 2018 (legacy), checked against Pearson's published boundaries; the A* rules (an overall A plus 90% of the A2 UMS; for Maths, 90% across P3 and P4; for Further Maths, 90% across your best three A2 units).</p>
       <p><b>Estimated.</b> UMS and series grades for every other series. They reuse the January 2025 (current) or October 2018 (legacy) boundaries, and real boundaries move a little each series, so these can be a few UMS out. The pages say "(estimate)" when this applies. Law and ICT boundaries come from a single series each. The straight-line conversion between boundaries is the standard method, but Pearson does not publish the formula, so treat it as a close guide, not a certificate.</p>
       <p><b>The site's own opinion.</b> Difficulty ratings are this site's estimates from boundary history and the papers themselves, not Pearson's.</p>
-      <p><b>Not calculated.</b> UMS for legacy Further Pure Maths and Geography (boundaries not loaded), papers from before 2014, and Computer Science (not examined yet).</p>
-      <p>For the closest result for any series, type that series' published boundaries into the boxes above. Pearson converts with its own tables, so a UMS figure here can be 1 or 2 marks off even with the right boundaries. Grades at each boundary are exact.</p></details>
-    <p class="anote">Boundaries change a little every series. Pearson publishes each series' boundaries on its website: type those into the boxes above for the closest UMS for that series. The official boundaries loaded here are January 2025 for most current units, June 2026 for ICT, and October 2018 for legacy units; everything else on the site is an estimate from them.</p>
+      <p><b>Not calculated.</b> UMS for legacy FP1, FP2, FP3 and M3, and legacy Geography (boundaries not loaded), papers from before 2014, and Computer Science (not examined yet).</p>
+      <p>For the closest result for any series, type that series' published boundaries into the boxes above. Pearson converts with its own tables, so a UMS figure here can be 1 or 2 UMS off even with the right boundaries. Grades at each boundary are exact.</p></details>
+    <p class="anote">Boundaries change a little every series. Pearson publishes each series' boundaries on its website: type those into the boxes above for the closest UMS for that series. The official boundaries loaded here are January 2025 for most current units, June 2026 for ICT and Law, and October 2018 for legacy units; everything else on the site is an estimate from them.</p>
   </div>
 </div>
 <div class="amodal" id="syncm" hidden>
@@ -777,7 +801,8 @@ span.sel{user-select:all;-webkit-user-select:all;color:var(--text)}
   </div>
 </div>
 <div class="savestat" id="savestat" role="status" aria-live="polite" hidden></div>
-<button class="tpill" id="tpill" type="button" hidden aria-label="Exam timer"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg><span id="tptime">90:00</span></button>
+<div class="vh" id="vcsr" role="status" aria-live="polite"></div>
+<button class="tpill" id="tpill" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg><span class="vh">Exam timer: </span><span id="tptime">90:00</span></button>
 <nav class="mnav" id="mnav" aria-label="Main">
   <button type="button" id="mnHome"><svg viewBox="0 0 24 24" aria-hidden="true"><g class="ic-sub"><path d="M5 4h9a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h9"/></g><g class="ic-home"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></g></svg><span id="mnHomeT">Subjects</span></button>
   <button type="button" id="mnFilt" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg><span>Filters</span></button>
@@ -793,6 +818,7 @@ span.sel{user-select:all;-webkit-user-select:all;color:var(--text)}
     <button class="btn" id="dexport" type="button">Export my progress (.json)</button>
     <button class="btn" id="dimport" type="button">Import from a file</button>
     <button class="btn" id="dback" type="button" hidden>Restore the copy kept from before I signed in</button>
+    <button class="btn" id="dundo" type="button" hidden>Undo the last import</button>
     <input type="file" id="dfile" accept="application/json,.json" hidden>
     <div id="dimp" hidden></div>
     <div class="amsg" id="dmsg" role="status"></div>
@@ -804,7 +830,7 @@ span.sel{user-select:all;-webkit-user-select:all;color:var(--text)}
 var SUBJECTS={
  "Physics":[["WPH11","Mechanics and Materials"],["WPH12","Waves and Electricity"],["WPH13","Practical Skills in Physics I"],["WPH14","Further Mechanics, Fields and Particles"],["WPH15","Thermodynamics, Radiation, Oscillations and Cosmology"],["WPH16","Practical Skills in Physics II"]],
  "Biology":[["WBI11","Molecules, Diet, Transport and Health"],["WBI12","Cells, Development, Biodiversity and Conservation"],["WBI13","Practical Skills in Biology I"],["WBI14","Energy, Environment, Microbiology and Immunity"],["WBI15","Respiration, Internal Environment, Coordination and Gene Technology"],["WBI16","Practical Skills in Biology II"]],
- "Chemistry":[["WCH11","Structure, Bonding and Introduction to Organic Chemistry"],["WCH12","Energetics, Group Chemistry, Halogenoalkanes and Alcohol"],["WCH13","Practical Skills in Chemistry I"],["WCH14","Rates, Equilibria and Further Organic Chemistry"],["WCH15","Transition Metals and Organic Nitrogen Chemistry"],["WCH16","Practical Skills in Chemistry II"]],
+ "Chemistry":[["WCH11","Structure, Bonding and Introduction to Organic Chemistry"],["WCH12","Energetics, Group Chemistry, Halogenoalkanes and Alcohols"],["WCH13","Practical Skills in Chemistry I"],["WCH14","Rates, Equilibria and Further Organic Chemistry"],["WCH15","Transition Metals and Organic Nitrogen Chemistry"],["WCH16","Practical Skills in Chemistry II"]],
  "Maths":[["WMA11","Pure Mathematics P1","P1"],["WMA12","Pure Mathematics P2","P2"],["WMA13","Pure Mathematics P3","P3"],["WMA14","Pure Mathematics P4","P4"],["WME01","Mechanics M1","M1"],["WST01","Statistics S1","S1"],["WME02","Mechanics M2","M2"],["WST02","Statistics S2","S2"],["WDM11","Decision Mathematics D1","D1"]],
  "Further Pure Maths":[["WFM01","Further Pure Mathematics FP1","FP1"],["WFM02","Further Pure Mathematics FP2","FP2"],["WFM03","Further Pure Mathematics FP3","FP3"],["WME02","Mechanics M2","M2"],["WME03","Mechanics M3","M3"],["WST02","Statistics S2","S2"]],
  "Computer Science":[["WCP01","Principles of Computer Science"],["WCP02","Practical Programming and Problem-solving"],["WCP03","Advanced Principles of Computer Science"],["WCP04","Advanced Practical Programming and Problem-solving"]],
@@ -936,10 +962,12 @@ function cleanStore(o){
   if(bareObj(o.score))for(k in o.score){x=o.score[k];if(okId(k)&&okMark(x))r.score[k]=lim(k,Math.round(x))}
   if(bareObj(o.attempts))for(k in o.attempts){
     if(!okId(k)||!Array.isArray(o.attempts[k]))continue;
-    var arr=[];o.attempts[k].slice(-200).forEach(function(a){if(bareObj(a)&&okMark(a.mark)&&typeof a.ts==="number"&&isFinite(a.ts))arr.push({id:String(a.id==null?"":a.id).slice(0,40),mark:lim(k,Math.round(a.mark)),ts:a.ts})});
+    var arr=[],seen=Object.create(null);o.attempts[k].slice(-200).forEach(function(a){if(bareObj(a)&&okMark(a.mark)&&typeof a.ts==="number"&&isFinite(a.ts)&&a.ts>0&&a.ts<=8.64e15){
+      var id=String(a.id==null?"":a.id).slice(0,40);if(seen[id]){var n=2;while(seen[id.slice(0,36)+"~"+n])n++;id=id.slice(0,36)+"~"+n}seen[id]=1;
+      arr.push({id:id,mark:lim(k,Math.round(a.mark)),ts:a.ts})}});
     if(arr.length)r.attempts[k]=arr;
   }
-  if(bareObj(o.targets))for(k in o.targets){x=o.targets[k];if(Object.keys(r.targets).length<100&&okId(k)&&((typeof x==="string"&&x.length<=60)||(typeof x==="number"&&isFinite(x))))r.targets[k]=x}
+  if(bareObj(o.targets))for(k in o.targets){x=o.targets[k];if(Object.keys(r.targets).length<100&&okId(k)&&((/\.grade$/.test(k)&&/^(A\*|[A-E])$/.test(x))||(/\.papers$/.test(k)&&typeof x==="number"&&x===Math.round(x)&&x>=1&&x<=999)))r.targets[k]=x}
   if(bareObj(o.pick))for(k in o.pick)if(okId(k)&&typeof o.pick[k]==="string"&&o.pick[k].length<=40)r.pick[k]=o.pick[k];
   if(bareObj(o.prefs)&&Array.isArray(o.prefs.subjects))r.prefs.subjects=o.prefs.subjects.filter(function(x){return typeof x==="string"&&x.length<=40}).slice(0,40);
   if(typeof o._t==="number"&&isFinite(o._t))r._t=o._t;
@@ -1016,10 +1044,11 @@ window.addEventListener("storage",function(e){
   try{var n=cleanStore(JSON.parse(e.newValue));if((n._t||0)>(saved._t||0)){saved=n;render()}}catch(x){}
 });
 var MARKS={WCP01:80,WCP02:80,WCP03:80,WCP04:80,WDM11:75,WBS11:80,WBS12:80,WBS13:80,WBS14:80,WIT11:80,WIT12:80,WIT13:80,WIT14:80,WAC11:200,WAC12:200,WBI11:80,WBI12:80,WBI13:50,WBI14:90,WBI15:90,WBI16:50,WCH11:80,WCH12:80,WCH13:50,WCH14:90,WCH15:90,WCH16:50,WEC11:80,WEC12:80,WEC13:80,WEC14:80,WFM01:75,WFM02:75,WFM03:75,WME01:75,WME02:75,WME03:75,WST01:75,WST02:75,WGE01:90,WGE02:60,WGE03:90,WGE04:60,WHI01:50,WHI02:50,WHI03:50,WHI04:50,WMA11:75,WMA12:75,WMA13:75,WMA14:75,WPH11:80,WPH12:80,WPH13:50,WPH14:90,WPH15:90,WPH16:50,WPS01:64,WPS02:96,WPS03:64,WPS04:96};
-var MARKS_LEG={WFM01:75,WFM02:75,WFM03:75,WME03:75,WGE01:90,WGE02:60,WGE03:90,WGE04:60,WPH01:80,WPH02:80,WPH03:40,WPH04:80,WPH05:80,WPH06:40,WBI01:80,WBI02:80,WBI03:40,WBI04:90,WBI05:90,WBI06:50,WCH01:80,WCH02:80,WCH03:50,WCH04:90,WCH05:90,WCH06:50,WMA01:125,WMA02:125,WME01:75,WME02:75,WST01:72,WST02:75,WEC01:80,WEC02:80,WEC03:80,WEC04:80,WHI01:50,WHI02:50,WHI03:50,WHI04:50,WAC11:200,WAC12:200,WPS01:64,WPS02:96,WPS03:64,WPS04:96};
-function marksFor(p){if(p.code.indexOf("YLA1")===0)return 100;return p.year<=2013?MARKS_OLD[p.code]:(p.year<=2018||MARKS[p.code]===undefined)?MARKS_LEG[p.code]:MARKS[p.code]}
+var MARKS_LEG={WFM01:75,WFM02:75,WFM03:75,WME03:75,WGE01:90,WGE02:60,WGE03:90,WGE04:60,WPH01:80,WPH02:80,WPH03:40,WPH04:80,WPH05:80,WPH06:40,WBI01:80,WBI02:80,WBI03:40,WBI04:90,WBI05:90,WBI06:50,WCH01:80,WCH02:80,WCH03:50,WCH04:90,WCH05:90,WCH06:50,WMA01:125,WMA02:125,WME01:75,WME02:75,WST01:75,WST02:75,WEC01:80,WEC02:80,WEC03:80,WEC04:80,WHI01:50,WHI02:50,WHI03:50,WHI04:50,WAC11:200,WAC12:200,WPS01:64,WPS02:96,WPS03:64,WPS04:96};
+function marksFor(p){if(p.code.indexOf("YLA1")===0)return 100;if(p.code==="WST01"&&p.year===2018&&p.session==="October")return 72;   // Pearson's October 2018 boundaries give S1 a maximum of 72
+  return p.year<=2013?MARKS_OLD[p.code]:(p.year<=2018||MARKS[p.code]===undefined)?MARKS_LEG[p.code]:MARKS[p.code]}
 var DUR={WCP01:90,WCP02:180,WCP03:90,WCP04:180,WDM11:90,WBS11:120,WBS12:120,WBS13:120,WBS14:120,WAC11:180,WAC12:180,WBI11:90,WBI12:90,WBI13:80,WBI14:105,WBI15:105,WBI16:80,WCH11:90,WCH12:90,WCH13:80,WCH14:105,WCH15:105,WCH16:80,WEC11:105,WEC12:105,WEC13:120,WEC14:120,WFM01:90,WFM02:90,WFM03:90,WME01:90,WME02:90,WME03:90,WST01:90,WST02:90,WGE01:105,WGE02:90,WGE03:120,WGE04:90,WHI01:120,WHI02:120,WHI03:120,WHI04:120,WIT11:120,WIT12:180,WIT13:120,WIT14:180,"YLA1/01":180,"YLA1/02":180,WMA11:90,WMA12:90,WMA13:90,WMA14:90,WPH11:90,WPH12:90,WPH13:80,WPH14:105,WPH15:105,WPH16:80,WPS01:90,WPS02:120,WPS03:90,WPS04:120};
-var DUR_LEG={WPH01:90,WPH02:90,WPH03:80,WPH04:95,WPH05:95,WPH06:80,WBI01:90,WBI02:90,WBI03:90,WBI04:90,WBI05:105,WBI06:90,WCH01:90,WCH02:90,WCH03:75,WCH04:100,WCH05:100,WCH06:75,WMA01:150,WMA02:150,WME01:90,WME02:90,WST01:90,WST02:90,WEC01:90,WEC02:90,WEC03:120,WEC04:120,WAC11:180,WAC12:180,WHI01:120,WHI02:120,WHI03:120,WHI04:120,"YLA1/01":180,"YLA1/02":180,WPS01:90,WPS02:120,WPS03:90,WPS04:120};
+var DUR_LEG={WGE01:105,WGE02:90,WGE03:120,WGE04:90,WPH01:90,WPH02:90,WPH03:80,WPH04:95,WPH05:95,WPH06:80,WBI01:90,WBI02:90,WBI03:90,WBI04:90,WBI05:105,WBI06:90,WCH01:90,WCH02:90,WCH03:75,WCH04:100,WCH05:100,WCH06:75,WMA01:150,WMA02:150,WME01:90,WME02:90,WME03:90,WFM01:90,WFM02:90,WFM03:90,WST01:90,WST02:90,WEC01:90,WEC02:90,WEC03:120,WEC04:120,WAC11:180,WAC12:180,WHI01:120,WHI02:120,WHI03:120,WHI04:120,"YLA1/01":180,"YLA1/02":180,WPS01:90,WPS02:120,WPS03:90,WPS04:120};
 function durFor(p){return p.year<=2013?undefined:(p.year<=2018||DUR[p.code]===undefined)?DUR_LEG[p.code]:DUR[p.code]}
 function fmtDur(m){var h=Math.floor(m/60),r=m%60;return (h?h+"h":"")+(h&&r?" ":"")+(r?r+"m":"")}
 
@@ -1048,7 +1077,7 @@ WMA01:[125,200,106,93,80,68,56],WMA02:[125,200,114,104,91,78,66,54],WME01:[75,10
 WHI01:[50,100,39,34,29,25,21],WHI02:[50,100,34,31,28,25,22],WHI03:[50,100,38,34,30,27,24,21],WHI04:[50,100,38,34,30,27,24,21],
 WPH01:[80,120,46,42,38,34,31],WPH02:[80,120,49,44,39,34,29],WPH03:[40,60,31,28,25,22,20],WPH04:[80,120,60,54,48,42,37,32],WPH05:[80,120,66,61,56,51,46,41],WPH06:[40,60,33,29,25,22,19,16],
 WPS01:[64,80,32,29,26,23,20],WPS02:[96,120,49,42,35,29,23],WPS03:[64,80,39,35,31,27,23,19],WPS04:[96,120,55,48,41,34,27,21]};
-var LAW_CUR=[119,108,97,86,75,65],LAW_LEG=[108,98,88,78,68,59];
+var LAW_CUR=[119,108,97,86,75,65],LAW_LEG=[103,94,85,77,69,61];
 function triples(){var r=[];for(var i=2;i<=6;i++)for(var j=i+1;j<=6;j++)r.push([1,i,j]);return r}
 var Q3={AS:[[1,2,3]],AL:[[1,2,3,4,5,6]],A2:[4,5,6],req:"AS: Units 1, 2 and 3. A level: Units 1 to 6."};
 var Q2={AS:[[1,2]],AL:[[1,2,3,4]],A2:[3,4],req:"AS: Units 1 and 2. A level: Units 1 to 4."};
@@ -1069,11 +1098,11 @@ function starScore(q,units,umsOf){
   var t=0,m=0;list.forEach(function(x){t+=x.t;m+=x.m});return {t:t,m:m};
 }
 function qualFor(){if(st.spec==="older")return null;return (st.spec==="legacy"&&QUAL_LEG[st.subject])||QUAL[st.subject]}
-function bnd(p){return p.year<=2013?null:(p.year<=2018?BND_LEG:BND_CUR)[p.code]}
+function bnd(p){return p.year<=2013?null:(p.year<=2018?BND_LEG:BND_CUR)[p.code]||(p.year>2018&&/^WMA0[12]$/.test(p.code)?BND_LEG[p.code]:null)}
 function umsFor(p,raw){
   var b=bnd(p);if(!b||raw==null)return null;
   var rawMax=b[0],um=b[1],bs=b.slice(2),pc=bs.length===6?[.9,.8,.7,.6,.5,.4]:[.8,.7,.6,.5,.4];
-  var pts=[[0,0]];
+  var pts=[[0,0]];if(raw>=rawMax)return um;
   for(var i=bs.length-1;i>=0;i--)pts.push([bs[i],Math.round(um*pc[i])]);
   pts.push([rawMax,um]);
   for(var j=1;j<pts.length;j++){
@@ -1154,8 +1183,8 @@ function hasBnd(){var B=st.spec==='legacy'?BND_LEG:BND_CUR,L=cur()[st.subject]||
 function bndSrc(code,legacy){return legacy?"October 2018":/^WIT/.test(code)?"June 2026":/^WHI/.test(code)?"January 2025 option 1A":"January 2025"}
 function srcLabel(y){
   if(st.subject==="ICT")return "June 2026";
-  if(st.subject==="Law")return y<=2018?"October 2019":"June 2026";
-  return y<=2018?"October 2018":"January 2025";
+  if(st.subject==="Law")return st.spec==="legacy"?"October 2018":"June 2026";
+  return st.spec==="legacy"?"October 2018":"January 2025";
 }
 function tipHTML(){
   if(NEW[st.subject])return "<b>No grades yet.</b> Computer Science has not been examined yet (first exams: IAS May/June 2027, IAL May/June 2028), so there are no grade boundaries to work from.";
@@ -1165,7 +1194,7 @@ function tipHTML(){
   var out="<b>Units needed</b><br>"+q.req;
   if(q.linear){
     var L=st.spec==="legacy"?LAW_LEG:LAW_CUR;
-    return out+"<br><br><b>Grade boundaries (out of 200)</b><br>A* "+L[0]+" \u00b7 A "+L[1]+" \u00b7 B "+L[2]+" \u00b7 C "+L[3]+" \u00b7 D "+L[4]+" \u00b7 E "+L[5]+"<br>Below "+L[5]+" is a U.<br><span class=\"tn\">These are estimates from "+(st.spec==="legacy"?"October 2019":"June 2026")+". Boundaries change each series.</span>";
+    return out+"<br><br><b>Grade boundaries (out of 200)</b><br>A* "+L[0]+" \u00b7 A "+L[1]+" \u00b7 B "+L[2]+" \u00b7 C "+L[3]+" \u00b7 D "+L[4]+" \u00b7 E "+L[5]+"<br>Below "+L[5]+" is a U.<br><span class=\"tn\">These are estimates from "+(st.spec==="legacy"?"October 2018":"June 2026")+". Boundaries change each series.</span>";
   }
   var byU={};allPapers().forEach(function(p){if(!byU[p.unit])byU[p.unit]=p});
   var mx=function(us){var t=0;us.forEach(function(n){if(byU[n]&&bnd(byU[n]))t+=bnd(byU[n])[1]});return t};
@@ -1176,13 +1205,14 @@ function tipHTML(){
   out+="<br><br><b>A level grade ("+alM+" UMS in total)</b><br>"+th(alM)+"<br>A* needs an A overall and at least "+Math.round(a2M*.9)+" of "+a2M+" UMS across "+starName(q)+" (Pearson\u2019s published rule).<br>Below "+Math.round(alM*.4)+" is a U.";
   return out;
 }
+var VCTIP=0;
 function infoEl(extra){
   var e=document.createElement("span");e.className="ibtn"+(extra?" "+extra:"");e.tabIndex=0;
-  e.setAttribute("aria-label","What you need for each grade");
-  e.innerHTML="i<span class=\"tip\">"+TIP+"</span>";
+  e.setAttribute("aria-label","What you need for each grade");e.setAttribute("role","button");var tid="vctip"+(++VCTIP);e.setAttribute("aria-describedby",tid);
+  e.innerHTML="i<span class=\"tip\" id=\""+tid+"\">"+TIP+"</span>";
   return e;
 }
-function infoHTML(){return "<span class=\"ibtn\" tabindex=\"0\" aria-label=\"What you need for each grade\">i<span class=\"tip\">"+TIP+"</span></span>"}
+function infoHTML(){var tid="vctip"+(++VCTIP);return "<span class=\"ibtn\" tabindex=\"0\" role=\"button\" aria-label=\"What you need for each grade\" aria-describedby=\""+tid+"\">i<span class=\"tip\" id=\""+tid+"\">"+TIP+"</span></span>"}
 function seriesInfo(y,s){
   var q=qualFor();if(!q)return {html:"",graded:false};
   if(!q.linear&&!hasBnd())return {html:"",graded:false};
@@ -1197,7 +1227,7 @@ function seriesInfo(y,s){
       var tot=Math.min(100,saved.score[a.id])+Math.min(100,saved.score[b.id]),L=y<=2018?LAW_LEG:LAW_CUR;
       var g=tot>=L[0]?"A*":tot>=L[1]?"A":tot>=L[2]?"B":tot>=L[3]?"C":tot>=L[4]?"D":tot>=L[5]?"E":"U";
       out+=row("Law (both papers)",tot+" / 200 marks",g);
-      out+='<div class="snote">Law is graded on both papers together. '+(st.spec!=="legacy"&&y===2026&&s==="June"?'These are the official June 2026 boundaries.':'The boundaries are an estimate from '+srcLabel(y)+'.')+'</div>';
+      out+='<div class="snote">Law is graded on both papers together. '+((st.spec!=="legacy"&&y===2026&&s==="June")||(st.spec==="legacy"&&y===2018&&s==="October")?'These are the official '+s+' '+y+' boundaries.':'The boundaries are an estimate from '+srcLabel(y)+'.')+'</div>';
     }else{
       out+='<div class="snote">Enter marks for both Law papers in this series to get a grade.</div>';
     }
@@ -1213,7 +1243,7 @@ function seriesInfo(y,s){
     if(star)out+='<div class="snote">'+star+'</div>';
   }
   if(as.miss.length&&al.miss.length){
-    var names=as.miss.map(function(n){return byUnit[n]?byUnit[n].label:"Unit "+n}).join(", ");
+    var UL=cur()[st.subject]||[],names=as.miss.map(function(n){return byUnit[n]?byUnit[n].label:(UL[n-1]&&UL[n-1][2])||"Unit "+n}).join(", ");
     out+='<div class="snote">Not enough marks yet for a grade. '+q.req+' Still missing for the AS: '+names+'.</div>';
   }else{
     var exact=sub==="ICT"?(y===2026&&s==="June"):((y===2025&&s==="January"&&sub!=="Law")||(y===2018&&s==="October"));
@@ -1246,6 +1276,7 @@ function allPapers(){
   return out;
 }
 function tabs(){
+  Array.prototype.forEach.call(document.getElementById("spec").options,function(o){var S=o.value==="legacy"?LEGACY:o.value==="older"?OLDER:SUBJECTS;o.disabled=!S[st.subject]});
   var el=document.getElementById("subjects");el.innerHTML="";
   Object.keys(cur()).forEach(function(k){
     var b=document.createElement("button");b.className="tab"+(k===st.subject?" on":"");b.textContent=k;
@@ -1287,11 +1318,11 @@ function renderList(){
   if(!items.length){list.innerHTML='<div class="empty">Nothing matches.</div>';return}
   var years=[];items.forEach(function(p){if(years.indexOf(p.year)<0)years.push(p.year)});
   years.sort(function(a,b){return b-a}).forEach(function(y){
-    var h=document.createElement("div");h.className="year";h.textContent=y;list.appendChild(h);
+    var h=document.createElement("div");h.className="year";h.setAttribute("role","heading");h.setAttribute("aria-level","2");h.textContent=y;list.appendChild(h);
     (NEW[st.subject]?["Specimen"]:SESSIONS).forEach(function(s){
       var inS=items.filter(function(p){return p.year===y&&p.session===s});
       if(!inS.length)return;
-      var sh=document.createElement("div");sh.className="unit";sh.textContent=NEW[st.subject]?"No past papers yet. First exams: IAS May/June 2027, IAL May/June 2028":s+" "+y;var inf=infoEl("hdr");sh.appendChild(inf);list.appendChild(sh);
+      var sh=document.createElement("div");sh.className="unit";sh.setAttribute("role","heading");sh.setAttribute("aria-level","3");sh.textContent=NEW[st.subject]?"No past papers yet. First exams: IAS May/June 2027, IAL May/June 2028":s+" "+y;var inf=infoEl("hdr");sh.appendChild(inf);list.appendChild(sh);
       if(hasLinkData()&&inS.length&&inS.every(function(pp){return !paperUrl(pp,"QP")&&!paperUrl(pp,"MS")})){var sn=document.createElement("div");sn.className="nosr";var rr=gapReason(inS[0]);sn.textContent="No papers for this series: "+rr.replace("this unit was","these units were").replace("for this unit is","for these units is").replace("for this unit","for these units");list.appendChild(sn)}
       var sp=document.createElement("div");sp.className="series";sp.hidden=true;list.appendChild(sp);PANELS[y+"|"+s]={el:sp,y:y,s:s,inf:inf};
       inS.sort(function(a,b){return a.unit-b.unit}).forEach(function(p){list.appendChild(card(p))});
@@ -1436,7 +1467,8 @@ function beforeFirst(p){
 function plUrl(p,kind){
   var a=PLD[st.subject];if(!a)return null;
   if(beforeFirst(p))return null;
-  var b=a[p.unit];if(!b)return null;
+  var b=a[p.unit];if(!b&&st.subject==="Maths"&&(p.unit===7||p.unit===8))b=PLD["Further Pure Maths"][p.unit===7?4:6];   // Maths M2 and S2 are the same papers as Further Pure Maths M2 and S2
+  if(!b)return null;
   var c=b[p.year+"|"+p.session];if(!c||!c[kind])return null;
   var u=c[kind].replace(/ /g,"%20");return {url:/^https?:/.test(u)?u:PL_ROOT+u,src:"archive"};
 }
@@ -1447,6 +1479,7 @@ var PEARSON={
  "WPH11|2023|January":{QP:"International%20Advanced%20Level/Physics/2018/Exam-materials/wph11-01-que-20230111.pdf"},
  "WPH12|2025|June":{QP:"International-Advanced-Level/Physics/2018/Exam-materials/wph12-01-que-20250515.pdf"},
  "WPH12|2021|June":{MS:"International%20Advanced%20Level/Physics/2018/Exam-materials/WPH12_01_rms_20210604.pdf"},
+ "WFM01|2020|January":{QP:"International%20Advanced%20Level/Mathematics/2013/Exam%20materials/WFM01_01_que_20200305.pdf"},
  "WBS11|2019|January":{MS:"International%20Advanced%20Level/Business/2018/Exam-materials/WBS11_01_msc_20190307.pdf"}
 };
 function paperUrl(p,kind){
@@ -1523,7 +1556,8 @@ var EXTRA={
  "Physics|5|2025|October":{QP:"https://www.alevelcopilot.com/whfile/05/e4/29/9b/13/c9/72/f3/52/11/e1/a7/bc/88/52/4c.pdf",MS:"https://www.alevelcopilot.com/whfile/f6/6b/d6/69/6e/a9/21/cb/ac/30/ee/7d/fd/e6/33/0e.pdf"},
  "Physics|6|2025|October":{QP:"https://www.alevelcopilot.com/whfile/09/7c/14/42/3c/5e/db/e5/24/65/07/4d/3d/5f/21/2f.pdf",MS:"https://www.alevelcopilot.com/whfile/1d/aa/3c/6a/8a/6f/5e/7a/04/95/b8/54/8d/8e/6f/8b.pdf"}
 };
-function gapReason(p){
+function gapReason(p){var r=gapReason0(p);return r&&r.replace("this paper isn't available online yet.","no copy is online yet.")}
+function gapReason0(p){
   if(st.subject==="Geography")return geoReason(p);
   var rk0=RAT[p.year+"|"+p.session];if(p.year<2026&&rk0&&rk0[p.code.indexOf("YLA1")===0?"YLA1":p.code])return "no downloadable copy found yet for this series.";   // Pearson published grade boundaries, so the paper was sat
   if(st.subject==="History"||st.subject==="Psychology"||st.subject==="Business"){
@@ -1554,6 +1588,7 @@ function gapReason(p){
   if(y===2025&&m==="October")return "this paper isn't available online yet.";
   var era=y>=2019?"cur":y>=2014?"leg":"old";
   if(era==="old"&&m==="October")return "there was no October series. Edexcel's UK exams of this period were only held in January and June.";
+  if(era==="old"&&y===2009&&m==="January"&&(p.code==="6CH01"||p.code==="6CH02"))return "no downloadable copy found yet for this series.";   // sat in January 2009 (Pearson examiners' report and grade boundaries), but no archive lists it
   var uc=sj.u[p.unit];if(!uc||!uc[era])return "no downloadable copy found yet for this series.";
   var ord=function(yy,mm){return yy*3+PS.indexOf(mm)};
   var any=1e9,anyL="",mm1=1e9,mmY=0;
@@ -1587,8 +1622,12 @@ var SAT_EXTRA=["Business|2023|January"];
 function notSat(y,sess,code){
   if(code==="YLA1/01"||code==="YLA1/02")return sess==="January";   // Law is not examined in January
   if(st.subject==="Geography"&&y===2017&&(sess==="January"||code==="WGE03"||code==="WGE04"))return true;   // Geography began in June 2017 with Units 1 and 2
+  if(/^(WBS1[34]|WIT1[34])$/.test(code)&&y===2019&&sess==="June")return true;   // Business and IT Units 3 and 4 were not in Pearson's June 2019 grade boundaries (IT Units 3 and 4 were first set for June 2020)
+  if((/^WBS1[34]$/.test(code)&&y===2019&&sess==="October")||(code==="WBS14"&&y===2020&&sess==="January"))return true;   // Business Unit 3 was first sat in January 2020, Unit 4 in October 2020
+  if(/^(WHI0[34]|WPS0[34])$/.test(code)&&((y===2016&&sess==="June")||(y===2017&&sess==="January"&&/4$/.test(code))))return true;   // History and Psychology Unit 3 was first sat in January 2017, Unit 4 in June 2017
   if(y===2016&&sess==="October"&&/^(WPH0[456]|WBI0[456]|WCH0[456]|WEC0[34]|WMA02|WHI0[34]|WPS0[34])$/.test(code))return true;   // October 2016 offered AS units only
   if(sess==="January"&&y<2021&&(code==="WFM02"||code==="WFM03"))return true;   // FP2 and FP3 were June-only until 2021
+  if(st.spec==="older"&&sess==="January"&&y>=2010&&y<=2012&&(code==="6668"||code==="6669"))return true;   // not in Pearson's January 2010, 2011 or 2012 GCE boundaries
   if(sess==="October"&&y!==2020&&y!==2021&&/^(WFM0[123]|WME03|WDM11)$/.test(code))return true;   // FP1 to FP3, M3 and D1 sat in October only in 2020 and 2021
   return false;
 }
@@ -1621,7 +1660,7 @@ function hisBlock(p){
     var n=document.createElement("span");n.className="hn";n.textContent="Option 1"+o;row.appendChild(n);
     ["QP","MS"].forEach(function(k){
       var r=hisUrl(p,o,k),a=document.createElement(r?"a":"button");
-      a.className="btn"+(r?"":" off");a.textContent=k==="QP"?"Question paper":"Mark scheme";
+      a.className="btn"+(r?"":" off");a.textContent=k==="QP"?"Question paper":"Mark scheme";a.setAttribute("aria-label",a.textContent+", Option 1"+o);
       if(r){a.href=r.url;a.target="_blank";a.rel="noopener noreferrer";a.title="Opens the PDF, ready to download"}
       else{a.disabled=true;a.title="No downloadable copy found yet"}
       row.appendChild(a);
@@ -1630,9 +1669,14 @@ function hisBlock(p){
   });
   return w;
 }
+/* phones: after Mark done, bring the new marks box out from behind the bottom bar */
+function showScore(id){try{var nv=document.getElementById("mnav");if(!nv||getComputedStyle(nv).display==="none")return;
+  var c=[].filter.call(document.querySelectorAll("#list .paper"),function(x){return x.getAttribute("data-pid")===id})[0];if(!c)return;
+  var t=c.querySelector(".score")||c,dy=t.getBoundingClientRect().bottom-(nv.getBoundingClientRect().top-64);
+  if(dy>0)window.scrollBy({top:dy,behavior:"smooth"})}catch(e){}}
 function card(p){
   var d=document.createElement("div");d.className="paper"+(selId===p.id?" sel":"");
-  d.tabIndex=0;d.setAttribute("data-pid",p.id);d.title="Press Enter to set the exam timer for this paper";
+  d.tabIndex=0;d.setAttribute("data-pid",p.id);d.setAttribute("role","group");d.setAttribute("aria-label",p.label+" · "+p.code+", "+p.session+" "+p.year);if(selId===p.id)d.setAttribute("aria-current","true");d.title="Press Enter to set the exam timer for this paper";
   d.onkeydown=function(e){if(e.target===d&&(e.key==="Enter"||e.key===" ")){e.preventDefault();kbPick=p.id;d.onclick(e)}};
   d.onclick=function(e){
     if(e&&e.target&&e.target.closest&&e.target.closest("button,input,a,label"))return;
@@ -1643,13 +1687,13 @@ function card(p){
   var l=document.createElement("div");
   var mk=marksFor(p);
   l.innerHTML='<div class="code">'+p.label+' · '+p.code+'</div><div class="name">'+p.name+'</div><div class="marks">'+(mk?'Out of '+mk+' marks'+(p.code.indexOf("YLA1")===0?' (200 with the other paper)':''):'Total marks not confirmed')+' · '+(durFor(p)?fmtDur(durFor(p)):'time not confirmed')+'</div>'+diffHTML(p);
-  var s=document.createElement("button");s.className="star"+(saved.saved[p.id]?" on":"");s.textContent="★";s.setAttribute("aria-label","Save");
+  var s=document.createElement("button");s.className="star"+(saved.saved[p.id]?" on":"");s.textContent="★";s.setAttribute("aria-label","Save "+p.label+" · "+p.code+", "+p.session+" "+p.year);
   s.onclick=function(){saved.saved[p.id]=!saved.saved[p.id];if(!saved.saved[p.id])delete saved.saved[p.id];persist();render()};
   top.appendChild(l);top.appendChild(s);d.appendChild(top);
   var a=document.createElement("div");a.className="acts";
   if(st.subject!=="History"){a.appendChild(link(p,"QP","Question paper"));a.appendChild(link(p,"MS","Mark scheme"))}
   var dn=document.createElement("button");dn.className="btn"+(saved.done[p.id]?" on":"");dn.textContent=saved.done[p.id]?"✓ Done":"Mark done";if(!saved.done[p.id])dn.title="Mark done to log your marks";
-  dn.onclick=function(){saved.done[p.id]=!saved.done[p.id];if(!saved.done[p.id])delete saved.done[p.id];persist();render()};
+  dn.onclick=function(){saved.done[p.id]=!saved.done[p.id];if(!saved.done[p.id])delete saved.done[p.id];persist();render();if(saved.done[p.id])showScore(p.id)};
   a.appendChild(dn);d.appendChild(a);
   if(st.subject==="History")d.appendChild(hisBlock(p));
   var mn=missingNote(p);if(mn){var nl=document.createElement("div");nl.className="nolink";nl.textContent=mn;d.appendChild(nl)}
@@ -1680,7 +1724,7 @@ function card(p){
       var c=chk();if(c===null)return;
       if(c.empty){if(A0.length){delAttempt(p.id,A0[0].id);render()}return}
       if(A0.length&&A0[0].mark===c.v)return;
-      setSingle(p.id,c.v);render();if(c.capped)showSave(true,"Changed to "+cap+", the most you can score on this paper");
+      setSingle(p.id,c.v);render();if(typeof vcSay==="function")vcSay("Saved "+c.v+" out of "+cap+(markText(p,c.v)?": "+markText(p,c.v):"")+".");if(c.capped)showSave(true,"Changed to "+cap+", the most you can score on this paper");
     };
     sr.onsubmit=function(e){e.preventDefault();saveOne()};inp.onchange=saveOne;
     var pc=document.createElement("span");pc.className="pct";pc.textContent=A0.length?markText(p,A0[0].mark):"";
@@ -1700,7 +1744,7 @@ function card(p){
     var c=chk();if(c===null)return;
     if(c.empty)return em.textContent="Type your mark first.";
     if(!addAttempt(p.id,c.v,dayTs(dt.value)))return em.textContent="You have reached 200 attempts on this paper.";
-    render();if(c.capped)showSave(true,"Changed to "+cap+", the most you can score on this paper");
+    render();if(typeof vcSay==="function")vcSay("Attempt added: "+c.v+" out of "+cap+(markText(p,c.v)?": "+markText(p,c.v):"")+".");if(c.capped)showSave(true,"Changed to "+cap+", the most you can score on this paper");
   };
   sr.onsubmit=function(e){e.preventDefault();go()};dt.onkeydown=function(e){if(e.key==="Enter"){e.preventDefault();go()}};
   sr.appendChild(lb);sr.appendChild(inp);sr.appendChild(of);sr.appendChild(dt);sr.appendChild(ad);sr.appendChild(ib);sr.appendChild(em);sr.appendChild(tip);
@@ -1775,12 +1819,13 @@ function route(){
   Object.keys(SUBJECTS).forEach(function(k){
     var b=document.createElement("button");b.className="scard";
     var n=SUBJECTS[k].length;
-    var meta=k==="Computer Science"?"Sample assessments only (new in 2026)":(k==="Law"?"2 papers":n+" units")+(OLDER[k]?" · papers back to "+((k==="Maths"||k==="Further Pure Maths")?2001:2009):(LEGACY[k]?" · includes pre-2019 papers":""));
+    var legHas=function(k){var os=st.subject,osp=st.spec,ok=false;try{st.spec="legacy";st.subject=k;ok=allPapers().some(function(p){try{return !!(paperUrl(p,"QP")||paperUrl(p,"MS"))}catch(e){return false}})}catch(e){ok=true}finally{st.subject=os;st.spec=osp}return ok};
+    var meta=k==="Computer Science"?"Sample assessments only (new in 2026)":(k==="Law"?"2 papers":n+" units")+(OLDER[k]?" · papers back to "+((k==="Maths"||k==="Further Pure Maths")?2001:2009):(LEGACY[k]&&legHas(k)?" · includes pre-2019 papers":""));
     b.innerHTML='<span class="sn">'+k+'</span><span class="sm">'+meta+'</span>';
-    b.onclick=function(){location.hash=slug(k);route()};
+    b.onclick=function(){location.hash=slug(k);route();var t=document.querySelector("#subjects .tab.on");if(!t||!t.getClientRects().length)t=document.getElementById("back");try{t.focus({preventScroll:true})}catch(e){}};
     g.appendChild(b);
   });
-  document.getElementById("back").onclick=function(){location.hash="";route()};
+  document.getElementById("back").onclick=function(e){location.hash="";route();var t=[].filter.call(document.querySelectorAll("#subjgrid .scard"),function(x){var n=x.querySelector(".sn");return n&&n.textContent===st.subject})[0];if(t)try{t.focus({preventScroll:!(e&&e.detail===0)})}catch(x){}};
 })();
 (function(){
   var home=document.getElementById("home");
@@ -1828,6 +1873,7 @@ function aRaw(path,opt){
 function aEmail(u){return u.indexOf("@")>-1?u:u+"@"+AUTH.domain}
 function aName(e){e=e||"";var d="@"+AUTH.domain;return e.length>d.length&&e.slice(-d.length)===d?e.slice(0,-d.length):e}
 function aSet(t){
+  if(!sess||sess.uid!==t.user.id)rcHave=null;   /* another account: its recovery-code state isn't known yet */
   var exp=t.expires_in?Math.floor(Date.now()/1000)+t.expires_in:(t.expires_at||Math.floor(Date.now()/1000)+3600);   /* expires_in, not the server’s expires_at: this device’s clock may be wrong */
   sess={access_token:t.access_token,refresh_token:t.refresh_token,expires_at:exp,uid:t.user.id,name:aName(t.user.email)};
   try{localStorage.setItem("pp-sess",JSON.stringify(sess))}catch(e){}
@@ -1836,7 +1882,7 @@ function aDrop(){
   /* the session was refused (expired, revoked, or signed out on another device). If everything here is already in the
      account, clear it from this browser like Sign out does; otherwise keep it (and the sync baseline) so nothing is lost */
   var wipe=false;
-  if(sess){syFresh();wipe=!!SY.base&&!syDirty();if(wipe)try{localStorage.removeItem(syKey())}catch(e){}}
+  if(sess){syFresh();wipe=!!SY.base&&!syDirty();if(wipe)try{localStorage.removeItem(syKey());localStorage.removeItem("pp-state-before-import")}catch(e){}}
   try{var s=JSON.parse(localStorage.getItem("pp-sess")||"null");if(!s||!sess||s.refresh_token===sess.refresh_token)localStorage.removeItem("pp-sess")}catch(e){}
   sess=null;SY.base=null;syncMsg="";syncState="";clearTimeout(upT);
   if(wipe){saved=cleanStore(null);saved._t=Date.now();localSave();try{render()}catch(e){}}
@@ -1856,7 +1902,11 @@ function aSignIn(id,pw){
 var refreshing=null;
 function aRefresh(){
   if(refreshing)return refreshing;
-  refreshing=aRaw("/auth/v1/token?grant_type=refresh_token",{method:"POST",headers:aHead(),body:JSON.stringify({refresh_token:sess.refresh_token})}).then(function(j){refreshing=null;aSet(j);return j},function(e){refreshing=null;if(e&&(e.status===400||e.status===401))throw {status:401,body:e.body};throw e});
+  var ruid=sess.uid;
+  refreshing=aRaw("/auth/v1/token?grant_type=refresh_token",{method:"POST",headers:aHead(),body:JSON.stringify({refresh_token:sess.refresh_token})}).then(function(j){refreshing=null;
+    /* signed out or switched account (here or in another tab) while this was running: don't bring the old session back */
+    if(!sess||sess.uid!==ruid||!j||!j.user||j.user.id!==ruid)throw {status:401,stale:true};
+    aSet(j);return j},function(e){refreshing=null;if(e&&(e.status===400||e.status===401))throw {status:401,body:e.body};throw e});
   return refreshing;
 }
 function aToken(){
@@ -1873,6 +1923,7 @@ function aErr(e){
   if(/email.?not.?confirmed|not confirmed/.test(m))return "New accounts can't sign in yet. Please try again later.";
   if(/invalid.*(credentials|login)/.test(m))return "Wrong username, email or password.";
   if(/weak|pwned|easy to guess/.test(m))return "That password is too easy to guess. Choose a longer or less common one.";
+  if(/password/.test(m)&&/(longer than|too long|exceed)/.test(m))return "That password is too long. Use 72 characters or fewer.";
   if(/password/.test(m)&&/(short|least|characters)/.test(m))return "That password is too short. Use at least 8 characters.";
   if(/signup.?disabled|signups not allowed/.test(m))return "New accounts can't be created right now.";
   if(/email.*(invalid|valid)|invalid.*email/.test(m))return "That username or email isn't allowed. Try another.";
@@ -1880,7 +1931,7 @@ function aErr(e){
   return "Something went wrong ("+(e.status||"offline")+"). Try again.";
 }
 /* ===== cloud sync: one row per paper + one settings row, three-way merge ===== */
-var syncing=null,syncAgain=false,syncMsg="",SY={base:null};
+var syncing=null,syncAgain=false,syncMsg="",SY={base:null},laterUid=null;
 function syKey(){return "pp-sync-"+sess.uid}
 function syLoad(){SY.base=null;try{var o=JSON.parse(localStorage.getItem(syKey())||"null");if(o&&o.v===1&&bareObj(o.p))SY.base=o}catch(e){}}
 function sySave(){try{localStorage.setItem(syKey(),JSON.stringify(SY.base))}catch(e){}}
@@ -1913,12 +1964,18 @@ function capAtts(list,pick){
   var keep=list.slice().sort(function(a,b){return (b.id===pick)-(a.id===pick)||b.ts-a.ts}).slice(0,MAX_ATT);
   dropN+=list.length-keep.length;return keep.sort(function(a,b){return a.ts-b.ts});
 }
-function pMerge(l,c){
-  var have={},list=[];
-  l.attempts.concat(c.attempts).forEach(function(a){var k=attKey(a);if(!have[k]){have[k]=1;list.push(a)}});
+function pMerge(l,c,hb){
+  /* hb: this paper as it was at the last sync (pHash form). With it, what one side removed or changed since then wins;
+     without it (never synced), keep everything from both */
+  var b=null;try{b=hb?JSON.parse(hb):null}catch(e){}if(!Array.isArray(b)||!Array.isArray(b[2]))b=null;
+  var inB={},inL={},inC={},have={},list=[];
+  if(b)b[2].forEach(function(x){if(Array.isArray(x))inB[x[0]+"|"+x[2]+"|"+x[1]]=1});
+  l.attempts.forEach(function(a){inL[attKey(a)]=1});c.attempts.forEach(function(a){inC[attKey(a)]=1});
+  l.attempts.concat(c.attempts).forEach(function(a){var k=attKey(a);if(have[k])return;have[k]=1;if(inB[k]&&!(inL[k]&&inC[k]))return;list.push(a)});
   list=capAtts(list,l.pick||c.pick);
-  var pick=(l.pick&&list.some(function(a){return a.id===l.pick}))?l.pick:((c.pick&&list.some(function(a){return a.id===c.pick}))?c.pick:null);
-  return {done:l.done||c.done,saved:l.saved||c.saved,attempts:list,pick:pick};
+  var pk=b?((l.pick||"")===(b[3]||"")?c.pick:l.pick):(l.pick||c.pick),ok=function(p){return p&&list.some(function(a){return a.id===p})};
+  var pick=ok(pk)?pk:(!b&&ok(c.pick)?c.pick:null);
+  return {done:b?(l.done===!!b[0]?c.done:l.done):(l.done||c.done),saved:b?(l.saved===!!b[1]?c.saved:l.saved):(l.saved||c.saved),attempts:list,pick:pick};
 }
 function rowsToStore(rows){
   var o={done:{},saved:{},attempts:{},pick:{}};
@@ -1955,7 +2012,7 @@ function cloudWrite(tok,upserts,dels,sets,uid){
     jobs.push(aRaw("/rest/v1/user_settings?on_conflict=user_id",{method:"POST",headers:hs,body:JSON.stringify({user_id:uid,data:sets})}))}
   return Promise.all(jobs);
 }
-function syBackup(st){try{localStorage.setItem("pp-guest-backup",JSON.stringify(st))}catch(e){}}
+function syBackup(st){try{var t=JSON.stringify(st);localStorage.setItem("pp-guest-backup",t);return localStorage.getItem("pp-guest-backup")===t}catch(e){return false}}
 function askSync(title,text,opts){
   return new Promise(function(res){
     aq("stitle").textContent=title;aq("stext").textContent=text;var box=aq("sopts");box.innerHTML="";
@@ -1977,15 +2034,15 @@ function syncCore(tok,rows,setRow){
   var nl=paperIds(local).length,nc=paperIds(cloud).length,nd=0;
   Object.keys(ids).forEach(function(k){if(pHash(pState(local,k))!==pHash(pState(cloud,k)))nd++});
   var pre=Promise.resolve("auto");
-  if(first&&nl&&(nc===0||nd))pre=askMigrate(nl,nc,nd);
+  if(first&&nl&&(nc===0||nd))pre=laterUid===uid?Promise.resolve("later"):askMigrate(nl,nc,nd);
   return pre.then(function(mode){
     if(!sess||sess.uid!==uid)return {later:true,stale:true};   /* signed out or switched account meanwhile (maybe in another tab) */
-    if(mode==="later")return {later:true};
+    if(mode==="later"){laterUid=uid;return {later:true}}
     /* the question may have been open for a while, and this or another tab may have saved since:
        work from the progress as it is now, so nothing saved meanwhile is left out of the upload */
     local=cleanStore(saved);ls=setsOf(local);paperIds(local).forEach(function(k){ids[k]=1});dropN=0;
     var base=SY.base||{v:1,p:{},s:null},nb={v:1,p:{},s:null},m=cleanStore(local),push=[],del=[],took=0,mergedN=0;
-    if(mode==="fresh"||mode==="account")syBackup(local);
+    if((mode==="fresh"||mode==="account")&&!syBackup(local)){laterUid=uid;return {later:true,nocopy:true}}   /* the copy we promised can't be kept: change nothing */
     if(mode==="fresh"){m=cleanStore(null);Object.keys(ids).forEach(function(k){if(pState(cloud,k))del.push(k)});}
     Object.keys(ids).forEach(function(k){
       var l=pState(local,k),c=pState(cloud,k),hl=pHash(l),hc=pHash(c),hb=base.p[k];
@@ -1997,7 +2054,9 @@ function syncCore(tok,rows,setRow){
       if(hb!==undefined&&hb===hl){pSet(m,k,c);took++;return}
       if(!c){push.push(k);return}
       if(!l){pSet(m,k,c);took++;return}
-      var mg=pMerge(l,c);pSet(m,k,mg);mergedN++;if(pHash(mg)!==hc)push.push(k);
+      var mg=pMerge(l,c,hb);mergedN++;
+      if(!mg.done&&!mg.saved&&!mg.attempts.length){pSet(m,k,null);del.push(k);return}
+      pSet(m,k,mg);if(pHash(mg)!==hc)push.push(k);
     });
     // settings, same three-way rule
     var fs=ls,hl2=setsHash(ls),hc2=setsHash(cs),hb2=base.s,pushSets=false,setsMerged=false;
@@ -2030,13 +2089,14 @@ function syncNow(){
   setSync("saving");var uid=sess.uid;
   var p=aToken().then(function(tok){return Promise.all([cloudRows(tok,uid),cloudSets(tok,uid)]).then(function(r){if(!sess||sess.uid!==uid)return {later:true,stale:true};syFresh();return syncCore(tok,r[0],r[1])})}).then(function(r){
     if(r.stale)return {ok:true};
-    if(r.later){setSync("saved","Not synced yet. You chose to decide later.");return {ok:true}}
+    if(r.later){var lm=r.nocopy?"Nothing was changed, because this browser can\u2019t keep a copy of its progress. Export it first (Save or restore my data), or choose to add it to your account.":"Not synced yet. You chose to decide later. Press Sync now when you are ready.";setSync("saved",lm);if(r.nocopy)showSave(false,lm);return {ok:true}}
     var note="";
     if(r.merged)note="Merged changes to "+r.merged+(r.merged===1?" paper":" papers")+" made on two devices."+(r.dropped?" "+r.dropped+" of the oldest attempts were left out, because a paper can hold 200.":" Nothing was removed.");
     else if(r.took)note="Updated "+r.took+(r.took===1?" paper":" papers")+" from your account.";
     setSync("saved",note);if(note)showSave(true,note);
     return {ok:true};
   }).catch(function(e){
+    if(e&&e.stale)return {ok:true,stale:true};
     if(e&&(e.status===401||e.status===403)&&sess&&sess.uid===uid){aDrop();return {ok:false,err:e}}
     setSync("error",e&&e.status?"Couldn\u2019t sync: the server refused the update (error "+e.status+"). Your progress is still saved in this browser.":"");return {ok:false,err:e};
   }).then(function(r){syncing=null;if(syncAgain){syncAgain=false;queueUp()}return r});
@@ -2046,19 +2106,19 @@ function queueUp(){
   if(!sess)return;clearTimeout(upT);
   upT=setTimeout(function(){if(sess)syncNow()},1500);
 }
-function afterSignIn(){syLoad();rcCheck();return syncNow()}
+function afterSignIn(){laterUid=null;syLoad();rcCheck();return syncNow()}
 function syncDown(){return syncNow()}
 function keepOut(){
   try{aRaw("/auth/v1/logout",{method:"POST",headers:aHead(sess&&sess.access_token)}).catch(function(){})}catch(e){}
-  sess=null;try{localStorage.removeItem("pp-sess")}catch(e){}SY.base=null;syncMsg="";aAcct();
+  sess=null;try{localStorage.removeItem("pp-sess")}catch(e){}SY.base=null;syncMsg="";aq("au").value="";aq("arc").value="";aAcct();
   showSave(true,"Signed out. This browser's progress was never added to your account, so it stays here.");
 }
 function aOut(){
   aq("amenu").hidden=true;
   var done=function(){
     try{aRaw("/auth/v1/logout",{method:"POST",headers:aHead(sess&&sess.access_token)}).catch(function(){})}catch(e){}
-    try{localStorage.removeItem(syKey())}catch(e){}
-    sess=null;try{localStorage.removeItem("pp-sess")}catch(e){}SY.base=null;syncMsg="";
+    try{localStorage.removeItem(syKey());localStorage.removeItem("pp-state-before-import")}catch(e){}
+    sess=null;try{localStorage.removeItem("pp-sess")}catch(e){}SY.base=null;syncMsg="";aq("au").value="";aq("arc").value="";
     saved=cleanStore(null);saved._t=Date.now();localSave();try{render()}catch(e){}
     aAcct();if(AUTH.required)openAuth("in");
   };
@@ -2071,7 +2131,9 @@ function aOut(){
     (syncing?syncing.then(function(){return syncNow()}):syncNow()).then(function(r){
       if(!sess)return;
       if(r.ok&&syDirty()&&++tries<3)return go();
-      if(r.ok&&!syDirty())done();else{aq("amenu").hidden=false;aMenu("Couldn't save your latest changes, so you are still signed in. Try again when you are online.")}
+      syFresh();
+      /* nothing here that the account doesn't already have (as of the last sync): safe to clear even if this sync failed */
+      if(!syDirty())done();else{aq("amenu").hidden=false;aMenu("Couldn't save your latest changes, so you are still signed in. Try again when you are online.")}
     });
   })();
 }
@@ -2094,6 +2156,8 @@ function openAuth(mode){
     chg:"Choose a new password for "+(sess?sess.name:"your account")+"."}[M]||"";
   aq("aguest").textContent=M==="rec"?"Back to sign in":M==="chg"?"Cancel":"Continue as a guest";
   aq("aguest").hidden=AUTH.required&&M!=="rec"&&M!=="chg";
+  aq("tabin").setAttribute("aria-pressed",M==="in"?"true":"false");aq("tabup").setAttribute("aria-pressed",M==="up"?"true":"false");
+  var fa=document.activeElement;if(!fa||fa===document.body||(aq("authm").contains(fa)&&!fa.getClientRects().length)){var c=false;try{c=matchMedia("(pointer:coarse)").matches}catch(e){}var f=c?aq("aclose"):aq(M==="chg"?"ap":"au");if(!f||!f.getClientRects().length)f=aq("asubmit");try{f.focus()}catch(e){}}
   aMsg("");
 }
 function closeAuth(){if(AUTH.required&&!sess)return;aq("authm").hidden=true;lockSync()}
@@ -2105,9 +2169,12 @@ function aSubmit(){
   if(M==="rec"&&rcNorm(aq("arc").value).length!==16)return aMsg("Enter the 16-character recovery code you saved, like ABCD-EFGH-JKLM-NPQR.");
   if(pw.length<8)return aMsg("Password must be at least 8 characters.");
   if(pw.length>72)return aMsg("Password must be 72 characters or fewer.");
+  if(window.TextEncoder&&new TextEncoder().encode(pw).length>72)return aMsg("That password is too long. Accented letters and emoji count as 2 to 4 characters, and the limit is 72.");
   if(M!=="in"&&pw!==(aq("ap2").value||""))return aMsg("The two passwords don't match.");
   aMsg("");aq("asubmit").disabled=true;
-  var fin=function(){aq("asubmit").disabled=false},fail=function(e){aMsg(aErr(e))};
+  var fin=function(){aq("asubmit").disabled=false},
+    /* the user may have switched between Sign in / Create account / Forgot while this was running */
+    say=function(t){if(aMode!==M&&!aq("authm").hidden)openAuth(M);aMsg(t)},fail=function(e){say(aErr(e))};
   if(M==="up"){
     aSignUp(id,pw).then(function(r){return r.session?r:aSignIn(id,pw)}).then(function(){return afterSignIn()}).then(function(){aDone("Account created. You are signed in.");return rcNew()}).catch(fail).then(fin);return}
   if(M==="rec"){
@@ -2116,10 +2183,14 @@ function aSubmit(){
       return aSignIn(id,pw).then(function(){return afterSignIn()}).then(function(){aDone("Password changed. You are signed in.");if(j&&j.code)rcShow(j.code);else rcNew()},
         function(e){openAuth("in");aMsg("Your password was changed, but signing in failed. Sign in with your new password. ("+aErr(e)+")");if(j&&j.code)rcShow(j.code)});
     }).catch(function(e){var b=e&&e.body||{};
-      aMsg(b.error==="no_match"?"That username or email and recovery code don't match. After 5 wrong tries the code is locked for an hour.":b.error==="weak_password"?"That password is too short or too easy to guess. Choose another.":aErr(e))}).then(fin);return}
+      say(b.error==="no_match"?"That username or email and recovery code don't match. After 5 wrong tries the code is locked for an hour.":b.error==="weak_password"?"That password is too short or too easy to guess. Choose another.":aErr(e))}).then(fin);return}
   if(M==="chg"){
     aToken().then(function(tok){return aRaw("/auth/v1/user",{method:"PUT",headers:aHead(tok),body:JSON.stringify({password:pw})})}).then(function(){aDone("Password changed.")}).catch(function(e){
-      var b=e&&e.body||{},m=JSON.stringify(b).toLowerCase();aMsg(/same_password|different from the old/.test(m)?"That is already your password. Choose a new one.":/reauth/.test(m)?"For safety, sign out and sign back in, then change your password.":aErr(e))}).then(fin);return}
+      var b=e&&e.body||{},m=JSON.stringify(b).toLowerCase();
+      if(e&&!e.stale&&sess&&(e.status===401||e.status===403&&/session_not_found|bad_jwt|not.?exist/.test(m))){
+        var nm=sess.name;aq("authm").hidden=true;lockSync();aDrop();openAuth("in");aq("au").value=nm;
+        aMsg("You were signed out, so your password wasn't changed. Sign in again, then change it from the account menu.");return}
+      say(/same_password|different from the old/.test(m)?"That is already your password. Choose a new one.":/reauth/.test(m)?"For safety, sign out and sign back in, then change your password.":aErr(e))}).then(fin);return}
   aSignIn(id,pw).then(function(){return afterSignIn()}).then(function(){aDone()}).catch(fail).then(fin);
 }
 /* recovery codes: made in the browser, only a SHA-256 hash is stored */
@@ -2133,10 +2204,10 @@ function rcNew(){
   if(!sess)return Promise.resolve();
   var code;try{code=rcMake()}catch(e){return Promise.resolve()}
   return rcHash(code).then(function(h){return aToken().then(function(tok){return aRaw("/rest/v1/rpc/set_recovery_code",{method:"POST",headers:aHead(tok),body:JSON.stringify({p_hash:h})})})})
-    .then(function(){rcShow(code)},function(){rcHave=false;aMenu();showSave(false,"Couldn't make a recovery code. Try again from the account menu.")});
+    .then(function(){rcShow(code)},function(e){if(e&&e.status===401&&!e.stale&&sess){aDrop();return}rcHave=false;aMenu();showSave(false,"Couldn't make a recovery code. Try again from the account menu.")});
 }
 function rcCheck(){if(!sess)return;aToken().then(function(tok){return aRaw("/rest/v1/rpc/has_recovery_code",{method:"POST",headers:aHead(tok),body:"{}"})}).then(function(v){rcHave=v===true;aMenu()},function(){})}
-function aAcct(){aq("acctbtn").textContent=sess?sess.name:"Sign in to sync";aq("acctbtn").className="btn"+(sess?" in":"");aMenu()}
+function aAcct(){aq("acctbtn").textContent=sess?sess.name:"Sign in to sync";aq("acctbtn").className="btn"+(sess?" in":"");if(sess)aq("acctbtn").setAttribute("aria-label","Account: "+sess.name);else aq("acctbtn").removeAttribute("aria-label");aMenu()}
 function aMenu(extra){
   var m=aq("amenu");if(!sess){m.innerHTML="";return}
   var st=extra||(syncState==="saving"?"Syncing your progress…":syncState==="error"?(syncMsg||"Offline. Changes will sync when you are back online."):(syncMsg||"Your progress is saved to your account."));
@@ -2144,7 +2215,7 @@ function aMenu(extra){
   m.getElementsByTagName("b")[0].textContent=sess.name;m.querySelector(".st").textContent=st;
   aq("achg").onclick=function(){m.hidden=true;openAuth("chg")};
   aq("arcn").onclick=function(){m.hidden=true;rcNew()};
-  aq("async").onclick=function(){syncNow()};
+  aq("async").onclick=function(){laterUid=null;syncNow()};
   aq("aout").onclick=aOut;
 }
 function aInit(){
@@ -2153,7 +2224,7 @@ function aInit(){
   var fp=aq("fcPriv"),fn=aq("fcPrivNote");
   if(fp)fp.textContent="Use the site as a guest and your progress stays in this browser, or create a free account with a username or email to keep it on every device. You can export a backup any time.";
   if(fn)fn.textContent="Signed in: synced across your devices. Guest: saved in this browser only.";
-  var d=document.querySelector(".disc");if(d)d.insertBefore(document.createTextNode("Accounts store only your username or email and your progress. "),d.querySelector(".copybtn"));
+  var d=document.querySelector(".disc");if(d)d.insertBefore(document.createTextNode("Accounts store only your username or email, your progress and settings. "),d.querySelector(".copybtn"));
   aq("acctbtn").onclick=function(){if(sess){var m=aq("amenu");m.hidden=!m.hidden}else openAuth("in")};
   aq("aclose").onclick=closeAuth;aq("aguest").onclick=function(){if(aMode==="rec")openAuth("in");else closeAuth()};
   aq("tabin").onclick=function(){openAuth("in")};aq("tabup").onclick=function(){openAuth("up")};
@@ -2162,7 +2233,9 @@ function aInit(){
   aq("rcok").onclick=function(){aq("rcm").hidden=true;lockSync()};
   aq("rccopy").onclick=function(){var t=aq("rcode").textContent;try{navigator.clipboard.writeText(t).then(function(){aq("rcmsg").textContent="Copied."},function(){aq("rcmsg").textContent="Couldn't copy. Select the code and copy it, or write it down."})}catch(e){aq("rcmsg").textContent="Couldn't copy. Select the code and copy it, or write it down."}};
   ["au","arc","ap","ap2"].forEach(function(id){aq(id).onkeydown=function(e){if(e.key==="Enter")aSubmit()}});
-  document.addEventListener("keydown",function(e){if(e.key==="Escape")closeAuth()});
+  document.addEventListener("keydown",function(e){if(e.key!=="Escape")return;
+    var am=aq("amenu");if(!am.hidden&&aq("authm").hidden){am.hidden=true;var mb=aq("mnAcct");(mb&&mb.getClientRects().length?mb:aq("acctbtn")).focus()}
+    closeAuth()});
   try{var r=localStorage.getItem("pp-sess");if(r)sess=JSON.parse(r)}catch(e){}
   if(sess&&sess.uid)syLoad();else sess=null;
   aAcct();
@@ -2178,6 +2251,9 @@ function aInit(){
     if(!aq("syncm").hidden){var sb=aq("sopts").querySelectorAll("button");if(sb.length)sb[sb.length-1].click()}
     sess=n;SY.base=null;syncMsg="";syncState="";if(sess)syLoad();
     try{var s=localStorage.getItem(SAVE_KEY);saved=cleanStore(s?JSON.parse(s):null)}catch(x){saved=cleanStore(null)}
+    rcHave=null;if(sess)rcCheck();
+    /* a sign-in window left open here would sign a second account into the first account's progress */
+    if(!aq("authm").hidden&&(sess||aMode==="chg")){aq("authm").hidden=true;lockSync();aMsg("")}
     aq("amenu").hidden=true;try{render()}catch(x){}aAcct();
   });
   document.addEventListener("visibilitychange",function(){if(!document.hidden)syncDown()});
@@ -2192,7 +2268,7 @@ function dStat(){
   var n=function(o){return Object.keys(o).length},na=0;Object.keys(saved.attempts).forEach(function(k){na+=saved.attempts[k].length});
   aq("dstat").textContent=STORE_OK?("Stored in this browser: "+n(saved.done)+" done, "+n(saved.saved)+" saved, "+na+" attempts."):"Your browser is blocking storage, so nothing can be kept after you close this tab. Export a copy to keep it.";
 }
-function openData(){var hasB=false;try{hasB=!!localStorage.getItem("pp-guest-backup")}catch(e){}aq("dback").hidden=!hasB;aq("datam").hidden=false;lockSync();aq("dimp").hidden=true;aq("dimp").innerHTML="";dMsg("");dStat();aq("dexport").focus()}
+function openData(){var hasB=false,hasU=false;try{hasB=!!localStorage.getItem("pp-guest-backup");hasU=!!localStorage.getItem("pp-state-before-import")}catch(e){}aq("dback").hidden=!hasB;aq("dundo").hidden=!hasU;aq("datam").hidden=false;lockSync();aq("dimp").hidden=true;aq("dimp").innerHTML="";dMsg("");dStat();aq("dexport").focus()}
 function closeData(){aq("datam").hidden=true;lockSync();aq("databtn").focus()}
 var MAX_FILE=40000000;   // the same limit for export and import (about 40 MB)
 function exportData(){
@@ -2234,13 +2310,13 @@ function mergeStores(cur,inc,pref){
 }
 function recountOn(o){o.score={};Object.keys(o.attempts).forEach(function(k){o.score[k]=pickCount(o.attempts[k],o.pick[k])})}
 function applyStore(ns,what){
-  try{localStorage.setItem("pp-state-before-import",JSON.stringify(saved))}catch(e){}
-  saved=ns;saved._t=Date.now();
+  var bk=false;try{var bt=JSON.stringify(saved);localStorage.setItem("pp-state-before-import",bt);bk=localStorage.getItem("pp-state-before-import")===bt}catch(e){}
+  saved=ns;saved._t=Date.now();aq("dundo").hidden=!bk;
   var ok=localSave();showSave(ok);
   try{render()}catch(e){}
   if(typeof queueUp==="function")queueUp();
-  aq("dimp").hidden=true;aq("dimp").innerHTML="";dStat();
-  dMsg(ok?what:"Imported, but this browser couldn't save it. Export a copy before you leave.",!ok);
+  aq("dimp").hidden=true;aq("dimp").innerHTML="";dStat();var fa=document.activeElement;if((!fa||fa===document.body)&&!aq("datam").hidden)try{aq("dimport").focus()}catch(e){}
+  dMsg(ok?what+(bk?" To undo it, choose Undo the last import.":""):"Imported, but this browser couldn't save it. Export a copy before you leave.",!ok);
 }
 function showImport(inc){
   var d=diffStores(saved,inc),box=aq("dimp");box.innerHTML="";box.hidden=false;
@@ -2252,8 +2328,12 @@ function showImport(inc){
   var add=function(label,fn,on){var b=document.createElement("button");b.type="button";b.className="btn"+(on?" on":"");b.textContent=label;b.onclick=fn;box.appendChild(b)};
   add(d.conf.length?"Merge, keep my targets and settings where they differ":"Merge into my progress",function(){applyStore(mergeStores(saved,inc,"mine"),willDrop?"Merged. "+willDrop+" of the oldest attempts were left out (200 per paper).":"Merged. Nothing was removed.")},true);
   if(d.conf.length)add("Merge, use the file's targets and settings where they differ",function(){applyStore(mergeStores(saved,inc,"theirs"),"Merged. The file's targets and settings were used where they differed.")});
-  add("Replace everything with the file",function(){applyStore(cleanStore(inc),"Replaced with the file's progress. Your previous data was kept as a backup in this browser.")});
-  add("Cancel",function(){box.hidden=true;box.innerHTML="";dMsg("")});
+  add("Replace everything with the file",function(){
+    var gone=paperIds(saved).filter(function(k){return !pState(inc,k)}).length;
+    if(gone&&!window.confirm("This removes your progress on "+gone+(gone===1?" paper that isn\u2019t":" papers that aren\u2019t")+" in the file"+(sess?", from your account and every device you are signed in on":"")+". Continue?"))return;
+    applyStore(cleanStore(inc),"Replaced with the file's progress.")});
+  add("Cancel",function(){box.hidden=true;box.innerHTML="";dMsg("");try{aq("dimport").focus()}catch(e){}});
+  p.tabIndex=-1;try{p.focus()}catch(e){}
 }
 function readImport(file){
   if(!file)return;
@@ -2269,6 +2349,7 @@ function readImport(file){
 }
 function dataInit(){
   aq("databtn").onclick=openData;aq("dback").onclick=function(){try{var j=JSON.parse(localStorage.getItem("pp-guest-backup"));showImport(cleanStore(j))}catch(e){dMsg("Couldn't read the saved copy.",true)}};aq("dclose").onclick=closeData;
+  aq("dundo").onclick=function(){try{var j=JSON.parse(localStorage.getItem("pp-state-before-import"));if(!bareObj(j))throw 0;showImport(cleanStore(j));dMsg("This is your progress from just before the last import. Replace everything with it to undo the import, or merge it back in.")}catch(e){dMsg("Couldn't read the copy from before the import.",true)}};
   aq("dexport").onclick=exportData;
   aq("dimport").onclick=function(){aq("dfile").value="";aq("dfile").click()};
   aq("dfile").onchange=function(){readImport(this.files&&this.files[0])};
@@ -2280,13 +2361,13 @@ dataInit();
 /* ===== MY PROGRESS (public dashboard) ===== */
 function progressFor(sub,spec){
   var os=st.subject,osp=st.spec;st.spec=spec;st.subject=sub;
-  var o={total:0,listed:0,done:0,doneOff:0,att:0,sum:0,n:0,as:{t:0,d:0},a2:{t:0,d:0},asn:[],a2n:[],split:false};
+  var o={total:0,listed:0,done:0,doneOff:0,att:0,sum:0,n:0,as:{t:0,d:0},a2:{t:0,d:0},asn:[],a2n:[],split:false,ids:{}};
   try{
     var q=qualFor(),a2=(q&&!q.linear&&q.A2)?q.A2:null;
     allPapers().forEach(function(p){
       var dn=!!saved.done[p.id],av=false;try{av=!!(paperUrl(p,"QP")||paperUrl(p,"MS"))}catch(e){}
       o.listed++;if(av)o.total++;if(dn){if(av)o.done++;else o.doneOff++}
-      if(saved.attempts[p.id])o.att+=saved.attempts[p.id].length;
+      if(saved.attempts[p.id])o.att+=saved.attempts[p.id].length;o.ids[p.id]={av:av,dn:dn&&av,att:saved.attempts[p.id]?saved.attempts[p.id].length:0};
       var sc=dn?saved.score[p.id]:null,mk=marksFor(p);if(sc!=null&&mk){o.sum+=sc/mk*100;o.n++}
       if(a2){o.split=true;var isA2=a2.indexOf(p.unit)>-1,g=isA2?o.a2:o.as;if(av)g.t++;if(dn&&av)g.d++;var nm=p.label||"Unit "+p.unit,L=isA2?o.a2n:o.asn;if(L.indexOf(nm)<0)L.push(nm)}
     });
@@ -2313,9 +2394,9 @@ function renderProgress(){
     b.onclick=function(){var l=(Array.isArray(saved.prefs.subjects)?saved.prefs.subjects:[]).slice(),i=l.indexOf(sub);if(i>-1)l.splice(i,1);else l.push(sub);saved.prefs.subjects=l;persist();renderProgress()};ch.appendChild(b)});
   subs=subs.filter(function(x){return mine.indexOf(x)>-1});
   if(!subs.length){var em=document.createElement("p");em.className="anote";em.textContent="Tap the subjects you take above and they will appear here with your progress.";box.appendChild(em)}
-  var tdone=0,tatt=0,ttot=0;
+  var tdone=0,tatt=0,ttot=0,seen={};
   subs.forEach(function(sub){
-    var o=progressFor(sub,spec);tdone+=o.done;tatt+=o.att;ttot+=o.total;
+    var o=progressFor(sub,spec);Object.keys(o.ids).forEach(function(k){if(seen[k])return;seen[k]=1;var x=o.ids[k];if(x.av)ttot++;if(x.dn)tdone++;tatt+=x.att});
     var tp=saved.targets[sub+".papers"],tg=saved.targets[sub+".grade"];
     var c=document.createElement("div");c.className="psub";
     var h=document.createElement("div");h.className="ph";
@@ -2375,7 +2456,7 @@ function closeCopy(){aq("copym").hidden=true;lockSync();if(copyFrom&&copyFrom.fo
 
 /* ===== UMS calculator ===== */
 function umsCalc(b,raw){
-  var rawMax=b[0],um=b[1],bs=b.slice(2),pc=bs.length===6?[.9,.8,.7,.6,.5,.4]:[.8,.7,.6,.5,.4],pts=[[0,0]];
+  var rawMax=b[0],um=b[1],bs=b.slice(2),pc=bs.length===6?[.9,.8,.7,.6,.5,.4]:[.8,.7,.6,.5,.4],pts=[[0,0]];if(raw>=rawMax)return um;
   for(var i=bs.length-1;i>=0;i--)pts.push([bs[i],Math.round(um*pc[i])]);
   pts.push([rawMax,um]);
   for(var j=1;j<pts.length;j++)if(raw<=pts[j][0]){var x0=pts[j-1][0],y0=pts[j-1][1],x1=pts[j][0],y1=pts[j][1];return x1===x0?y1:Math.round(y0+(y1-y0)*(raw-x0)/(x1-x0))}
@@ -2444,7 +2525,7 @@ function closeUms(){aq("umsm").hidden=true;lockSync();aq("umsbtn").focus()}
   $("mnHome").onclick=function(){
     if(!$("app").hidden){location.hash="";route();window.scrollTo(0,0)}
     else{location.hash=slug(st.subject||"Physics");route();window.scrollTo(0,0)}};
-  $("mnFilt").onclick=function(){info.classList.add("fopen");fsync();$("q").scrollIntoView({behavior:"smooth",block:"start"})};
+  $("mnFilt").onclick=function(){info.classList.add("fopen");fsync();$("q").scrollIntoView({behavior:(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)?"auto":"smooth",block:"start"});var c=false;try{c=matchMedia("(pointer:coarse)").matches}catch(e){}if(!c)try{$("q").focus({preventScroll:true})}catch(e){}};
   /* on a phone, opening a sheet should not pop the keyboard up over it */
   function noKb(){try{var a=document.activeElement;if(a&&/INPUT|SELECT|TEXTAREA/.test(a.tagName))a.blur()}catch(e){}}
   $("mnProg").onclick=function(){$("progbtn").click();noKb()};
@@ -2465,8 +2546,14 @@ function closeUms(){aq("umsm").hidden=true;lockSync();aq("umsbtn").focus()}
   var f0=fmt;fmt=function(){f0.apply(this,arguments);pstate()};
   ["go","reset"].forEach(function(id){var h=$(id).onclick;$(id).onclick=function(){var r=h.apply(this,arguments);pstate();return r}});
   window.addEventListener("scroll",function(){if(tick||$("go").textContent==="Resume")pstate()},{passive:true});
-  pill.onclick=function(){$("time").scrollIntoView({behavior:"smooth",block:"center"})};
+  pill.onclick=function(){$("time").scrollIntoView({behavior:(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)?"auto":"smooth",block:"center"});try{$("go").focus({preventScroll:true})}catch(e){}};
   document.addEventListener("visibilitychange",function(){if(!document.hidden&&tick)wake(true)});
+  /* phones: keep an "i" tooltip inside the screen (the one in a year header otherwise runs off the right edge) */
+  document.addEventListener("focusin",function(e){var b=e.target,t=b&&b.classList&&b.classList.contains("ibtn")?b.querySelector(".tip"):null;if(!t)return;
+    if(!mq.matches){t.style.left=t.style.right=t.style.width="";return}
+    var r=b.getBoundingClientRect(),vw=document.documentElement.clientWidth,w=Math.min(320,vw-24),x=Math.max(12,Math.min(r.left,vw-12-w));
+    t.style.width=w+"px";t.style.right="auto";t.style.left=Math.round(x-r.left)+"px";
+    requestAnimationFrame(function(){var nb=$("mnav").getBoundingClientRect().top-8,tb=t.getBoundingClientRect().bottom;if(tb>nb)window.scrollBy({top:Math.min(tb-nb,Math.max(0,b.getBoundingClientRect().top-8)),behavior:"smooth"})})});
   /* swipe a bottom sheet down to close it */
   document.querySelectorAll(".amodal").forEach(function(m){
     var box=m.querySelector(".abox"),y0=null,dy=0;if(!box)return;
@@ -2587,6 +2674,32 @@ function closeUms(){aq("umsm").hidden=true;lockSync();aq("umsbtn").focus()}
     if(e.key!=="Tab")return;var it=items(m);if(!it.length){e.preventDefault();return}
     var a=document.activeElement,i=it.indexOf(a);
     if(e.shiftKey&&(i<=0)){e.preventDefault();it[it.length-1].focus()}else if(!e.shiftKey&&(i<0||i===it.length-1)){e.preventDefault();it[0].focus()}},true);
+})();
+/* ===== a11y: spoken results, Escape for pop-ups, account menu state, focus kept in My progress ===== */
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  window.vcSay=function(t){var r=$("vcsr");if(!r)return;r.textContent="";setTimeout(function(){r.textContent=t},60)};
+  /* Escape closes an open "i" or feature preview without moving focus or the pointer */
+  document.addEventListener("keydown",function(e){
+    if(e.key!=="Escape")return;
+    [].forEach.call(document.querySelectorAll(".ibtn:hover,.ibtn:focus,.fcard:hover,.fcard:focus"),function(x){x.classList.add("shut")});
+    var m=$("amenu");if(m&&!m.hidden&&!document.querySelector(".amodal:not([hidden])")){m.hidden=true;var b=[$("acctbtn"),$("mnAcct")].filter(function(x){return x&&x.getClientRects().length})[0];if(b&&(m.contains(document.activeElement)||document.activeElement===b||document.activeElement===$("mnAcct")))b.focus()}
+  });
+  function unshut(e){var t=e.target&&e.target.closest&&e.target.closest(".ibtn,.fcard");if(t)t.classList.remove("shut")}
+  document.addEventListener("focusout",unshut,true);document.addEventListener("mouseout",function(e){var t=e.target&&e.target.closest&&e.target.closest(".ibtn,.fcard");if(t&&!t.contains(e.relatedTarget))t.classList.remove("shut")},true);
+  /* account menu: say whether it is open; from the bottom bar, move into it */
+  var m=$("amenu");
+  if(m){m.setAttribute("aria-label","Account");["acctbtn","mnAcct"].forEach(function(i){var b=$(i);if(b)b.setAttribute("aria-controls","amenu")});
+    var sync=function(){var open=!m.hidden&&!!m.innerHTML;["acctbtn","mnAcct"].forEach(function(i){var b=$(i);if(!b)return;if(/\bin\b/.test(b.className))b.setAttribute("aria-expanded",open?"true":"false");else b.removeAttribute("aria-expanded")});
+      if(open&&document.activeElement===$("mnAcct")){var f=m.querySelector("button");if(f)f.focus()}};
+    new MutationObserver(sync).observe(m,{attributes:true,attributeFilter:["hidden"]});new MutationObserver(sync).observe($("acctbtn"),{attributes:true,attributeFilter:["class"]});sync()}
+  /* My progress redraws itself after every change: keep focus on the same control */
+  if(typeof renderProgress==="function"){var rp=renderProgress,Q="#pchips button,#plist select,#plist input,#plist button";
+    renderProgress=function(){var box=$("progm"),a=document.activeElement,k=-1;
+      if(box&&a&&box.contains(a))k=[].indexOf.call(box.querySelectorAll(Q),a);
+      var r=rp.apply(this,arguments);
+      try{var n=document.activeElement;if(k>-1&&(!n||n===document.body||!document.contains(n))){var c=false;try{c=matchMedia("(pointer:coarse)").matches}catch(e){}var t=box.querySelectorAll(Q)[k];if(t&&!(c&&/INPUT/.test(t.tagName)))t.focus({preventScroll:true})}}catch(e){}
+      return r}}
 })();
 </script>
 </body>
