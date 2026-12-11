@@ -275,6 +275,11 @@ body.modal-open{overflow:hidden}
 .abox input{padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text);font:15px var(--sans)}
 .abox input:focus{outline:2px solid var(--accent);outline-offset:1px}
 .amsg{min-height:18px;color:var(--accent);font-size:13px}.amsg.good{color:var(--ok)}
+#cfm{z-index:120}
+.cfbtns{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:4px}.cfbtns .btn{min-height:44px;padding:10px 16px}
+.btn.cfyes{background:#c8402a;border-color:#c8402a;color:#fff;font-weight:700}.btn.cfyes:hover{background:#b23622;border-color:#b23622}.btn.cfyes:disabled{opacity:.45;cursor:not-allowed}
+.btn.cfyes.calm{background:var(--card);color:var(--text);border-color:var(--line);font-weight:600}
+#adel{color:#c8402a}@media (prefers-color-scheme:dark){#adel{color:#ff8a70}}
 .sopts{display:flex;flex-direction:column;gap:8px}.sopts .btn{width:100%;text-align:left;padding:10px 12px;white-space:normal}
 .abox [hidden]{display:none!important}
 .anote{margin:0;color:var(--muted);font-size:12px;line-height:1.5}
@@ -658,9 +663,18 @@ html{scroll-padding-top:calc(56px + env(safe-area-inset-top,0px))}
         <details><summary>How accurate are the UMS, grades and difficulty ratings?</summary><p>Raw marks, UMS maximums and the loaded official boundaries come from Pearson. UMS for other series uses those boundaries, so it's an estimate and is marked that way. UMS is worked out between boundaries, so it can be 1 or 2 off Pearson's own figure. Difficulty ratings and grade estimates are the site's own guide, not official results.</p></details>
         <details><summary>Do I need an account?</summary><p>No. Everything works as a guest and your progress is saved in your browser. A free account (username or email and a password) keeps your progress on every device. No email is sent.</p></details>
         <details><summary>I forgot my password. What can I do?</summary><p>Tap <b>Sign in</b>, then <b>Forgot your password?</b>, and enter your username or email and the recovery code you saved when you made your account. You can make a new code any time from the account menu.</p></details>
-        <details><summary>Is my data private?</summary><p>Accounts store only your username or email, your progress and settings. Passwords and recovery codes are stored scrambled and nobody can read them. There are no ads or tracking. Feedback is anonymous unless you add a name. You can export your progress or use the site without an account.</p></details>
+        <details><summary>How do I delete my account?</summary><p>Sign in, open the account menu (the button with your username, at the top of the page or on the bottom bar on a phone) and choose <b>Delete account</b>. You'll be asked to type <b>delete</b> and then your password, so it can't happen by accident. Your account, progress, targets and recovery code are deleted for good. To keep a copy, export your progress first from <b>My progress</b>, then <b>Save or restore my data</b>.</p></details>
+         <details><summary>Can I use it on my phone and my computer?</summary><p>Yes. Sign in with the same username or email on each device and your progress, scores and targets sync between them. As a guest, progress stays in the browser where you saved it.</p></details>
+         <details><summary>What happens to my progress if I clear my browser?</summary><p>As a guest, clearing your browser's data or using private browsing removes your progress, so export a copy from <b>My progress</b>, then <b>Save or restore my data</b>. With an account, your progress is safe and comes back when you sign in again.</p></details>
+         <details><summary>Is my data private?</summary><p>Accounts store only your username or email, your progress and settings. Passwords and recovery codes are stored scrambled and nobody can read them. There are no ads or tracking. Feedback is anonymous unless you add a name. You can export your progress or use the site without an account.</p></details>
         <details><summary>Does it work offline?</summary><p>Once you've opened it, the site and your saved progress open without internet. Opening papers, signing in and syncing need internet.</p></details>
-        <details><summary>I found a broken link or a wrong number. How do I report it?</summary><p>Use the feedback form below and choose <b>Report a problem</b>. Say which paper or page it is.</p></details>
+        <details><summary>What's the difference between the current, legacy and older papers?</summary><p><b>Current spec</b> papers are from the specification examined from 2019 onwards, which is what most students sit now. <b>Legacy spec</b> papers are from the 2014 to 2018 specification, and <b>Older</b> papers go back to 2001. Older papers are still good practice, but some topics and the paper layout differ, so check them against your specification.</p></details>
+         <details><summary>What are UMS marks?</summary><p>Pearson turns your raw mark on each unit into a UMS mark, so units from different exam series can be added up fairly. Your overall grade comes from your total UMS. The site converts your raw marks using Pearson's published grade boundaries, and labels the result an estimate when the boundaries come from a different series.</p></details>
+         <details><summary>How does the grade estimate work, and why is it locked?</summary><p>It uses the papers you've marked yourself, counting the three most recently marked papers for each unit. It unlocks once you've marked 10 papers and covered the units the qualification needs. It's a practice guide only, not a prediction of your real result.</p></details>
+         <details><summary>Can I time myself like a real exam?</summary><p>Yes. Choose a paper and the timer at the top sets that paper's exam length. Press <b>Start</b>, then open the paper. The timer keeps going if you switch tabs, and the site warns you before you close the page while it's running.</p></details>
+         <details><summary>Why do papers open in a new tab?</summary><p>So the site, your timer and your progress stay open while you work. When you've finished, come back to this tab to mark the paper done and log your score.</p></details>
+         <details><summary>Does it cover IGCSE, GCSE or Cambridge?</summary><p>Not yet. It covers Edexcel International A Level only for now. If you'd like another qualification added, say so in the feedback form below.</p></details>
+         <details><summary>I found a broken link or a wrong number. How do I report it?</summary><p>Use the feedback form below and choose <b>Report a problem</b>. Say which paper or page it is.</p></details>
       </div>
     </section>
 
@@ -782,6 +796,15 @@ html{scroll-padding-top:calc(56px + env(safe-area-inset-top,0px))}
       <p><b>Not calculated.</b> UMS for legacy FP1, FP2, FP3 and M3, and legacy Geography (boundaries not loaded), papers from before 2014, and Computer Science (not examined yet).</p>
       <p>For the closest result for any series, type that series' published boundaries into the boxes above. Pearson converts with its own tables, so a UMS figure here can be 1 or 2 UMS off even with the right boundaries. Grades at each boundary are exact.</p></details>
     <p class="anote">Boundaries change a little every series. Pearson publishes each series' boundaries on its website: type those into the boxes above for the closest UMS for that series. The official boundaries loaded here are January 2025 for most current units, June 2026 for ICT and Law, and October 2018 for legacy units; everything else on the site is an estimate from them.</p>
+  </div>
+</div>
+<div class="amodal" id="cfm" hidden>
+  <div class="abox" role="alertdialog" aria-modal="true" aria-labelledby="cftitle" aria-describedby="cftext">
+    <button class="aclose" id="cfclose" type="button" aria-label="Cancel">&times;</button>
+    <h2 id="cftitle">Are you sure?</h2><p class="asub" id="cftext"></p>
+    <label id="cftype" hidden><span id="cflab"></span><input id="cfin" type="text" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+    <div class="amsg" id="cfmsg" role="alert"></div>
+    <div class="cfbtns"><button class="btn" id="cfno" type="button">Cancel</button><button class="btn cfyes" id="cfok" type="button">Continue</button></div>
   </div>
 </div>
 <div class="amodal" id="syncm" hidden>
@@ -1479,7 +1502,19 @@ var PEARSON={
  "WPH11|2023|January":{QP:"International%20Advanced%20Level/Physics/2018/Exam-materials/wph11-01-que-20230111.pdf"},
  "WPH12|2025|June":{QP:"International-Advanced-Level/Physics/2018/Exam-materials/wph12-01-que-20250515.pdf"},
  "WPH12|2021|June":{MS:"International%20Advanced%20Level/Physics/2018/Exam-materials/WPH12_01_rms_20210604.pdf"},
- "WFM01|2020|January":{QP:"International%20Advanced%20Level/Mathematics/2013/Exam%20materials/WFM01_01_que_20200305.pdf"},
+ "WFM01|2020|January":{QP:"International%20Advanced%20Level/Mathematics/2013/Exam%20materials/WFM01_01_que_20200305.pdf",MS:"International%20Advanced%20Level/Mathematics/2013/Exam%20materials/WFM01_01_rms_20200305.pdf"},
+ "WFM01|2020|October":{QP:"International%20Advanced%20Level/Mathematics/2018/Exam-materials/WFM01_01_que_20201022.pdf",MS:"International%20Advanced%20Level/Mathematics/2018/Exam-materials/wfm01-01-msc-202010113.pdf"},
+ "WFM02|2019|June":{MS:"International%20Advanced%20Level/Mathematics/2013/Exam%20materials/WFM02_01_rms_20190815.pdf"},
+ "WFM02|2020|October":{QP:"International%20Advanced%20Level/Mathematics/2018/Exam-materials/WFM02_01_que_20201010.pdf",MS:"International%20Advanced%20Level/Mathematics/2018/Exam-materials/WFM02_01_msc_20210113.pdf"},
+ "WFM03|2019|June":{MS:"International%20Advanced%20Level/Mathematics/2013/Exam%20materials/WFM03_01_rms_20190815.pdf"},
+ "WFM03|2020|October":{MS:"International%20Advanced%20Level/Mathematics/2018/Exam-materials/WFM03_01_msc_202010113.pdf"},
+ "WME02|2019|October":{MS:"International%20Advanced%20Level/Mathematics/2013/Exam%20materials/WME02_01_msc_20191124.pdf"},
+ "WME02|2020|October":{QP:"International%20Advanced%20Level/Mathematics/2018/Exam-materials/WME02_01_que_20201021.pdf",MS:"International%20Advanced%20Level/Mathematics/2018/Exam-materials/WME02_01_msc_20210113.pdf"},
+ "WME03|2019|June":{MS:"International%20Advanced%20Level/Mathematics/2013/Exam%20materials/WME03_01_rms_20190815.pdf"},
+ "WME03|2020|January":{QP:"International%20Advanced%20Level/Mathematics/2013/Exam%20materials/P61903A_WME03%2001_09-01-20.pdf",MS:"International%20Advanced%20Level/Mathematics/2018/Exam-materials/WME03_01_rms_20200305.pdf"},
+ "WME03|2020|October":{QP:"International%20Advanced%20Level/Mathematics/2018/Exam-materials/WME03_01_que_20201014.pdf",MS:"International%20Advanced%20Level/Mathematics/2018/Exam-materials/wme03-01-msc-20210113.pdf"},
+ "WST02|2019|October":{MS:"International%20Advanced%20Level/Mathematics/2013/Exam%20materials/WST02_01_msc_20200123.pdf"},
+ "WST02|2020|January":{MS:"International%20Advanced%20Level/Mathematics/2013/Exam%20materials/WST02_01_rms_20200305.pdf"},
  "WBS11|2019|January":{MS:"International%20Advanced%20Level/Business/2018/Exam-materials/WBS11_01_msc_20190307.pdf"}
 };
 function paperUrl(p,kind){
@@ -1771,7 +1806,7 @@ function card(p){
         rb.onchange=function(){setPick(p.id,x.id);render()};
         var db=document.createElement("button");db.type="button";db.className="btn adel";db.textContent="Delete";
         db.setAttribute("aria-label","Delete the attempt of "+x.mark+" marks");
-        db.onclick=function(){delAttempt(p.id,x.id);render()};
+        db.onclick=function(){vcConfirm({title:"Delete this attempt?",danger:true,ok:"Delete",text:"The attempt of "+x.mark+" marks"+(x.ts?" from "+new Date(x.ts).toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"}):"")+" will be removed"+(sess?" from every device you are signed in on":"")+"."}).then(function(y){if(y){delAttempt(p.id,x.id);render()}})};
         li.appendChild(tx);li.appendChild(rb);li.appendChild(db);hl.appendChild(li);
       });
       var hn=document.createElement("div");hn.className="vc-hnote";hn.textContent="Tick the box of the attempt you want counted for grades. The highest is used unless you choose another.";d.appendChild(hn);
@@ -1798,6 +1833,8 @@ document.getElementById("go").onclick=function(){
   tick=setInterval(function(){left=Math.max(0,Math.round((endAt-Date.now())/1000));fmt();if(left<=0){clearInterval(tick);tick=null;b.textContent="Start";document.getElementById("tlabel").textContent="Time's up.";fmt()}},250);
 };
 document.getElementById("reset").onclick=function(){
+  if(tick||(left>0&&left<minsVal()*60&&document.getElementById("go").textContent==="Resume")){
+    vcConfirm({title:"Reset the timer?",ok:"Reset",text:"The time you have used so far on this paper will be lost."}).then(function(y){if(y){tick&&clearInterval(tick);tick=null;document.getElementById("go").textContent="Start";left=minsVal()*60;fmt()}});return}
   clearInterval(tick);tick=null;document.getElementById("go").textContent="Start";
   left=minsVal()*60;fmt();
 };
@@ -2013,11 +2050,61 @@ function cloudWrite(tok,upserts,dels,sets,uid){
   return Promise.all(jobs);
 }
 function syBackup(st){try{var t=JSON.stringify(st);localStorage.setItem("pp-guest-backup",t);return localStorage.getItem("pp-guest-backup")===t}catch(e){return false}}
+/* ===== safety: ask before anything that deletes or replaces progress ===== */
+function vcConfirm(o){
+  return new Promise(function(res){
+    var m=aq("cfm"),ok=aq("cfok"),inp=aq("cfin"),tw=aq("cftype"),done=false;
+    aq("cftitle").textContent=o.title||"Are you sure?";aq("cftext").textContent=o.text||"";aq("cfmsg").textContent="";
+    ok.textContent=o.ok||"Continue";ok.classList.toggle("calm",!o.danger);
+    var need=o.type?String(o.type):"";tw.hidden=!need&&!o.password;
+    inp.value="";inp.type=o.password?"password":"text";inp.setAttribute("autocomplete",o.password?"current-password":"off");
+    aq("cflab").textContent=o.password?"Your password":(need?"Type "+need+" to confirm":"");
+    var check=function(){ok.disabled=o.password?!inp.value:(need?inp.value.trim().toLowerCase()!==need.toLowerCase():false)};check();inp.oninput=check;
+    var end=function(v){if(done)return;done=true;m.hidden=true;lockSync();ok.onclick=aq("cfno").onclick=aq("cfclose").onclick=inp.onkeydown=null;res(v)};
+    ok.onclick=function(){if(ok.disabled)return;
+      if(o.run){ok.disabled=true;aq("cfmsg").textContent="";
+        Promise.resolve(o.run(inp.value)).then(function(r){if(r===false){ok.disabled=false;return}end(true)},function(e){aq("cfmsg").textContent=(e&&e.message)||"Something went wrong. Try again.";check()});return}
+      end(o.password?inp.value:true)};
+    inp.onkeydown=function(e){if(e.key==="Enter"){e.preventDefault();ok.click()}};
+    aq("cfno").onclick=aq("cfclose").onclick=function(){end(false)};
+    m.hidden=false;lockSync();
+    setTimeout(function(){try{(tw.hidden?aq("cfno"):inp).focus()}catch(e){}},30);
+  });
+}
+function aDelete(){
+  aq("amenu").hidden=true;if(!sess)return;
+  var who=sess.name||"";
+  vcConfirm({title:"Delete your account?",danger:true,ok:"Continue",type:"delete",
+    text:"This permanently deletes the account "+who+", with all the progress, scores, targets and recovery code saved in it, on every device. It can’t be undone. To keep a copy first, cancel and use Save or restore my data."})
+  .then(function(go){if(!go)return;
+    return vcConfirm({title:"Enter your password to delete",danger:true,ok:"Delete my account for good",password:true,
+      text:"Last step. Enter the password for "+who+". Your account and everything saved in it will be deleted straight away.",
+      run:function(pw){
+        return aToken().then(function(t){return aRaw("/functions/v1/delete-account",{method:"POST",headers:aHead(t),body:JSON.stringify({password:pw})})})
+        .then(function(){
+          try{localStorage.removeItem(syKey());localStorage.removeItem("pp-state-before-import");localStorage.removeItem("pp-sess")}catch(e){}
+          sess=null;SY.base=null;syncMsg="";aq("au").value="";aq("arc").value="";rcHave=null;
+          saved=cleanStore(null);saved._t=Date.now();localSave();try{render()}catch(e){}aAcct();
+          showSave(true,"Your account has been deleted. This browser is now in guest mode.");
+        },function(e){var st=e&&e.status,b=JSON.stringify((e&&e.body)||"");
+          if(/wrong_password/.test(b))throw new Error("That password isn’t right. Nothing was deleted.");
+          if(st===429||/too_many/.test(b))throw new Error("Too many tries. Wait a few minutes. Nothing was deleted.");
+          if(st===401||/signed_out/.test(b)){aDrop&&aDrop();throw new Error("You were signed out, so nothing was deleted. Sign in and try again.")}
+          if(!st)throw new Error("You seem to be offline. Nothing was deleted.");
+          throw new Error("Couldn’t delete the account right now. Nothing was deleted. Try again later.")});
+      }});
+  });
+}
+/* warn before closing the tab while an exam timer is running or changes haven't reached the account yet */
+window.addEventListener("beforeunload",function(e){
+  var busy=false;try{busy=!!tick||(sess&&syDirty&&syDirty())}catch(x){}
+  if(busy){e.preventDefault();e.returnValue="";return ""}
+});
 function askSync(title,text,opts){
   return new Promise(function(res){
     aq("stitle").textContent=title;aq("stext").textContent=text;var box=aq("sopts");box.innerHTML="";
     opts.forEach(function(o){var b=document.createElement("button");b.type="button";b.className="btn"+(o.on?" on":"");b.textContent=o.label;
-      b.onclick=function(){if(o.confirm&&!window.confirm(o.confirm))return;aq("syncm").hidden=true;lockSync();res(o.mode)};box.appendChild(b)});
+      b.onclick=function(){var go=function(){aq("syncm").hidden=true;lockSync();res(o.mode)};if(!o.confirm)return go();aq("syncm").hidden=true;lockSync();vcConfirm({title:"Replace your account’s progress?",text:o.confirm,danger:true,ok:"Replace it"}).then(function(y){if(y)go();else{aq("syncm").hidden=false;lockSync()}})};box.appendChild(b)});
     aq("syncm").hidden=false;lockSync();box.firstChild.focus();
   });
 }
@@ -2026,7 +2113,7 @@ function askMigrate(nl,nc,nd){
     [{label:"Add it to my account",mode:"merge",on:true},{label:"Not now: start my account empty (a copy of this device's progress is kept)",mode:"fresh"},{label:"Decide later",mode:"later"}]);
   return askSync("Your progress differs","This browser has progress on "+nl+(nl===1?" paper":" papers")+" and your account has "+nc+". "+nd+(nd===1?" paper differs":" papers differ")+" between them. Merging keeps every attempt from both (up to 200 per paper).",
     [{label:"Merge both (recommended)",mode:"merge",on:true},{label:"Use my account's progress (a copy of this device's is kept)",mode:"account"},
-     {label:"Use this device's progress and replace my account's",mode:"device",confirm:"This replaces the progress saved in your account with what is in this browser. Continue?"},{label:"Decide later",mode:"later"}]);
+     {label:"Use this device's progress and replace my account's",mode:"device",confirm:"This replaces the progress saved in your account with what is in this browser, on every device you are signed in on. Progress that is only in your account will be lost."},{label:"Decide later",mode:"later"}]);
 }
 function syncCore(tok,rows,setRow){
   var uid=sess.uid,local=cleanStore(saved),cloud=rowsToStore(rows),cs=setRow?setsClean(setRow):{targets:{},subjects:[]},ls=setsOf(local);
@@ -2211,12 +2298,12 @@ function aAcct(){aq("acctbtn").textContent=sess?sess.name:"Sign in to sync";aq("
 function aMenu(extra){
   var m=aq("amenu");if(!sess){m.innerHTML="";return}
   var st=extra||(syncState==="saving"?"Syncing your progress…":syncState==="error"?(syncMsg||"Offline. Changes will sync when you are back online."):(syncMsg||"Your progress is saved to your account."));
-  m.innerHTML='<div>Signed in as <b></b></div><div class="st"></div>'+(rcHave===false?'<div class="note">You have no recovery code yet, so a forgotten password can\u2019t be reset.</div>':'')+'<button class="btn" id="async" type="button">Sync now</button><button class="btn" id="achg" type="button">Change password</button><button class="btn" id="arcn" type="button">'+(rcHave===false?'Make a recovery code':'New recovery code')+'</button><button class="btn" id="aout" type="button">Sign out</button>';
+  m.innerHTML='<div>Signed in as <b></b></div><div class="st"></div>'+(rcHave===false?'<div class="note">You have no recovery code yet, so a forgotten password can\u2019t be reset.</div>':'')+'<button class="btn" id="async" type="button">Sync now</button><button class="btn" id="achg" type="button">Change password</button><button class="btn" id="arcn" type="button">'+(rcHave===false?'Make a recovery code':'New recovery code')+'</button><button class="btn" id="aout" type="button">Sign out</button><button class="btn" id="adel" type="button">Delete account</button>';
   m.getElementsByTagName("b")[0].textContent=sess.name;m.querySelector(".st").textContent=st;
   aq("achg").onclick=function(){m.hidden=true;openAuth("chg")};
-  aq("arcn").onclick=function(){m.hidden=true;rcNew()};
+  aq("arcn").onclick=function(){m.hidden=true;if(rcHave===false)return rcNew();vcConfirm({title:"Make a new recovery code?",ok:"Make a new code",text:"Your old recovery code will stop working straight away. Only continue if you can save the new one somewhere safe."}).then(function(y){if(y)rcNew()})};
   aq("async").onclick=function(){laterUid=null;syncNow()};
-  aq("aout").onclick=aOut;
+  aq("aout").onclick=function(){m.hidden=true;vcConfirm({title:"Sign out?",ok:"Sign out",text:"Your progress stays saved in your account. This browser will show guest progress until you sign in again."}).then(function(y){if(y)aOut()})};aq("adel").onclick=aDelete;
 }
 function aInit(){
   if(!AUTH_ON)return;
@@ -2330,8 +2417,10 @@ function showImport(inc){
   if(d.conf.length)add("Merge, use the file's targets and settings where they differ",function(){applyStore(mergeStores(saved,inc,"theirs"),"Merged. The file's targets and settings were used where they differed.")});
   add("Replace everything with the file",function(){
     var gone=paperIds(saved).filter(function(k){return !pState(inc,k)}).length;
-    if(gone&&!window.confirm("This removes your progress on "+gone+(gone===1?" paper that isn\u2019t":" papers that aren\u2019t")+" in the file"+(sess?", from your account and every device you are signed in on":"")+". Continue?"))return;
-    applyStore(cleanStore(inc),"Replaced with the file's progress.")});
+    var doIt=function(){applyStore(cleanStore(inc),"Replaced with the file's progress.")};
+    if(!gone)return doIt();
+    vcConfirm({title:"Replace your progress with the file?",danger:true,ok:"Replace",type:gone>=5?"replace":"",
+      text:"This removes your progress on "+gone+(gone===1?" paper that isn\u2019t":" papers that aren\u2019t")+" in the file"+(sess?", from your account and every device you are signed in on":"")+". You can undo it afterwards with Undo the last import."}).then(function(y){if(y)doIt()})});
   add("Cancel",function(){box.hidden=true;box.innerHTML="";dMsg("");try{aq("dimport").focus()}catch(e){}});
   p.tabIndex=-1;try{p.focus()}catch(e){}
 }
