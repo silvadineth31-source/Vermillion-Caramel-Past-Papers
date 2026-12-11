@@ -276,6 +276,10 @@ body.modal-open{overflow:hidden}
 .abox input:focus{outline:2px solid var(--accent);outline-offset:1px}
 .amsg{min-height:18px;color:var(--accent);font-size:13px}.amsg.good{color:var(--ok)}
 #cfm{z-index:120}
+.pwbox{position:relative;display:block}.pwbox input{width:100%;box-sizing:border-box}.pwbox input:not([type=text]),.pwbox input[data-pw]{padding-right:68px}
+.pweye{position:absolute;right:4px;top:50%;transform:translateY(-50%);min-width:56px;min-height:36px;padding:0 10px;border:0;border-radius:8px;background:transparent;color:var(--accent);font:600 13px var(--sans);cursor:pointer}
+.pweye:hover{background:var(--line)}.pweye:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+@media (pointer:coarse){.pweye{min-height:44px;min-width:60px}}
 .cfbtns{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:4px}.cfbtns .btn{min-height:44px;padding:10px 16px}
 .btn.cfyes{background:#c8402a;border-color:#c8402a;color:#fff;font-weight:700}.btn.cfyes:hover{background:#b23622;border-color:#b23622}.btn.cfyes:disabled{opacity:.45;cursor:not-allowed}
 .btn.cfyes.calm{background:var(--card);color:var(--text);border-color:var(--line);font-weight:600}
@@ -743,8 +747,8 @@ html{scroll-padding-top:calc(56px + env(safe-area-inset-top,0px))}
     <div class="atabs"><button id="tabin" type="button" class="on">Sign in</button><button id="tabup" type="button">Create account</button></div>
     <label id="auw">Username or email<input id="au" type="text" autocomplete="username" maxlength="120" autocapitalize="none" spellcheck="false"></label>
     <label id="arcw" hidden>Recovery code<input id="arc" type="text" autocomplete="off" maxlength="24" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX-XXXX"></label>
-    <label id="apw"><span id="aplbl">Password</span><input id="ap" type="password" autocomplete="current-password"></label>
-    <label id="ap2w" hidden>Repeat password<input id="ap2" type="password" autocomplete="new-password"></label>
+    <label id="apw"><span id="aplbl">Password</span><span class="pwbox"><input id="ap" type="password" autocomplete="current-password" data-pw><button class="pweye" type="button" aria-label="Show password" aria-pressed="false">Show</button></span></label>
+    <label id="ap2w" hidden>Repeat password<span class="pwbox"><input id="ap2" type="password" autocomplete="new-password" data-pw><button class="pweye" type="button" aria-label="Show password" aria-pressed="false">Show</button></span></label>
     <div class="amsg" id="amsg" role="alert"></div>
     <button class="btn on" id="asubmit" type="button">Sign in</button>
     <p class="anote" id="anote"></p>
@@ -802,7 +806,7 @@ html{scroll-padding-top:calc(56px + env(safe-area-inset-top,0px))}
   <div class="abox" role="alertdialog" aria-modal="true" aria-labelledby="cftitle" aria-describedby="cftext">
     <button class="aclose" id="cfclose" type="button" aria-label="Cancel">&times;</button>
     <h2 id="cftitle">Are you sure?</h2><p class="asub" id="cftext"></p>
-    <label id="cftype" hidden><span id="cflab"></span><input id="cfin" type="text" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+    <label id="cftype" hidden><span id="cflab"></span><span class="pwbox"><input id="cfin" type="text" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="pweye" id="cfeye" type="button" aria-label="Show password" aria-pressed="false" hidden>Show</button></span></label>
     <div class="amsg" id="cfmsg" role="alert"></div>
     <div class="cfbtns"><button class="btn" id="cfno" type="button">Cancel</button><button class="btn cfyes" id="cfok" type="button">Continue</button></div>
   </div>
@@ -2057,7 +2061,7 @@ function vcConfirm(o){
     aq("cftitle").textContent=o.title||"Are you sure?";aq("cftext").textContent=o.text||"";aq("cfmsg").textContent="";
     ok.textContent=o.ok||"Continue";ok.classList.toggle("calm",!o.danger);
     var need=o.type?String(o.type):"";tw.hidden=!need&&!o.password;
-    inp.value="";inp.type=o.password?"password":"text";inp.setAttribute("autocomplete",o.password?"current-password":"off");
+    inp.value="";inp.type=o.password?"password":"text";if(o.password)inp.setAttribute("data-pw","");else inp.removeAttribute("data-pw");aq("cfeye").hidden=!o.password;aq("cfeye").textContent="Show";aq("cfeye").setAttribute("aria-pressed","false");aq("cfeye").setAttribute("aria-label","Show password");inp.setAttribute("autocomplete",o.password?"current-password":"off");
     aq("cflab").textContent=o.password?"Your password":(need?"Type "+need+" to confirm":"");
     var check=function(){ok.disabled=o.password?!inp.value:(need?inp.value.trim().toLowerCase()!==need.toLowerCase():false)};check();inp.oninput=check;
     var end=function(v){if(done)return;done=true;m.hidden=true;lockSync();ok.onclick=aq("cfno").onclick=aq("cfclose").onclick=inp.onkeydown=null;res(v)};
@@ -2226,7 +2230,12 @@ function aOut(){
 }
 /* the window and the button */
 function aMsg(t,good){var m=aq("amsg");m.textContent=t||"";m.className="amsg"+(good?" good":"")}
-function openAuth(mode){
+function pwHideAll(){document.querySelectorAll(".pweye").forEach(function(b){var i=b.parentNode.querySelector("input");if(i&&i.getAttribute("data-pw")!==null)i.type="password";b.textContent="Show";b.setAttribute("aria-label","Show password");b.setAttribute("aria-pressed","false")})}
+document.addEventListener("click",function(e){var b=e.target&&e.target.closest&&e.target.closest(".pweye");if(!b)return;e.preventDefault();
+  var i=b.parentNode.querySelector("input");if(!i)return;var show=i.type==="password";i.type=show?"text":"password";
+  b.textContent=show?"Hide":"Show";b.setAttribute("aria-label",show?"Hide password":"Show password");b.setAttribute("aria-pressed",show?"true":"false");
+  try{var n=i.value.length;i.focus();i.setSelectionRange(n,n)}catch(x){}});
+function openAuth(mode){pwHideAll();
   aMode=/^(up|rec|chg)$/.test(mode)?mode:"in";aq("authm").hidden=false;lockSync();aq("authm").className="amodal"+(AUTH.required?" req":"");
   aq("aclose").hidden=AUTH.required;aq("aguest").hidden=AUTH.required;
   var M=aMode;
@@ -2247,8 +2256,8 @@ function openAuth(mode){
   var fa=document.activeElement;if(!fa||fa===document.body||(aq("authm").contains(fa)&&!fa.getClientRects().length)){var c=false;try{c=matchMedia("(pointer:coarse)").matches}catch(e){}var f=c?aq("aclose"):aq(M==="chg"?"ap":"au");if(!f||!f.getClientRects().length)f=aq("asubmit");try{f.focus()}catch(e){}}
   aMsg("");
 }
-function closeAuth(){if(AUTH.required&&!sess)return;aq("authm").hidden=true;lockSync()}
-function aDone(msg){aq("authm").hidden=true;lockSync();aq("ap").value="";aq("ap2").value="";aAcct();if(msg)showSave(true,msg)}
+function closeAuth(){if(AUTH.required&&!sess)return;pwHideAll();aq("authm").hidden=true;lockSync()}
+function aDone(msg){pwHideAll();aq("authm").hidden=true;lockSync();aq("ap").value="";aq("ap2").value="";aAcct();if(msg)showSave(true,msg)}
 function aSubmit(){
   if(aq("asubmit").disabled)return;
   var id=(aq("au").value||"").trim().toLowerCase(),pw=aq("ap").value||"",M=aMode;
