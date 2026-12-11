@@ -276,6 +276,28 @@ body.modal-open{overflow:hidden}
 .abox input:focus{outline:2px solid var(--accent);outline-offset:1px}
 .amsg{min-height:18px;color:var(--accent);font-size:13px}.amsg.good{color:var(--ok)}
 #cfm{z-index:120}
+@media (max-width:380px){#time.long{font-size:22px;letter-spacing:-.02em}}
+#tup{z-index:130;align-items:center;justify-content:center;padding:16px;background:radial-gradient(circle at 50% 38%,#c03b24 0%,#b3341f 40%,#7a1a0c 100%)}
+#tup .tupbox{position:relative;width:100%;max-width:440px;text-align:center;color:#fff;padding:28px 20px 22px;outline:none}
+#tup .aclose{position:absolute;top:0;right:0;width:44px;height:44px;border-radius:50%;color:#fff;background:rgba(255,255,255,.14);border-color:transparent}
+#tup .aclose:hover{background:rgba(255,255,255,.26)}
+.tupart{position:relative;width:170px;height:170px;margin:0 auto 10px;display:grid;place-items:center}
+.tupring{position:absolute;inset:18px;border-radius:50%;border:3px solid rgba(255,255,255,.55);animation:tupring 1.6s ease-out infinite}
+.tupring.r2{animation-delay:.8s}
+.tupclock{width:150px;height:150px;position:relative;animation:tupshake .5s ease-in-out infinite;transform-origin:50% 55%;filter:drop-shadow(0 8px 18px rgba(60,8,0,.35))}
+.tupface{fill:#fff8ef}.tuprim{fill:none;stroke:#fff;stroke-width:7}.tuphand{fill:none;stroke:#8a1f0f;stroke-width:6;stroke-linecap:round}
+.tupdot{fill:#c8402a}.tupbell{fill:none;stroke:#fff;stroke-width:9;stroke-linecap:round}.tupleg{stroke:#fff;stroke-width:7;stroke-linecap:round}.tuptick{stroke:#c8402a;stroke-width:4;stroke-linecap:round}
+#tup h2{font:700 clamp(40px,10vw,64px)/1.05 var(--serif);margin:4px 0 8px;letter-spacing:-.01em;text-shadow:0 3px 14px rgba(60,8,0,.35)}
+#tup p{margin:0 auto 22px;max-width:34ch;font-size:17px;line-height:1.45;color:#fff}
+.tupbtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.tupbtns .btn{min-height:48px;padding:12px 20px;font-weight:700;font-size:16px;border-radius:999px}
+.btn.tupok{background:#fff;color:#8a1f0f;border-color:#fff}.btn.tupok:hover{background:#ffeee8}
+.btn.tupmore{background:transparent;color:#fff;border-color:rgba(255,255,255,.8)}.btn.tupmore:hover{background:rgba(255,255,255,.14)}
+#tup .btn:focus-visible,#tup .aclose:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@keyframes tupshake{0%,100%{transform:rotate(0)}20%{transform:rotate(-9deg)}40%{transform:rotate(8deg)}60%{transform:rotate(-6deg)}80%{transform:rotate(4deg)}}
+@keyframes tupring{0%{transform:scale(.7);opacity:.9}100%{transform:scale(1.35);opacity:0}}
+@media (prefers-reduced-motion:reduce){.tupclock,.tupring{animation:none}.tupring.r2{display:none}}
+@media (forced-colors:active){#tup{background:Canvas}#tup .tupbox{color:CanvasText}}
 .pwbox{position:relative;display:block}.pwbox input{width:100%;box-sizing:border-box}.pwbox input:not([type=text]),.pwbox input[data-pw]{padding-right:68px}
 .pweye{position:absolute;right:4px;top:50%;transform:translateY(-50%);min-width:56px;min-height:36px;padding:0 10px;border:0;border-radius:8px;background:transparent;color:var(--accent);font:600 13px var(--sans);cursor:pointer}
 .pweye:hover{background:var(--line)}.pweye:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
@@ -713,7 +735,7 @@ html{scroll-padding-top:calc(56px + env(safe-area-inset-top,0px))}
 
   <div class="timer">
     <span class="time" id="time">90:00</span>
-    <input id="mins" type="number" min="1" max="300" value="90" aria-label="Minutes" inputmode="numeric" pattern="[0-9]*">
+    <input id="mins" type="number" min="1" max="900" value="90" aria-label="Minutes" inputmode="numeric" pattern="[0-9]*">
     <button class="btn" id="go" type="button">Start</button>
     <button class="btn" id="reset" type="button">Reset</button>
     <div class="tlabel" id="tlabel" role="status">Default 90 minutes. Choose a paper to set its exam time.</div>
@@ -809,6 +831,26 @@ html{scroll-padding-top:calc(56px + env(safe-area-inset-top,0px))}
     <label id="cftype" hidden><span id="cflab"></span><span class="pwbox"><input id="cfin" type="text" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="pweye" id="cfeye" type="button" aria-label="Show password" aria-pressed="false" hidden>Show</button></span></label>
     <div class="amsg" id="cfmsg" role="alert"></div>
     <div class="cfbtns"><button class="btn" id="cfno" type="button">Cancel</button><button class="btn cfyes" id="cfok" type="button">Continue</button></div>
+  </div>
+</div>
+<div class="amodal tupm" id="tup" hidden>
+  <div class="tupbox" role="alertdialog" aria-modal="true" aria-labelledby="tuptitle" aria-describedby="tuptext">
+    <button class="aclose" id="tupclose" type="button" aria-label="Stop the alarm">&times;</button>
+    <div class="tupart" aria-hidden="true">
+      <span class="tupring"></span><span class="tupring r2"></span>
+      <svg class="tupclock" viewBox="0 0 120 120">
+        <path class="tupbell" d="M22 34a16 16 0 0 1 24-14"/><path class="tupbell" d="M98 34a16 16 0 0 0-24-14"/>
+        <circle cx="60" cy="64" r="38" class="tupface"/>
+        <circle cx="60" cy="64" r="38" class="tuprim"/>
+        <path d="M60 64V40M60 64l15 9" class="tuphand"/>
+        <circle cx="60" cy="64" r="4" class="tupdot"/>
+        <path d="M36 98l-8 10M84 98l8 10" class="tupleg"/>
+        <path d="M60 22v4M60 102v4M22 64h4M94 64h4" class="tuptick"/>
+      </svg>
+    </div>
+    <h2 id="tuptitle">Time&rsquo;s up!</h2>
+    <p id="tuptext">Pens down.</p>
+    <div class="tupbtns"><button class="btn tupok" id="tupok" type="button">OK, pens down</button><button class="btn tupmore" id="tupmore" type="button">Add 5 minutes</button></div>
   </div>
 </div>
 <div class="amodal" id="syncm" hidden>
@@ -1289,6 +1331,7 @@ var selId=null,kbPick=null;
 function setClock(min,p,known){
   if(!tick)document.getElementById("go").textContent="Start";
   left=min*60;document.getElementById("mins").value=min;fmt();
+  document.getElementById("tlabel").setAttribute("data-paper",p?p.label+" \u00b7 "+p.code:"");
   document.getElementById("tlabel").textContent=p?"Timing "+p.label+" · "+p.code+" ("+fmtDur(min)+(known?")":", default: time not confirmed)"):"";
 }
 
@@ -1825,16 +1868,17 @@ document.getElementById("session").onchange=function(e){st.session=e.target.valu
 document.getElementById("diff").onchange=function(e){st.diff=e.target.value;render()};
 
 var left=90*60,tick=null;
-function fmt(){var m=Math.floor(left/60),s=left%60;document.getElementById("time").textContent=(m<10?"0":"")+m+":"+(s<10?"0":"")+s}
-function minsVal(){var v=parseInt(document.getElementById("mins").value,10);if(!isFinite(v)||v<1)v=90;if(v>300)v=300;return v}
+function fmt(){var m=Math.floor(left/60),s=left%60,el=document.getElementById("time");el.textContent=(m<10?"0":"")+m+":"+(s<10?"0":"")+s;el.classList.toggle("long",m>99)}
+function minsVal(){var v=parseInt(document.getElementById("mins").value,10);if(!isFinite(v)||v<1)v=90;if(v>900)v=900;return v}
 var endAt=0;
 document.getElementById("go").onclick=function(){
   var b=this;
   if(tick){clearInterval(tick);tick=null;left=Math.max(0,Math.round((endAt-Date.now())/1000));fmt();b.textContent="Resume";return}
   if(left<=0)left=minsVal()*60;
+  try{window.vcAudioUnlock&&vcAudioUnlock()}catch(x){}
   endAt=Date.now()+left*1000;b.textContent="Pause";
   /* the clock follows real time, so it stays right even if the phone throttles a background tab */
-  tick=setInterval(function(){left=Math.max(0,Math.round((endAt-Date.now())/1000));fmt();if(left<=0){clearInterval(tick);tick=null;b.textContent="Start";document.getElementById("tlabel").textContent="Time's up.";fmt()}},250);
+  tick=setInterval(function(){left=Math.max(0,Math.round((endAt-Date.now())/1000));fmt();if(left<=0){clearInterval(tick);tick=null;b.textContent="Start";document.getElementById("tlabel").textContent="Time's up.";fmt();try{window.vcTimesUp&&vcTimesUp()}catch(x){}}},250);
 };
 document.getElementById("reset").onclick=function(){
   if(tick||(left>0&&left<minsVal()*60&&document.getElementById("go").textContent==="Resume")){
@@ -1842,7 +1886,7 @@ document.getElementById("reset").onclick=function(){
   clearInterval(tick);tick=null;document.getElementById("go").textContent="Start";
   left=minsVal()*60;fmt();
 };
-document.getElementById("mins").onchange=function(){if(!tick){left=minsVal()*60;fmt()}};
+document.getElementById("mins").onchange=function(){var v=minsVal();if(String(v)!==this.value)this.value=v;if(!tick){left=v*60;fmt()}};
 function slug(k){return k.toLowerCase().replace(/[^a-z0-9]+/g,"-")}
 function route(){
   var h=location.hash.slice(1),found=null;
@@ -2104,6 +2148,29 @@ window.addEventListener("beforeunload",function(e){
   var busy=false;try{busy=!!tick||(sess&&syDirty&&syDirty())}catch(x){}
   if(busy){e.preventDefault();e.returnValue="";return ""}
 });
+/* ===== time's up: red screen, alarm sound and vibration ===== */
+(function(){
+  var ctx=null,stopT=null,beeps=[];
+  window.vcAudioUnlock=function(){try{var A=window.AudioContext||window.webkitAudioContext;if(!A)return;if(!ctx)ctx=new A();if(ctx.state==="suspended")ctx.resume();
+    var o=ctx.createOscillator(),g=ctx.createGain();g.gain.value=0;o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+.01)}catch(e){}};
+  function tone(t,f,d){var o=ctx.createOscillator(),g=ctx.createGain();o.type="sine";o.frequency.setValueAtTime(f,t);
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.32,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+d);
+    o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+d+.05);beeps.push(o)}
+  function ring(){try{if(!ctx)vcAudioUnlock();if(!ctx)return;if(ctx.state==="suspended")ctx.resume();var t=ctx.currentTime+.05;
+    for(var r=0;r<4;r++){var b=t+r*1.5;tone(b,880,.35);tone(b+.18,1175,.35);tone(b+.36,1568,.7)}}catch(e){}}
+  function hush(){beeps.forEach(function(o){try{o.stop()}catch(e){}});beeps=[];clearTimeout(stopT);try{navigator.vibrate&&navigator.vibrate(0)}catch(e){}}
+  function close(){hush();aq("tup").hidden=true;lockSync()}
+  window.vcTimesUp=function(){
+    var lbl=(aq("tlabel").getAttribute("data-paper")||"").trim();
+    aq("tuptext").textContent="Pens down. "+(lbl?"Your time for "+lbl+" is over.":"Your time is over.");
+    aq("tup").hidden=false;lockSync();setTimeout(function(){try{aq("tupok").focus()}catch(e){}},40);
+    ring();try{navigator.vibrate&&navigator.vibrate([400,150,400,150,800])}catch(e){}
+    stopT=setTimeout(hush,7000);
+    try{if(document.hidden&&window.Notification&&Notification.permission==="granted")new Notification("Time’s up!",{body:"Pens down.",icon:"/icon-192.png"})}catch(e){}
+  };
+  aq("tupok").onclick=close;aq("tupclose").onclick=close;
+  aq("tupmore").onclick=function(){close();left=5*60;fmt();document.getElementById("tlabel").textContent="5 extra minutes.";document.getElementById("go").click()};
+})();
 function askSync(title,text,opts){
   return new Promise(function(res){
     aq("stitle").textContent=title;aq("stext").textContent=text;var box=aq("sopts");box.innerHTML="";
