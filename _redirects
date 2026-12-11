@@ -1,0 +1,21 @@
+# Netlify rewrites (drag-and-drop deploys read this file from the site folder).
+# Status 200 = serve the existing file under another name; the address stays the same.
+# No extra image files needed, so the folder stays flat.
+
+# Safari / iOS and link-preview bots probe these sized icon names.
+/apple-touch-icon-120x120.png              /apple-touch-icon.png   200
+/apple-touch-icon-120x120-precomposed.png  /apple-touch-icon.png   200
+/apple-touch-icon-152x152.png              /apple-touch-icon.png   200
+/apple-touch-icon-152x152-precomposed.png  /apple-touch-icon.png   200
+/apple-touch-icon-167x167.png              /apple-touch-icon.png   200
+/apple-touch-icon-167x167-precomposed.png  /apple-touch-icon.png   200
+/apple-touch-icon-180x180.png              /apple-touch-icon.png   200
+/apple-touch-icon-180x180-precomposed.png  /apple-touch-icon.png   200
+
+# Crawlers and tools that guess the web app manifest's name.
+/manifest.json                             /manifest.webmanifest   200
+/site.webmanifest                          /manifest.webmanifest   200
+
+# Fonts used to live in a /fonts/ folder; pages saved from older versions still ask there.
+/fonts/fraunces-600-700.woff2              /fraunces-600-700.woff2  200
+/fonts/inter-400-600.woff2                 /inter-400-600.woff2     200

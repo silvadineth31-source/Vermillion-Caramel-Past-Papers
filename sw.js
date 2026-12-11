@@ -1,13 +1,24 @@
 /* Vermillion Caramel Past Papers: lets the site open without internet after a first visit.
    Always tries the network first, so updates show straight away. Only this site's own files are kept;
    papers and sign-in always come from the internet. */
-var CACHE = "vc-pages-v3";
+var CACHE = "vc-pages-v4";
 var CORE = ["/", "/manifest.webmanifest", "/icon-192.png", "/favicon.ico", "/favicon-32x32.png",
   "/fraunces-600-700.woff2", "/inter-400-600.woff2"];
 var NAV_TIMEOUT = 6000; /* on a very slow connection, show the saved copy after 6 s instead of waiting */
 
+/* Save the core files one at a time, after the page has loaded (index.html registers this file on "load").
+   A missing or failing file is just skipped: it never stops the install and never cancels the other downloads
+   (cache.addAll gives up on all of them when one fails, which showed up as bursts of 499s in the Netlify log). */
 self.addEventListener("install", function (e) {
-  e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(CORE); }).then(function () { return self.skipWaiting(); }));
+  e.waitUntil(caches.open(CACHE).then(function (c) {
+    return CORE.reduce(function (chain, url) {
+      return chain.then(function () {
+        return fetch(url).then(function (res) {
+          if (res.ok && res.type === "basic") return c.put(url, res);
+        }).catch(function () {});
+      });
+    }, Promise.resolve());
+  }).catch(function () {}).then(function () { return self.skipWaiting(); }));
 });
 self.addEventListener("activate", function (e) {
   e.waitUntil(Promise.all([
