@@ -14,6 +14,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="VC Papers">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
+<script>try{var vcS=JSON.parse(localStorage.getItem("pp-settings")||"{}");if(vcS&&(vcS.theme==="dark"||vcS.theme==="light"))document.documentElement.setAttribute("data-theme",vcS.theme)}catch(e){}</script>
 <meta name="theme-color" content="#c8402a" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1a120d" media="(prefers-color-scheme: dark)">
 <meta name="description" content="Edexcel IAL past papers and mark schemes in one place, with difficulty ratings, a UMS calculator, an exam timer and progress tracking.">
@@ -275,7 +276,30 @@ body.modal-open{overflow:hidden}
 .abox input{padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text);font:15px var(--sans)}
 .abox input:focus{outline:2px solid var(--accent);outline-offset:1px}
 .amsg{min-height:18px;color:var(--accent);font-size:13px}.amsg.good{color:var(--ok)}
+:root{color-scheme:light dark}:root[data-theme="light"]{color-scheme:light}:root[data-theme="dark"]{color-scheme:dark}
 #cfm{z-index:120}
+#setbtn{display:inline-flex;align-items:center;gap:6px}#setbtn svg{flex:none}
+@media (max-width:699px){.acct>#setbtn{display:inline-flex!important;position:absolute;top:calc(10px + env(safe-area-inset-top,0px));right:12px;z-index:6;width:44px;height:44px;padding:0;border-radius:50%;box-shadow:none}#setbtn .st{display:none}#app>.bar{padding-right:52px}}
+.setbox{max-width:560px}
+.setsec{border-top:1px solid var(--line);padding:14px 0 6px;margin-top:6px}.setsec:first-of-type{border-top:0;margin-top:0}
+.setsec h3{font:700 16px var(--serif);margin:0 0 8px}
+.setnote{font-size:13px;color:var(--muted);margin:0 0 8px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg label{position:relative}
+.seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.seg span{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:var(--bg);font:600 14px var(--sans);color:var(--text)}
+.seg input:checked+span{background:var(--caramel);border-color:var(--caramel);color:#2b1b12}
+.seg input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
+.abox label.tog{display:flex;flex-direction:row;align-items:center;gap:10px;margin:8px 0;font:500 14px var(--sans);cursor:pointer;min-height:36px;text-align:left}
+.abox .tog input{width:20px;height:20px;padding:0;accent-color:var(--accent);flex:none;margin:0}
+.abox .seg label{display:block}
+.abox .seg input{padding:0}
+.unitpick{margin:4px 0 10px}.unitpick b{display:block;font-size:14px;margin:0 0 6px}
+.unitpick .ustat{font-size:12.5px;margin:6px 0 0;color:var(--muted)}.unitpick .ustat.ok{color:var(--ok)}.unitpick .ustat.warn{color:var(--accent)}
+#setbtn+#progbtn{}
+.myunits{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin:8px 0 0}
+.myunits button{background:none;border:0;color:var(--accent);font:600 12.5px var(--sans);text-decoration:underline;cursor:pointer;padding:6px 2px;min-height:32px}
+.ptgt{display:inline-flex;gap:6px;align-items:center}
 .topbtns{display:flex;align-items:flex-start;gap:2px;flex:none}
 .gbtn{background:none;border:0;padding:2px 4px;cursor:pointer;color:var(--muted);line-height:0;border-radius:6px;position:relative}
 .gbtn svg{width:20px;height:20px;display:block}
@@ -323,7 +347,7 @@ body.modal-open{overflow:hidden}
 .cfbtns{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:4px}.cfbtns .btn{min-height:44px;padding:10px 16px}
 .btn.cfyes{background:#c8402a;border-color:#c8402a;color:#fff;font-weight:700}.btn.cfyes:hover{background:#b23622;border-color:#b23622}.btn.cfyes:disabled{opacity:.45;cursor:not-allowed}
 .btn.cfyes.calm{background:var(--card);color:var(--text);border-color:var(--line);font-weight:600}
-#adel{color:#c8402a}@media (prefers-color-scheme:dark){#adel{color:#ff8a70}}
+#adel{color:var(--accent)}
 .sopts{display:flex;flex-direction:column;gap:8px}.sopts .btn{width:100%;text-align:left;padding:10px 12px;white-space:normal}
 .abox [hidden]{display:none!important}
 .anote{margin:0;color:var(--muted);font-size:12px;line-height:1.5}
@@ -627,7 +651,7 @@ html{scroll-padding-top:calc(56px + env(safe-area-inset-top,0px))}
 </head>
 <body>
 <noscript><div style="margin:0;padding:12px 16px;background:#c8402a;color:#fff;font:15px/1.4 system-ui,sans-serif;text-align:center">Vermillion Caramel Past Papers needs JavaScript to list papers and track progress. Turn JavaScript on in your browser settings, then reload this page.</div></noscript>
-<div class="acct" id="acct"><button class="btn" id="progbtn" type="button">My progress</button><button class="btn" id="umsbtn" type="button">UMS calculator</button><button class="btn" id="acctbtn" type="button" hidden>Sign in to sync</button><div class="amenu" id="amenu" hidden></div></div>
+<div class="acct" id="acct"><button class="btn" id="setbtn" type="button" aria-label="Settings"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span class="st">Settings</span></button><button class="btn" id="progbtn" type="button">My progress</button><button class="btn" id="umsbtn" type="button">UMS calculator</button><button class="btn" id="acctbtn" type="button" hidden>Sign in to sync</button><div class="amenu" id="amenu" hidden></div></div>
 <main class="wrap">
   <section id="home">
     <div class="hero">
@@ -712,6 +736,7 @@ html{scroll-padding-top:calc(56px + env(safe-area-inset-top,0px))}
         <details><summary>Do I need an account?</summary><p>No. Everything works as a guest and your progress is saved in your browser. A free account (username or email and a password) keeps your progress on every device. No email is sent.</p></details>
         <details><summary>I forgot my password. What can I do?</summary><p>Tap <b>Sign in</b>, then <b>Forgot your password?</b>, and enter your username or email and the recovery code you saved when you made your account. You can make a new code any time from the account menu.</p></details>
         <details><summary>How do I delete my account?</summary><p>Sign in, open the account menu (the button with your username, at the top of the page or on the bottom bar on a phone) and choose <b>Delete account</b>. You'll be asked to type <b>delete</b> and then your password, so it can't happen by accident. Your account, progress, targets and recovery code are deleted for good. To keep a copy, export your progress first from <b>My progress</b>, then <b>Save or restore my data</b>.</p></details>
+         <details><summary>Is there a dark mode? Where are the settings?</summary><p>Yes. Open <b>Settings</b> (the gear button at the top of the page) and choose <b>Dark</b>, <b>Light</b> or <b>Match my device</b>. Settings is also where you pick your subjects, choose the Maths units you&rsquo;re taking, hide papers with no copy online, and turn the timer&rsquo;s alarm sound and vibration on or off.</p></details>
          <details><summary>Can I use it on my phone and my computer?</summary><p>Yes. Sign in with the same username or email on each device and your progress, scores and targets sync between them. As a guest, progress stays in the browser where you saved it.</p></details>
          <details><summary>What happens to my progress if I clear my browser?</summary><p>As a guest, clearing your browser's data or using private browsing removes your progress, so export a copy from <b>My progress</b>, then <b>Save or restore my data</b>. With an account, your progress is safe and comes back when you sign in again.</p></details>
          <details><summary>Is my data private?</summary><p>Accounts store only your username or email, your progress and settings. Passwords and recovery codes are stored scrambled and nobody can read them. There are no ads or tracking. Feedback is anonymous unless you add a name. You can export your progress or use the site without an account.</p></details>
@@ -764,7 +789,7 @@ html{scroll-padding-top:calc(56px + env(safe-area-inset-top,0px))}
   </div>
 
   <div class="tabs" id="subjects"></div>
-  <input type="search" id="q" aria-label="Search papers" placeholder="Search code, unit or year" enterkeyhint="search">
+  <input type="search" id="q" aria-label="Search papers" placeholder="Search code, unit, year or serial number" enterkeyhint="search">
   <button class="ftog" id="ftog" type="button" aria-expanded="true" aria-controls="units">Filters <span class="fn" id="fnum"></span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></button>
   <div class="row2">
     <select id="spec" aria-label="Specification"><option value="current">Current spec (2019 onwards)</option><option value="legacy">Legacy spec (2014 to 2018)</option><option value="older">Older spec (before 2014)</option></select>
@@ -883,6 +908,32 @@ html{scroll-padding-top:calc(56px + env(safe-area-inset-top,0px))}
     <div class="grchart" id="grchart"></div>
     <ul class="grlist vh" id="grlist"></ul>
     <p class="grnote" id="grnote"></p>
+  </div>
+</div>
+<div class="amodal" id="setm" hidden>
+  <div class="abox setbox" role="dialog" aria-modal="true" aria-labelledby="settitle">
+    <button class="aclose" id="setclose" type="button" aria-label="Close">&times;</button>
+    <h2 id="settitle">Settings</h2>
+    <section class="setsec" aria-labelledby="sh-look"><h3 id="sh-look">Appearance</h3>
+      <div class="seg" role="radiogroup" aria-labelledby="sh-look">
+        <label><input type="radio" name="theme" value="system"><span>Match my device</span></label>
+        <label><input type="radio" name="theme" value="light"><span>Light</span></label>
+        <label><input type="radio" name="theme" value="dark"><span>Dark</span></label>
+      </div></section>
+    <section class="setsec" aria-labelledby="sh-subj"><h3 id="sh-subj">My subjects</h3>
+      <p class="setnote">My progress shows only these subjects.</p>
+      <div class="vc-chips" id="setsubj"></div>
+      <label class="tog"><input type="checkbox" id="setonly"><span>Show only my subjects on the papers page</span></label></section>
+    <section class="setsec" id="setunitsec" aria-labelledby="sh-units"><h3 id="sh-units">My units</h3>
+      <p class="setnote">Pick the units you&rsquo;re taking. Only those papers are listed and counted in My progress.</p>
+      <div id="setunits"></div></section>
+    <section class="setsec" aria-labelledby="sh-papers"><h3 id="sh-papers">Papers</h3>
+      <label class="tog"><input type="checkbox" id="sethide"><span>Hide papers that have no copy online</span></label></section>
+    <section class="setsec" aria-labelledby="sh-timer"><h3 id="sh-timer">Exam timer</h3>
+      <label class="tog"><input type="checkbox" id="setsound"><span>Play a sound when time is up</span></label>
+      <label class="tog"><input type="checkbox" id="setvib"><span>Vibrate when time is up (phones)</span></label></section>
+    <p class="setnote">Your subjects and units are saved to your account when you&rsquo;re signed in. The other settings are kept on this device.</p>
+    <button class="btn" id="setreset" type="button">Reset these settings</button>
   </div>
 </div>
 <div class="amodal" id="syncm" hidden>
@@ -1068,7 +1119,7 @@ function cleanStore(o){
       arr.push({id:id,mark:lim(k,Math.round(a.mark)),ts:a.ts})}});
     if(arr.length)r.attempts[k]=arr;
   }
-  if(bareObj(o.targets))for(k in o.targets){x=o.targets[k];if(Object.keys(r.targets).length<100&&okId(k)&&((/\.grade$/.test(k)&&/^(A\*|[A-E])$/.test(x))||(/\.papers$/.test(k)&&typeof x==="number"&&x===Math.round(x)&&x>=1&&x<=999)))r.targets[k]=x}
+  if(bareObj(o.targets))for(k in o.targets){x=o.targets[k];if(Object.keys(r.targets).length<100&&okId(k)&&((/\.grade$/.test(k)&&/^(A\*|[A-E])$/.test(x))||(/\.papers$/.test(k)&&((typeof x==="number"&&x===Math.round(x)&&x>=1&&x<=999)||x==="all"))||(/\.units$/.test(k)&&typeof x==="string"&&/^\d{1,2}(,\d{1,2}){0,19}$/.test(x))))r.targets[k]=x}
   if(bareObj(o.pick))for(k in o.pick)if(okId(k)&&typeof o.pick[k]==="string"&&o.pick[k].length<=40)r.pick[k]=o.pick[k];
   if(bareObj(o.prefs)&&Array.isArray(o.prefs.subjects))r.prefs.subjects=o.prefs.subjects.filter(function(x){return typeof x==="string"&&x.length<=40}).slice(0,40);
   if(typeof o._t==="number"&&isFinite(o._t))r._t=o._t;
@@ -1380,15 +1431,21 @@ function allPapers(){
 function tabs(){
   Array.prototype.forEach.call(document.getElementById("spec").options,function(o){var S=o.value==="legacy"?LEGACY:o.value==="older"?OLDER:SUBJECTS;o.disabled=!S[st.subject]});
   var el=document.getElementById("subjects");el.innerHTML="";
-  Object.keys(cur()).forEach(function(k){
+  var mineS=Array.isArray(saved.prefs.subjects)?saved.prefs.subjects:[];
+  Object.keys(cur()).filter(function(k){return !SET.onlyMine||!mineS.length||mineS.indexOf(k)>-1||k===st.subject}).forEach(function(k){
     var b=document.createElement("button");b.className="tab"+(k===st.subject?" on":"");b.textContent=k;
     b.onclick=function(){st.subject=k;st.unit=0;tabs();render();try{history.replaceState(null,"","#"+slug(k))}catch(e){}};el.appendChild(b);
   });
   var uc=document.getElementById("units");uc.innerHTML="";
-  [[0,"All units"]].concat(cur()[st.subject].map(function(u,i){return [i+1,u[2]||"Unit "+(i+1)]})).forEach(function(x){
+  var MU=myUnits(st.subject,st.spec);if(MU&&st.unit&&MU.indexOf(st.unit)<0)st.unit=0;
+  [[0,MU?"All my units":"All units"]].concat(cur()[st.subject].map(function(u,i){return [i+1,u[2]||"Unit "+(i+1)]}).filter(function(x){return !MU||MU.indexOf(x[0])>-1})).forEach(function(x){
     var b=document.createElement("button");b.className="chip"+(x[0]===st.unit?" on":"");b.textContent=x[1];
     b.onclick=function(){st.unit=x[0];tabs();render()};uc.appendChild(b);
   });
+  var ur=unitRules(st.subject,st.spec),old=document.getElementById("myunits");if(old)old.remove();
+  if(ur){var mu=document.createElement("div");mu.className="myunits";mu.id="myunits";var t=document.createElement("span");
+    t.textContent=MU?"Showing your "+MU.length+" units.":"Taking only "+ur.AL[0].length+" of these units?";var cb=document.createElement("button");cb.type="button";cb.textContent=MU?"Change":"Choose my units";
+    cb.onclick=function(){openSettings("setunitsec")};mu.appendChild(t);mu.appendChild(cb);uc.parentNode.insertBefore(mu,uc.nextSibling)}
   var c=document.getElementById("status");c.innerHTML="";
   STATUS.forEach(function(s){
     var b=document.createElement("button");b.className="chip"+(s[0]===st.status?" on":"");b.textContent=s[1];
@@ -1400,8 +1457,11 @@ function render(){
 }
 function renderList(){
   var list=document.getElementById("list");list.innerHTML="";PANELS={};TIP=tipHTML();
-  var q=st.q.trim().toLowerCase();
+  var q=st.q.trim().toLowerCase(),MU=myUnits(st.subject,st.spec),qs=serialOf(q);
   var items=allPapers().filter(function(p){
+    if(qs)return SERIALS[qs]===p.id;
+    if(MU&&MU.indexOf(p.unit)<0)return false;
+    if(SET.hideNoCopy&&st.subject!=="History"){var hv=false;try{hv=!!(paperUrl(p,"QP")||paperUrl(p,"MS"))}catch(e){hv=true}if(!hv)return false}
     if(st.unit&&p.unit!==st.unit)return false;
     if(st.session&&!NEW[st.subject]&&p.session!==st.session)return false;
     if(st.diff){var dr=difficultyOf(p);
@@ -1414,10 +1474,10 @@ function renderList(){
       return q.split(/\s+/).every(function(t){return hay.indexOf(t)>-1})}
     return true;
   });
-  var all=allPapers(),doneN=all.filter(function(p){return saved.done[p.id]}).length;
+  var all=allPapers().filter(function(p){return !MU||MU.indexOf(p.unit)>-1}),doneN=all.filter(function(p){return saved.done[p.id]}).length;
   var PT=(st.spec!=="older")?predictFor(st.subject,st.spec):null;
   document.getElementById("stat").textContent=items.length+" shown · "+doneN+" of "+all.length+" done in "+st.subject+(PT&&!PT.na&&!PT.locked?" · practice estimate "+PT.level+" "+PT.grade:"");
-  if(!items.length){list.innerHTML='<div class="empty">Nothing matches.</div>';return}
+  if(!items.length){list.innerHTML='<div class="empty">'+(/^p\d{4,6}[a-z]{0,2}$/i.test(q.replace(/\s+/g,""))?"No paper with that serial number is in this subject yet. Try the subject it belongs to, or search by unit and year.":"Nothing matches.")+'</div>';return}
   var years=[];items.forEach(function(p){if(years.indexOf(p.year)<0)years.push(p.year)});
   years.sort(function(a,b){return b-a}).forEach(function(y){
     var h=document.createElement("div");h.className="year";h.setAttribute("role","heading");h.setAttribute("aria-level","2");h.textContent=y;list.appendChild(h);
@@ -1788,6 +1848,19 @@ function showScore(id){try{var nv=document.getElementById("mnav");if(!nv||getCom
   var c=[].filter.call(document.querySelectorAll("#list .paper"),function(x){return x.getAttribute("data-pid")===id})[0];if(!c)return;
   var t=c.querySelector(".score")||c,dy=t.getBoundingClientRect().bottom-(nv.getBoundingClientRect().top-64);
   if(dy>0)window.scrollBy({top:dy,behavior:"smooth"})}catch(e){}}
+/* ===== settings kept on this device ===== */
+var SET=(function(){try{var o=JSON.parse(localStorage.getItem("pp-settings")||"{}");return o&&typeof o==="object"&&!Array.isArray(o)?o:{}}catch(e){return {}}})();
+function setSave(){try{localStorage.setItem("pp-settings",JSON.stringify(SET))}catch(e){}}
+function applyTheme(){var t=SET.theme==="dark"||SET.theme==="light"?SET.theme:null,r=document.documentElement;
+  if(t)r.setAttribute("data-theme",t);else r.removeAttribute("data-theme");
+  document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){var light=/light/.test(m.getAttribute("media")||"");m.setAttribute("content",t?(t==="dark"?"#1a120d":"#c8402a"):(light?"#c8402a":"#1a120d"))})}
+applyTheme();
+/* ===== the units each student is taking (Maths has more units than an A level needs) ===== */
+function unitRules(sub,spec){var Q=spec==="legacy"?QUAL_LEG:spec==="current"?QUAL:null,q=Q&&Q[sub];return q&&q.AL&&q.AL.length>1?q:null}
+function unitKey(sub,spec){return sub+(spec==="legacy"?".legacy":"")+".units"}
+function myUnits(sub,spec){if(!unitRules(sub,spec))return null;var v=saved.targets[unitKey(sub,spec)];if(!v)return null;
+  var a=String(v).split(",").map(Number).filter(function(n){return n>=1&&n<=20});return a.length?a:null}
+function setMyUnits(sub,spec,a){var k=unitKey(sub,spec);if(a&&a.length)saved.targets[k]=a.slice().sort(function(x,y){return x-y}).join(",");else delete saved.targets[k];persist()}
 function card(p){
   var d=document.createElement("div");d.className="paper"+(selId===p.id?" sel":"");
   d.tabIndex=0;d.setAttribute("data-pid",p.id);d.setAttribute("role","group");d.setAttribute("aria-label",p.label+" · "+p.code+", "+p.session+" "+p.year);if(selId===p.id)d.setAttribute("aria-current","true");d.title="Press Enter to set the exam timer for this paper";
@@ -1899,7 +1972,7 @@ function card(p){
   }
   return d;
 }
-document.getElementById("q").oninput=function(e){st.q=e.target.value;render()};
+document.getElementById("q").oninput=function(e){st.q=e.target.value;serialJump(st.q);render()};
 document.getElementById("spec").onchange=function(e){st.spec=e.target.value;if(!cur()[st.subject])st.subject=Object.keys(cur())[0];st.unit=0;tabs();render()};
 document.getElementById("session").onchange=function(e){st.session=e.target.value;render()};
 document.getElementById("diff").onchange=function(e){st.diff=e.target.value;render()};
@@ -2201,7 +2274,7 @@ window.addEventListener("beforeunload",function(e){
     var lbl=(aq("tlabel").getAttribute("data-paper")||"").trim();
     aq("tuptext").textContent="Pens down. "+(lbl?"Your time for "+lbl+" is over.":"Your time is over.");
     aq("tup").hidden=false;lockSync();setTimeout(function(){try{aq("tupok").focus()}catch(e){}},40);
-    ring();try{navigator.vibrate&&navigator.vibrate([400,150,400,150,800])}catch(e){}
+    if(SET.sound!==false)ring();try{if(SET.vibrate!==false&&navigator.vibrate)navigator.vibrate([400,150,400,150,800])}catch(e){}
     stopT=setTimeout(hush,7000);
     try{if(document.hidden&&window.Notification&&Notification.permission==="granted")new Notification("Time’s up!",{body:"Pens down.",icon:"/icon-192.png"})}catch(e){}
   };
@@ -2256,6 +2329,52 @@ function openGraph(p,from){
   var m=aq("grm");m._from=from||null;m.hidden=false;lockSync();setTimeout(function(){try{aq("grclose").focus()}catch(e){}},30);
 }
 aq("grclose").onclick=function(){var m=aq("grm");m.hidden=true;lockSync();try{m._from&&m._from.focus()}catch(e){}};
+/* ===== search by the serial number printed on the paper's cover (e.g. P66649A) ===== */
+var SERIALS={"P66649A":"WME01-2021-October"};
+function serialOf(q){var t=String(q||"").replace(/\s+/g,"").toUpperCase();if(!/^P\d{4,6}[A-Z]{0,2}$/.test(t))return null;
+  if(SERIALS[t])return t;var k=Object.keys(SERIALS).filter(function(x){return x.indexOf(t)===0});return k.length===1?k[0]:(k.length?null:t)}
+/* jump to the right subject when a serial number from another subject is typed */
+function serialJump(q){var t=serialOf(q);if(!t||!SERIALS[t])return;var id=SERIALS[t];
+  var specs=[["current",SUBJECTS],["legacy",LEGACY],["older",OLDER]];
+  for(var i=0;i<specs.length;i++){var S=specs[i][1];for(var sub in S){var os=st.subject,osp=st.spec;st.subject=sub;st.spec=specs[i][0];var hit=false;try{hit=allPapers().some(function(p){return p.id===id})}catch(e){}
+    if(hit){if(os!==sub||osp!==specs[i][0]){document.getElementById("spec").value=st.spec;st.unit=0;tabs();try{history.replaceState(null,"","#"+slug(sub))}catch(e){}}return}
+    st.subject=os;st.spec=osp}}}
+/* ===== settings window ===== */
+function renderSettings(){
+  var th=SET.theme==="dark"||SET.theme==="light"?SET.theme:"system";document.querySelectorAll('#setm input[name="theme"]').forEach(function(r){r.checked=r.value===th});
+  var mine=Array.isArray(saved.prefs.subjects)?saved.prefs.subjects:[],box=aq("setsubj");box.innerHTML="";
+  Object.keys(SUBJECTS).forEach(function(sub){var b=document.createElement("button");b.type="button";b.className="vc-chip";b.textContent=sub;b.setAttribute("aria-pressed",mine.indexOf(sub)>-1?"true":"false");
+    b.onclick=function(){var l=(Array.isArray(saved.prefs.subjects)?saved.prefs.subjects:[]).slice(),i=l.indexOf(sub);if(i>-1)l.splice(i,1);else l.push(sub);saved.prefs.subjects=l;persist();renderSettings();tabs()};box.appendChild(b)});
+  aq("setonly").checked=!!SET.onlyMine;aq("sethide").checked=!!SET.hideNoCopy;aq("setsound").checked=SET.sound!==false;aq("setvib").checked=SET.vibrate!==false;
+  var ub=aq("setunits");ub.innerHTML="";
+  [["Maths","current",SUBJECTS],["Maths","legacy",LEGACY]].forEach(function(z){var sub=z[0],spec=z[1],q=unitRules(sub,spec),L=z[2][sub];if(!q||!L)return;
+    var need=q.AL[0].length,MU=myUnits(sub,spec)||[],w=document.createElement("div");w.className="unitpick";
+    var h=document.createElement("b");h.textContent=sub+(spec==="legacy"?" (legacy spec, 2014 to 2018)":" (current spec)");w.appendChild(h);
+    var cs=document.createElement("div");cs.className="vc-chips";
+    L.forEach(function(u,i){var n=i+1,b=document.createElement("button");b.type="button";b.className="vc-chip";b.textContent=u[2]||("Unit "+n);b.title=u[1];b.setAttribute("aria-pressed",MU.indexOf(n)>-1?"true":"false");
+      b.onclick=function(){var a=(myUnits(sub,spec)||[]).slice(),j=a.indexOf(n);if(j>-1)a.splice(j,1);else a.push(n);setMyUnits(sub,spec,a);renderSettings();if(st.subject===sub){tabs();render()}};cs.appendChild(b)});
+    w.appendChild(cs);
+    var stt=document.createElement("p");stt.className="ustat";stt.setAttribute("role","status");
+    if(!MU.length)stt.textContent="None chosen, so every unit is shown. Pick the "+need+" you’re taking.";
+    else{var sorted=MU.slice().sort(function(a,b){return a-b}).join(","),okc=q.AL.some(function(c){return c.slice().sort(function(a,b){return a-b}).join(",")===sorted});
+      if(okc){stt.className+=" ok";stt.textContent="✓ "+MU.length+" units chosen: a valid A level combination."}
+      else if(MU.length<need){stt.textContent=MU.length+" of "+need+" chosen."}
+      else{stt.className+=" warn";stt.textContent=MU.length+" chosen. This isn’t one of Pearson’s A level combinations ("+q.req.replace(/^.*A level: /,"").replace(/\. .*$/,"")+"). Check with your school.";}}
+    w.appendChild(stt);
+    if(MU.length){var clr=document.createElement("button");clr.type="button";clr.className="btn";clr.textContent="Show all units again";clr.style.marginTop="6px";clr.onclick=function(){setMyUnits(sub,spec,null);renderSettings();if(st.subject===sub){tabs();render()}};w.appendChild(clr)}
+    ub.appendChild(w)});
+  aq("setunitsec").hidden=!ub.children.length;
+}
+function openSettings(focusId){var m=aq("setm");m._from=document.activeElement;renderSettings();m.hidden=false;lockSync();
+  setTimeout(function(){try{if(focusId){var el=aq(focusId);el.scrollIntoView({block:"start"});var f=el.querySelector("button,input");f&&f.focus()}else aq("setclose").focus()}catch(e){}},40)}
+function closeSettings(){var m=aq("setm");m.hidden=true;lockSync();try{m._from&&m._from.focus()}catch(e){}}
+aq("setbtn").onclick=function(){openSettings()};aq("setclose").onclick=closeSettings;
+document.querySelectorAll('#setm input[name="theme"]').forEach(function(r){r.onchange=function(){SET.theme=r.value==="system"?undefined:r.value;setSave();applyTheme()}});
+aq("setonly").onchange=function(){SET.onlyMine=this.checked||undefined;setSave();tabs()};
+aq("sethide").onchange=function(){SET.hideNoCopy=this.checked||undefined;setSave();render()};
+aq("setsound").onchange=function(){SET.sound=this.checked?undefined:false;setSave()};
+aq("setvib").onchange=function(){SET.vibrate=this.checked?undefined:false;setSave()};
+aq("setreset").onclick=function(){SET={};setSave();applyTheme();renderSettings();tabs();render()};
 function askSync(title,text,opts){
   return new Promise(function(res){
     aq("stitle").textContent=title;aq("stext").textContent=text;var box=aq("sopts");box.innerHTML="";
@@ -2613,8 +2732,8 @@ function progressFor(sub,spec){
   var os=st.subject,osp=st.spec;st.spec=spec;st.subject=sub;
   var o={total:0,listed:0,done:0,doneOff:0,att:0,sum:0,n:0,as:{t:0,d:0},a2:{t:0,d:0},asn:[],a2n:[],split:false,ids:{}};
   try{
-    var q=qualFor(),a2=(q&&!q.linear&&q.A2)?q.A2:null;
-    allPapers().forEach(function(p){
+    var q=qualFor(),a2=(q&&!q.linear&&q.A2)?q.A2:null,MU=myUnits(sub,spec);
+    allPapers().forEach(function(p){if(MU&&MU.indexOf(p.unit)<0)return;
       var dn=!!saved.done[p.id],av=false;try{av=!!(paperUrl(p,"QP")||paperUrl(p,"MS"))}catch(e){}
       o.listed++;if(av)o.total++;if(dn){if(av)o.done++;else o.doneOff++}
       if(saved.attempts[p.id])o.att+=saved.attempts[p.id].length;o.ids[p.id]={av:av,dn:dn&&av,att:saved.attempts[p.id]?saved.attempts[p.id].length:0};
@@ -2670,13 +2789,19 @@ function renderProgress(){
         pr.appendChild(gb);pr.appendChild(pt)}
       c.appendChild(pr)}
     if(tg){var tgl=document.createElement("div");tgl.className="pmeta tgt-grade";tgl.textContent=targetText(tg,P);c.appendChild(tgl)}
-    if(tp){var tb=document.createElement("div");tb.className="pmeta";var od=o.done+o.doneOff;tb.textContent="Target: "+od+" of "+tp+" papers"+(od>=tp?" ✓":"");c.appendChild(tb);c.insertAdjacentHTML("beforeend",bar(Math.min(od,tp),tp,"tgt"))}
+    if(tp==="all"){if(o.total&&o.done>=o.total){var ta=document.createElement("div");ta.className="pmeta";ta.textContent="Target reached: every available paper done ✓";c.appendChild(ta)}}
+    else if(tp){var tb=document.createElement("div");tb.className="pmeta";var od=o.done+o.doneOff;tb.textContent="Target: "+od+" of "+tp+" papers"+(od>=tp?" ✓":"");c.appendChild(tb);c.insertAdjacentHTML("beforeend",bar(Math.min(od,tp),tp,"tgt"))}
     var tr=document.createElement("div");tr.className="ptarget";
     var gl=document.createElement("label");gl.textContent="Target grade ";var gs=document.createElement("select");
     ["","A*","A","B","C","D","E"].forEach(function(g){var op=document.createElement("option");op.value=g;op.textContent=g||"none";if(g===(tg||""))op.selected=true;gs.appendChild(op)});
     gs.onchange=function(){if(gs.value)saved.targets[sub+".grade"]=gs.value;else delete saved.targets[sub+".grade"];persist();renderProgress()};gl.appendChild(gs);
-    var pl=document.createElement("label");pl.textContent="Papers to finish ";var pi=document.createElement("input");pi.type="number";pi.min="0";pi.max="999";pi.step="1";pi.value=tp!=null?tp:"";
-    pi.onchange=function(){var v=Math.round(Number(pi.value));if(pi.value===""||!isFinite(v)||v<=0){delete saved.targets[sub+".papers"]}else saved.targets[sub+".papers"]=Math.min(v,999);persist();renderProgress()};pl.appendChild(pi);
+    var pl=document.createElement("label");pl.className="ptgt";pl.textContent="Papers to finish ";var ps=document.createElement("select");
+    [["","none"],["all","All"],["n","A number"]].forEach(function(x){var op=document.createElement("option");op.value=x[0];op.textContent=x[1];ps.appendChild(op)});
+    ps.value=tp==="all"?"all":(typeof tp==="number"?"n":"");
+    var pi=document.createElement("input");pi.type="number";pi.min="1";pi.max="999";pi.step="1";pi.value=typeof tp==="number"?tp:"";pi.hidden=ps.value!=="n";pi.setAttribute("aria-label","Number of papers to finish in "+sub);
+    ps.setAttribute("aria-label","Papers to finish in "+sub);
+    ps.onchange=function(){if(ps.value==="all")saved.targets[sub+".papers"]="all";else if(ps.value===""){delete saved.targets[sub+".papers"]}else{pi.hidden=false;if(typeof saved.targets[sub+".papers"]!=="number"){delete saved.targets[sub+".papers"];persist();setTimeout(function(){pi.focus()},0);return}}persist();renderProgress()};
+    pi.onchange=function(){var v=Math.round(Number(pi.value));if(pi.value===""||!isFinite(v)||v<=0){delete saved.targets[sub+".papers"]}else saved.targets[sub+".papers"]=Math.min(v,999);persist();renderProgress()};pl.appendChild(ps);pl.appendChild(pi);
     tr.appendChild(gl);tr.appendChild(pl);c.appendChild(tr);
     box.appendChild(c);
   });
