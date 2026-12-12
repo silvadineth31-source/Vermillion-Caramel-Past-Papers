@@ -14,7 +14,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="VC Papers">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<script>try{var vcS=JSON.parse(localStorage.getItem("pp-settings")||"{}")||{},vcR=document.documentElement;if(vcS.theme!=="system")vcR.setAttribute("data-theme",vcS.theme==="dark"?"dark":"light");if(/^(ocean|forest|plum)$/.test(vcS.accent))vcR.setAttribute("data-accent",vcS.accent);if(vcS.compact)vcR.classList.add("compact");if(vcS.calm)vcR.classList.add("calm");if(vcS.noDiff)vcR.classList.add("nodiff")}catch(e){vcR&&vcR.setAttribute("data-theme","light")}</script>
+<script>try{var vcS=JSON.parse(localStorage.getItem("pp-settings")||"{}")||{},vcR=document.documentElement;if(vcS.theme!=="system")vcR.setAttribute("data-theme",vcS.theme==="dark"?"dark":"light");if(/^(ocean|forest|plum)$/.test(vcS.accent))vcR.setAttribute("data-accent",vcS.accent);if(vcS.noDiff)vcR.classList.add("nodiff")}catch(e){vcR&&vcR.setAttribute("data-theme","light")}</script>
 <meta name="theme-color" content="#c8402a" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1a120d" media="(prefers-color-scheme: dark)">
 <meta name="description" content="Edexcel IAL past papers and mark schemes in one place, with difficulty ratings, a UMS calculator, an exam timer and progress tracking.">
@@ -283,8 +283,6 @@ body.modal-open{overflow:hidden}
 :root[data-theme="dark"][data-accent="forest"]{--accent:#6cc58a;--accent-t:#0b1f12;--glow1:rgba(108,197,138,.16)}
 :root[data-theme="dark"][data-accent="plum"]{--accent:#d18ad7;--accent-t:#2a0f2c;--glow1:rgba(209,138,215,.16)}
 @media (prefers-color-scheme:dark){:root:not([data-theme])[data-accent="ocean"]{--accent:#6ea9ee;--accent-t:#0b1626}:root:not([data-theme])[data-accent="forest"]{--accent:#6cc58a;--accent-t:#0b1f12}:root:not([data-theme])[data-accent="plum"]{--accent:#d18ad7;--accent-t:#2a0f2c}}
-html.compact #list .paper{padding:8px 10px;margin-bottom:6px}html.compact #list .paper .name{font-size:12.5px}html.compact #list .acts .btn{padding:5px 9px;font-size:13px}html.compact #list .acts{gap:5px;margin-top:6px}html.compact #list{gap:6px}
-html.calm *,html.calm *::before,html.calm *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 html.nodiff #list .diff{display:none}
 .swatches{display:flex;gap:8px;flex-wrap:wrap}
 .swatches label{position:relative}.swatches input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
@@ -761,7 +759,7 @@ html{scroll-padding-top:calc(56px + env(safe-area-inset-top,0px))}
         <details><summary>Do I need an account?</summary><p>No. Everything works as a guest and your progress is saved in your browser. A free account (username or email and a password) keeps your progress on every device. No email is sent.</p></details>
         <details><summary>I forgot my password. What can I do?</summary><p>Tap <b>Sign in</b>, then <b>Forgot your password?</b>, and enter your username or email and the recovery code you saved when you made your account. You can make a new code any time from the account menu.</p></details>
         <details><summary>How do I delete my account?</summary><p>Sign in, open the account menu (the button with your username, at the top of the page or on the bottom bar on a phone) and choose <b>Delete account</b>. You'll be asked to type <b>delete</b> and then your password, so it can't happen by accident. Your account, progress, targets and recovery code are deleted for good. To keep a copy, export your progress first from <b>My progress</b>, then <b>Save or restore my data</b>.</p></details>
-         <details><summary>Is there a dark mode? Where are the settings?</summary><p>Yes. The site starts in <b>Light</b>. Open <b>Settings</b> (the gear button at the top of the page, or <b>Settings</b> in the bar at the bottom on a phone) and choose <b>Dark</b> or <b>Match my device</b>. In Settings you can also pick a highlight colour, use compact cards, turn off animations, choose your subjects, your Maths units and History options, sort papers oldest first, hide difficulty ratings, set the default timer length, get a 5-minute warning, and manage your account.</p></details>
+         <details><summary>Is there a dark mode? Where are the settings?</summary><p>Yes. The site starts in <b>Light</b>. Open <b>Settings</b> (the gear button at the top of the page, or <b>Settings</b> in the bar at the bottom on a phone) and choose <b>Dark</b> or <b>Match my device</b>. In Settings you can also pick a highlight colour, choose your subjects, your Maths units and History options, sort papers oldest first, hide difficulty ratings, set the default timer length, get a 5-minute warning, and manage your account.</p></details>
          <details><summary>Can I use it on my phone and my computer?</summary><p>Yes. Sign in with the same username or email on each device and your progress, scores and targets sync between them. As a guest, progress stays in the browser where you saved it.</p></details>
          <details><summary>What happens to my progress if I clear my browser?</summary><p>As a guest, clearing your browser's data or using private browsing removes your progress, so export a copy from <b>My progress</b>, then <b>Save or restore my data</b>. With an account, your progress is safe and comes back when you sign in again.</p></details>
          <details><summary>Is my data private?</summary><p>Accounts store only your username or email, your progress and settings. Passwords and recovery codes are stored scrambled and nobody can read them. There are no ads or tracking. Feedback is anonymous unless you add a name. You can export your progress or use the site without an account.</p></details>
@@ -952,15 +950,13 @@ html{scroll-padding-top:calc(56px + env(safe-area-inset-top,0px))}
         <label><input type="radio" name="accent" value="ocean"><span><i style="background:#1d5ea8"></i>Ocean</span></label>
         <label><input type="radio" name="accent" value="forest"><span><i style="background:#2b7a4b"></i>Forest</span></label>
         <label><input type="radio" name="accent" value="plum"><span><i style="background:#8a3a8f"></i>Plum</span></label>
-      </div>
-      <label class="tog"><input type="checkbox" id="setcompact"><span>Compact paper cards (fit more on screen)</span></label>
-      <label class="tog"><input type="checkbox" id="setcalm"><span>Turn off animations</span></label></section>
+      </div></section>
     <section class="setsec" aria-labelledby="sh-subj"><h3 id="sh-subj">My subjects</h3>
       <p class="setnote">My progress shows only these subjects.</p>
       <div class="vc-chips" id="setsubj"></div>
       <label class="tog"><input type="checkbox" id="setonly"><span>Show only my subjects on the papers page</span></label></section>
     <section class="setsec" id="setunitsec" aria-labelledby="sh-units"><h3 id="sh-units">My units and options</h3>
-      <p class="setnote">Pick the units or options you&rsquo;re taking. Only those papers are listed and counted in My progress.</p>
+      <p class="setnote">For each subject you&rsquo;ve chosen, pick the units (and History options) you&rsquo;re taking. Only those papers are listed and counted in My progress.</p>
       <div id="setunits"></div></section>
     <section class="setsec" aria-labelledby="sh-papers"><h3 id="sh-papers">Papers page</h3>
       <div class="seg" role="radiogroup" aria-label="Order of papers">
@@ -1489,8 +1485,9 @@ function tabs(){
     b.onclick=function(){st.unit=x[0];tabs();render()};uc.appendChild(b);
   });
   var ur=unitRules(st.subject,st.spec),old=document.getElementById("myunits");if(old)old.remove();
+  if(ur&&ur.free&&!MU&&(!Array.isArray(saved.prefs.subjects)||saved.prefs.subjects.indexOf(st.subject)<0))ur=null;
   if(ur){var mu=document.createElement("div");mu.className="myunits";mu.id="myunits";var t=document.createElement("span");
-    t.textContent=MU?"Showing your "+MU.length+" units.":"Taking only "+ur.AL[0].length+" of these units?";var cb=document.createElement("button");cb.type="button";cb.textContent=MU?"Change":"Choose my units";
+    t.textContent=MU?"Showing your "+MU.length+" unit"+(MU.length>1?"s":"")+".":(ur.free?"Not taking every unit?":"Taking only "+ur.AL[0].length+" of these units?");var cb=document.createElement("button");cb.type="button";cb.textContent=MU?"Change":"Choose my units";
     cb.onclick=function(){openSettings("setunitsec")};mu.appendChild(t);mu.appendChild(cb);uc.parentNode.insertBefore(mu,uc.nextSibling)}
   var c=document.getElementById("status");c.innerHTML="";
   STATUS.forEach(function(s){
@@ -1901,11 +1898,11 @@ function setSave(){try{localStorage.setItem("pp-settings",JSON.stringify(SET))}c
 function applyTheme(){var t=SET.theme==="system"?null:(SET.theme==="dark"?"dark":"light"),r=document.documentElement;
   if(t)r.setAttribute("data-theme",t);else r.removeAttribute("data-theme");
   if(/^(ocean|forest|plum)$/.test(SET.accent||""))r.setAttribute("data-accent",SET.accent);else r.removeAttribute("data-accent");
-  r.classList.toggle("compact",!!SET.compact);r.classList.toggle("calm",!!SET.calm);r.classList.toggle("nodiff",!!SET.noDiff);
+  r.classList.remove("compact","calm");r.classList.toggle("nodiff",!!SET.noDiff);
   document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){var light=/light/.test(m.getAttribute("media")||"");m.setAttribute("content",t?(t==="dark"?"#1a120d":"#c8402a"):(light?"#c8402a":"#1a120d"))})}
 applyTheme();
 /* ===== the units each student is taking (Maths has more units than an A level needs) ===== */
-function unitRules(sub,spec){var Q=spec==="legacy"?QUAL_LEG:spec==="current"?QUAL:null,q=Q&&Q[sub];return q&&q.AL&&q.AL.length>1?q:null}
+function unitRules(sub,spec){var Q=spec==="legacy"?QUAL_LEG:spec==="current"?QUAL:null,L=spec==="legacy"?LEGACY:spec==="current"?SUBJECTS:null,q=Q&&Q[sub];if(!L||!L[sub]||L[sub].length<2)return null;return q&&q.AL&&q.AL.length>1?q:{free:true}}
 function unitKey(sub,spec){return sub+(spec==="legacy"?".legacy":"")+".units"}
 function myUnits(sub,spec){if(!unitRules(sub,spec))return null;var v=saved.targets[unitKey(sub,spec)];if(!v)return null;
   var a=String(v).split(",").map(Number).filter(function(n){return n>=1&&n<=20});return a.length?a:null}
@@ -2401,22 +2398,26 @@ function renderSettings(){
   var th=SET.theme==="dark"||SET.theme==="system"?SET.theme:"light";document.querySelectorAll('#setm input[name="theme"]').forEach(function(r){r.checked=r.value===th});
   document.querySelectorAll('#setm input[name="accent"]').forEach(function(r){r.checked=r.value===(SET.accent||"")});
   document.querySelectorAll('#setm input[name="order"]').forEach(function(r){r.checked=r.value===(SET.oldFirst?"old":"")});
-  aq("setcompact").checked=!!SET.compact;aq("setcalm").checked=!!SET.calm;aq("setlast").checked=!!SET.openLast;aq("setdiff").checked=!SET.noDiff;
+  aq("setlast").checked=!!SET.openLast;aq("setdiff").checked=!SET.noDiff;
   aq("setwarn").checked=!!SET.warn5;aq("setwake").checked=SET.wake!==false;aq("setmins").value=SET.mins||90;setAcctRender();
   var mine=Array.isArray(saved.prefs.subjects)?saved.prefs.subjects:[],box=aq("setsubj");box.innerHTML="";
   Object.keys(SUBJECTS).forEach(function(sub){var b=document.createElement("button");b.type="button";b.className="vc-chip";b.textContent=sub;b.setAttribute("aria-pressed",mine.indexOf(sub)>-1?"true":"false");
     b.onclick=function(){var l=(Array.isArray(saved.prefs.subjects)?saved.prefs.subjects:[]).slice(),i=l.indexOf(sub);if(i>-1)l.splice(i,1);else l.push(sub);saved.prefs.subjects=l;persist();renderSettings();tabs()};box.appendChild(b)});
   aq("setonly").checked=!!SET.onlyMine;aq("sethide").checked=!!SET.hideNoCopy;aq("setsound").checked=SET.sound!==false;aq("setvib").checked=SET.vibrate!==false;
   var ub=aq("setunits");ub.innerHTML="";
-  [["Maths","current",SUBJECTS],["Maths","legacy",LEGACY]].forEach(function(z){var sub=z[0],spec=z[1],q=unitRules(sub,spec),L=z[2][sub];if(!q||!L)return;
-    var need=q.AL[0].length,MU=myUnits(sub,spec)||[],w=document.createElement("div");w.className="unitpick";
-    var h=document.createElement("b");h.textContent=sub+(spec==="legacy"?" (legacy spec, 2014 to 2018)":" (current spec)");w.appendChild(h);
+  var chosen=Array.isArray(saved.prefs.subjects)?saved.prefs.subjects:[],pl=[];
+  Object.keys(SUBJECTS).forEach(function(sub){if(chosen.indexOf(sub)<0&&!myUnits(sub,"current")&&!myUnits(sub,"legacy"))return;pl.push([sub,"current",SUBJECTS]);if(LEGACY[sub])pl.push([sub,"legacy",LEGACY])});
+  if(!pl.length){var hn0=document.createElement("p");hn0.className="ustat";hn0.textContent="Choose your subjects under My subjects first. Then you can pick the units you\u2019re taking for each one here.";ub.appendChild(hn0)}
+  pl.forEach(function(z){var sub=z[0],spec=z[1],q=unitRules(sub,spec),L=z[2][sub];if(!q||!L)return;
+    var need=q.free?0:q.AL[0].length,MU=myUnits(sub,spec)||[],w=document.createElement("div");w.className="unitpick";
+    var h=document.createElement("b");h.textContent=sub+(LEGACY[sub]?(spec==="legacy"?" (legacy spec, 2014 to 2018)":" (current spec)"):"");w.appendChild(h);
     var cs=document.createElement("div");cs.className="vc-chips";
     L.forEach(function(u,i){var n=i+1,b=document.createElement("button");b.type="button";b.className="vc-chip";b.textContent=u[2]||("Unit "+n);b.title=u[1];b.setAttribute("aria-pressed",MU.indexOf(n)>-1?"true":"false");
       b.onclick=function(){var a=(myUnits(sub,spec)||[]).slice(),j=a.indexOf(n);if(j>-1)a.splice(j,1);else a.push(n);setMyUnits(sub,spec,a);renderSettings();if(st.subject===sub){tabs();render()}};cs.appendChild(b)});
     w.appendChild(cs);
     var stt=document.createElement("p");stt.className="ustat";stt.setAttribute("role","status");
-    if(!MU.length)stt.textContent="None chosen, so every unit is shown. Pick the "+need+" you’re taking.";
+    if(!MU.length)stt.textContent="None chosen, so every unit is shown. "+(need?"Pick the "+need+" you’re taking.":"Tap the units you’re taking.");
+    else if(q.free){stt.className+=" ok";stt.textContent="✓ "+MU.length+" unit"+(MU.length>1?"s":"")+" chosen. Only these are listed and counted in My progress."}
     else{var sorted=MU.slice().sort(function(a,b){return a-b}).join(","),okc=q.AL.some(function(c){return c.slice().sort(function(a,b){return a-b}).join(",")===sorted});
       if(okc){stt.className+=" ok";stt.textContent="✓ "+MU.length+" units chosen: a valid A level combination."}
       else if(MU.length<need){stt.textContent=MU.length+" of "+need+" chosen."}
@@ -2425,13 +2426,13 @@ function renderSettings(){
     if(MU.length){var clr=document.createElement("button");clr.type="button";clr.className="btn";clr.textContent="Show all units again";clr.style.marginTop="6px";clr.onclick=function(){setMyUnits(sub,spec,null);renderSettings();if(st.subject===sub){tabs();render()}};w.appendChild(clr)}
     ub.appendChild(w)});
   /* History: one option per unit */
-  if(SUBJECTS.History){var hw=document.createElement("div");hw.className="unitpick";var hh=document.createElement("b");hh.textContent="History options";hw.appendChild(hh);
+  if(SUBJECTS.History&&(chosen.indexOf("History")>-1||hisOpts().some(function(x){return x}))){var hw=document.createElement("div");hw.className="unitpick";var hh=document.createElement("b");hh.textContent="History options";hw.appendChild(hh);
     var hp=document.createElement("div");hp.className="hispick";var ho=hisOpts();
     SUBJECTS.History.forEach(function(u,i){var lb=document.createElement("span");lb.textContent="Unit "+(i+1);lb.id="hisl"+i;var sel=document.createElement("select");sel.setAttribute("aria-labelledby","hisl"+i);
       [["","All options"],["A","Option A"],["B","Option B"],["C","Option C"],["D","Option D"]].forEach(function(x){var op=document.createElement("option");op.value=x[0];op.textContent=x[1];sel.appendChild(op)});
       sel.value=ho[i]||"";sel.onchange=function(){var a=hisOpts();a[i]=sel.value;setHisOpts(a);if(st.subject==="History")render()};hp.appendChild(lb);hp.appendChild(sel)});
     hw.appendChild(hp);var hn=document.createElement("p");hn.className="ustat";hn.textContent="Each History unit has options A to D (1A to 1D on the newer papers). Choose yours and only that option’s papers are shown.";hw.appendChild(hn);ub.appendChild(hw)}
-  aq("setunitsec").hidden=!ub.children.length;
+  aq("setunitsec").hidden=false;
 }
 function openSettings(focusId){var m=aq("setm");m._from=document.activeElement;renderSettings();m.hidden=false;lockSync();
   setTimeout(function(){try{if(focusId){var el=aq(focusId);el.scrollIntoView({block:"start"});var f=el.querySelector("button,input");f&&f.focus()}else aq("setclose").focus()}catch(e){}},40)}
@@ -2445,8 +2446,6 @@ aq("setvib").onchange=function(){SET.vibrate=this.checked?undefined:false;setSav
 aq("setreset").onclick=function(){SET={};setSave();applyTheme();renderSettings();tabs();render();applyTimerDefault()};
 document.querySelectorAll('#setm input[name="accent"]').forEach(function(r){r.onchange=function(){SET.accent=r.value||undefined;setSave();applyTheme()}});
 document.querySelectorAll('#setm input[name="order"]').forEach(function(r){r.onchange=function(){SET.oldFirst=r.value==="old"||undefined;setSave();render()}});
-aq("setcompact").onchange=function(){SET.compact=this.checked||undefined;setSave();applyTheme()};
-aq("setcalm").onchange=function(){SET.calm=this.checked||undefined;setSave();applyTheme()};
 aq("setdiff").onchange=function(){SET.noDiff=this.checked?undefined:true;setSave();applyTheme()};
 aq("setlast").onchange=function(){SET.openLast=this.checked||undefined;setSave()};
 aq("setwarn").onchange=function(){SET.warn5=this.checked||undefined;setSave()};
