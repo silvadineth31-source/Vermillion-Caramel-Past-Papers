@@ -299,6 +299,39 @@ html.nodiff #list .diff{display:none}
 .hispick{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;align-items:center;margin:4px 0 10px}
 .hispick span{font-size:14px;font-weight:600}.hispick select{padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text);font:14px var(--sans);max-width:220px}
 :root{color-scheme:light dark}
+.btn.mdone{position:relative;overflow:visible;display:inline-flex;align-items:center;gap:6px}
+.btn.mdone.on{background:var(--ok);border-color:var(--ok);color:#fff;font-weight:700}
+.btn.mdone.on:hover:not([disabled]){color:#fff;border-color:var(--ok);filter:brightness(1.06)}
+:root[data-theme="dark"] .btn.mdone.on:hover:not([disabled]){color:#0b1f12}@media (prefers-color-scheme:dark){:root:not([data-theme]) .btn.mdone.on:hover:not([disabled]){color:#0b1f12}}
+:root[data-theme="dark"] .btn.mdone.on{color:#0b1f12}
+@media (prefers-color-scheme:dark){:root:not([data-theme]) .btn.mdone.on{color:#0b1f12}}
+.btn.mdone:not(.on):active{transform:scale(.92)}
+.mdck{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.btn.mdone.turned{animation:mdPress .55s cubic-bezier(.3,1.6,.5,1)}
+.btn.mdone.turned .mdck path{stroke-dasharray:24;stroke-dashoffset:24;animation:mdDraw .35s .15s ease-out forwards}
+.btn.mdone.turned::after{content:"";position:absolute;inset:-2px;border-radius:inherit;box-shadow:0 0 0 0 var(--ok);animation:mdRing .7s .05s ease-out;pointer-events:none}
+@keyframes mdPress{0%{transform:scale(.86)}55%{transform:scale(1.08)}100%{transform:scale(1)}}
+@keyframes mdDraw{to{stroke-dashoffset:0}}
+@keyframes mdRing{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--ok) 55%,transparent)}100%{box-shadow:0 0 0 14px transparent}}
+.mdburst{position:absolute;left:50%;top:50%;width:0;height:0;pointer-events:none}
+.mdburst i{position:absolute;left:-3px;top:-3px;width:6px;height:6px;border-radius:50%;background:var(--ok);animation:mdFly .65s ease-out both}
+.mdburst i.c2{background:var(--accent);width:5px;height:5px}.mdburst i.c3{background:var(--caramel);border-radius:1px}
+@keyframes mdFly{0%{transform:translate(0,0) scale(.4);opacity:1}100%{transform:translate(var(--x),var(--y)) scale(1);opacity:0}}
+@media (prefers-reduced-motion:reduce){.btn.mdone.turned,.btn.mdone.turned::after,.btn.mdone.turned .mdck path{animation:none!important;stroke-dashoffset:0}}
+.weak{margin:10px 0 4px;border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:0 12px}
+.weak>summary{cursor:pointer;padding:10px 0;font-weight:700;font-size:14px;list-style-position:inside}
+.weak[open]>summary{border-bottom:1px solid var(--line);margin-bottom:8px}
+.wnote{font-size:12.5px;color:var(--muted);margin:0 0 8px;line-height:1.45}
+.wlist{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:10px}
+.wlist li{padding:8px 0 0}.wlist li+li{border-top:1px dashed var(--line)}
+.wtop{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px}
+.wval{font-size:13px;color:var(--muted)}.wb .wval{color:var(--accent);font-weight:600}.wg .wval{color:var(--ok);font-weight:600}
+.wbar{position:relative;height:7px;border-radius:99px;background:var(--line);margin:6px 0 2px}
+.wbar i{display:block;height:100%;border-radius:99px;background:var(--ok);transition:width .6s cubic-bezier(.2,.7,.3,1)}.wb .wbar i{background:var(--accent)}
+.wbar s{position:absolute;top:-3px;width:2px;height:13px;background:var(--text);border-radius:1px;transform:translateX(-1px)}
+.wadv{font-size:13px;line-height:1.5;margin:6px 0 6px}
+.btn.wgo{font-size:13px;padding:6px 12px;min-height:36px}
+
 @keyframes vcUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @keyframes vcFade{from{opacity:0}to{opacity:1}}
 @keyframes vcPop{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
@@ -1906,6 +1939,15 @@ function hisBlock(p){
   return w;
 }
 /* phones: after Mark done, bring the new marks box out from behind the bottom bar */
+function vcTurnIn(b){
+  b.classList.add("turned");setTimeout(function(){b.classList.remove("turned")},1400);
+  try{if(SET.vibrate!==false&&navigator.vibrate)navigator.vibrate(18)}catch(e){}
+  try{if(SET.sound!==false){var AC=window.AudioContext||window.webkitAudioContext;if(AC){var c=window.vcDoneCtx||(window.vcDoneCtx=new AC());if(c.state==="suspended")c.resume();var t=c.currentTime+.01;
+    [[784,0],[1175,.09]].forEach(function(n){var o=c.createOscillator(),g=c.createGain();o.type="sine";o.frequency.value=n[0];g.gain.setValueAtTime(0,t+n[1]);g.gain.linearRampToValueAtTime(.07,t+n[1]+.015);g.gain.exponentialRampToValueAtTime(.0001,t+n[1]+.35);o.connect(g);g.connect(c.destination);o.start(t+n[1]);o.stop(t+n[1]+.4)})}}}catch(e){}
+  if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  var burst=document.createElement("span");burst.className="mdburst";burst.setAttribute("aria-hidden","true");
+  for(var i=0;i<10;i++){var d=document.createElement("i"),a=i/10*Math.PI*2+(i%2?.2:0),r=26+(i%3)*8;d.style.setProperty("--x",Math.round(Math.cos(a)*r)+"px");d.style.setProperty("--y",Math.round(Math.sin(a)*r*.75)+"px");d.style.animationDelay=(i%3)*.02+"s";if(i%3===1)d.className="c2";if(i%3===2)d.className="c3";burst.appendChild(d)}
+  b.appendChild(burst);setTimeout(function(){burst.remove()},900)}
 function showScore(id){try{var nv=document.getElementById("mnav");if(!nv||getComputedStyle(nv).display==="none")return;
   var c=[].filter.call(document.querySelectorAll("#list .paper"),function(x){return x.getAttribute("data-pid")===id})[0];if(!c)return;
   var t=c.querySelector(".score")||c,dy=t.getBoundingClientRect().bottom-(nv.getBoundingClientRect().top-64);
@@ -1951,7 +1993,9 @@ function card(p){
   var a=document.createElement("div");a.className="acts";
   if(st.subject!=="History"){a.appendChild(link(p,"QP","Question paper"));a.appendChild(link(p,"MS","Mark scheme"))}
   var dn=document.createElement("button");dn.className="btn"+(saved.done[p.id]?" on":"");dn.textContent=saved.done[p.id]?"✓ Done":"Mark done";if(!saved.done[p.id])dn.title="Mark done to log your marks";
-  dn.onclick=function(){saved.done[p.id]=!saved.done[p.id];if(!saved.done[p.id])delete saved.done[p.id];persist();render();if(saved.done[p.id])showScore(p.id)};
+  dn.classList.add("mdone");if(saved.done[p.id])dn.innerHTML='<svg class="mdck" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Done';
+  dn.onclick=function(){saved.done[p.id]=!saved.done[p.id];var on=!!saved.done[p.id];if(!on)delete saved.done[p.id];persist();render();
+    if(on){var nb=document.querySelector('.paper[data-pid="'+p.id+'"] .mdone');if(nb)vcTurnIn(nb);showScore(p.id)}};
   a.appendChild(dn);d.appendChild(a);
   if(st.subject==="History")d.appendChild(hisBlock(p));
   var mn=missingNote(p);if(mn){var nl=document.createElement("div");nl.className="nolink";nl.textContent=mn;d.appendChild(nl)}
@@ -2855,6 +2899,77 @@ function progressFor(sub,spec){
   }finally{st.subject=os;st.spec=osp}
   return o;
 }
+
+/* ===== weak units: per-unit average from your most recent marked papers, compared with your target ===== */
+function weakFor(sub,spec,tg){
+  if(spec==="older"||NEW[sub])return null;
+  var os=st.subject,osp=st.spec,per={},labels={},q=null,MU=null,order=[];
+  try{st.subject=sub;st.spec=spec;if(!cur()[sub])return null;q=qualFor();MU=myUnits(sub,spec);
+    cur()[sub].forEach(function(u,i){var n=i+1;if(MU&&MU.indexOf(n)<0)return;labels[n]=u[2]||("Unit "+n);order.push(n)});
+    allPapers().forEach(function(p){if(!labels[p.unit])return;if(!saved.done[p.id]||saved.score[p.id]==null)return;var mk=marksFor(p);if(!mk)return;
+      var raw=saved.score[p.id],b=bnd(p),u=b?umsFor(p,raw):null,ts=0;(saved.attempts[p.id]||[]).forEach(function(x){if(x.ts>ts)ts=x.ts});
+      (per[p.unit]=per[p.unit]||[]).push({pct:u!=null?u/b[1]*100:raw/mk*100,ums:u!=null,raw:raw,mk:mk,b:b,ts:ts,p:p})});
+  }finally{st.subject=os;st.spec=osp}
+  var rows=[],marked=0;
+  order.forEach(function(n){var L=(per[n]||[]).sort(function(a,b){return b.ts-a.ts}),R3=L.slice(0,PER_UNIT);marked+=L.length;
+    var r={unit:n,name:labels[n],n:L.length,avg:null,trend:null,thr:null,latest:R3[0]||null,ums:R3.length&&R3.every(function(x){return x.ums})};
+    if(R3.length){r.avg=R3.reduce(function(t,x){return t+x.pct},0)/R3.length;if(R3.length>1)r.trend=R3[0].pct-R3[R3.length-1].pct}
+    if(tg){var star=q&&q.star&&q.star.indexOf(n)>-1;r.thr=tg==="A*"?(star?90:80):GF[tg]*100}
+    rows.push(r)});
+  if(!marked)return {none:true};
+  var done=rows.filter(function(r){return r.avg!=null}),mean=done.reduce(function(t,r){return t+r.avg},0)/done.length;
+  rows.forEach(function(r){if(r.avg==null){r.weak=true;r.gap=null;return}
+    if(r.thr!=null){r.gap=r.thr-r.avg;r.weak=r.gap>0}else{r.gap=null;r.weak=done.length>1&&(r.avg<mean-8||r.avg<50)}});
+  rows.sort(function(a,b){var ka=a.avg==null?1e9:(a.gap!=null?-a.gap:a.avg),kb=b.avg==null?1e9:(b.gap!=null?-b.gap:b.avg);return a.avg==null&&b.avg==null?a.unit-b.unit:(a.gap!=null&&b.gap!=null?b.gap-a.gap:ka-kb)});
+  return {rows:rows,tg:tg,mean:mean,spec:spec};
+}
+function rawFor(b,thr){if(!b)return null;var bs=b.slice(2),pc=bs.length===6?[90,80,70,60,50,40]:[80,70,60,50,40];var i=pc.indexOf(Math.round(thr));if(i<0&&thr>=90&&bs.length!==6)return null;return i<0?null:bs[i]}
+function weakAdvice(r,tg){
+  if(r.avg==null)return "No marked papers yet. Do one timed and log your marks, so this can tell how you’re doing.";
+  var t=[];
+  if(r.gap!=null){
+    var lt=r.latest,need=lt&&lt.ums?rawFor(lt.b,r.thr):null;
+    if(need!=null&&lt.raw<need)t.push("On your latest paper ("+lt.p.session+" "+lt.p.year+") you got "+lt.raw+"/"+lt.mk+"; "+(tg==="A*"&&r.thr===90?"90% UMS":"a grade "+(tg==="A*"?"A":tg))+" needs about "+need+" raw marks on this unit’s boundaries, so "+(need-lt.raw)+" more.");
+    if(r.gap>15)t.push("This is a big gap. Go back over the unit’s topics first: redo every question you lost marks on using the mark scheme and examiner report, then sit another paper timed.");
+    else if(r.gap>5)t.push("Do two more timed papers for this unit and check each lost mark against the mark scheme. Keep a list of the question types you drop marks on.");
+    else t.push("You’re close. One or two more timed papers, with careful checking of method marks, should get you there.");
+  }else{
+    if(r.weak)t.push("This is one of your lower units. Redo the questions you lost marks on with the mark scheme, then try another paper timed.");
+    else t.push("Keep practising this unit to stay sharp.");
+  }
+  if(r.trend!=null&&r.trend<=-5)t.push("Your marks here have dropped across your recent papers, so look at what changed.");
+  else if(r.trend!=null&&r.trend>=5)t.push("Your marks here are improving.");
+  if(r.n===1)t.push("This is from just one paper, so treat it as a rough guide.");
+  return t.join(" ");
+}
+function weakBlock(sub,spec,tg){
+  var W=weakFor(sub,spec,tg);if(!W)return null;
+  var box=document.createElement("details");box.className="weak";var weakN=W.none?0:W.rows.filter(function(r){return r.weak&&r.avg!=null}).length;
+  if(!W.none&&weakN)box.open=true;
+  var sm=document.createElement("summary");sm.textContent=W.none?"Weak units":(weakN?"Weak units ("+weakN+")":"Weak units: none found");box.appendChild(sm);
+  if(W.none){var p0=document.createElement("p");p0.className="wnote";p0.textContent="Mark some papers done and enter your marks. Then this shows which units are holding you back"+(tg?" from a "+tg:"")+" and what to do about it.";box.appendChild(p0);return box}
+  var intro=document.createElement("p");intro.className="wnote";
+  intro.textContent=tg?"Each unit’s average from your "+PER_UNIT+" most recent marked papers, compared with what grade "+tg+" needs ("+(tg==="A*"?"80% UMS, and 90% on "+(qualStar(sub,spec)||"the A2 units"):GF[tg]*100+"% UMS")+"). A practice estimate, not an official result."
+    :"Each unit’s average from your "+PER_UNIT+" most recent marked papers. Set a target grade below to see exactly how far each unit is from it. A practice estimate, not an official result.";
+  box.appendChild(intro);
+  var ul=document.createElement("ul");ul.className="wlist",none=W.rows.filter(function(r){return r.avg==null});
+  W.rows.filter(function(r){return r.avg!=null}).forEach(function(r){var li=document.createElement("li");li.className=r.avg==null?"wn":r.weak?"wb":"wg";
+    var top=document.createElement("div");top.className="wtop";var nm=document.createElement("b");nm.textContent=r.name;top.appendChild(nm);
+    var val=document.createElement("span");val.className="wval";
+    val.textContent=r.avg==null?"not practised":(Math.round(r.avg)+"%"+(r.ums?" UMS":" marks")+(r.gap!=null?(r.gap>0?" · needs +"+Math.ceil(r.gap)+"%":" · on target ✓"):"")+" · "+r.n+" paper"+(r.n>1?"s":""));
+    top.appendChild(val);li.appendChild(top);
+    if(r.avg!=null){var bw=Math.max(2,Math.min(100,Math.round(r.avg)));li.insertAdjacentHTML("beforeend",'<div class="wbar"><i style="width:'+bw+'%"></i>'+(r.thr!=null?'<s style="left:'+Math.min(100,r.thr)+'%" aria-hidden="true"></s>':'')+'</div>')}
+    if(r.weak||r.avg==null){var ad=document.createElement("p");ad.className="wadv";ad.textContent=weakAdvice(r,tg);li.appendChild(ad);
+      var go=document.createElement("button");go.type="button";go.className="btn wgo";go.textContent="Practise "+r.name;
+      go.onclick=function(){closeProgress();try{history.replaceState(null,"","#"+slug(sub))}catch(e){}route();if(spec!=="current"){st.spec=spec;document.getElementById("spec").value=spec}st.unit=r.unit;st.status="all";tabs();render();
+        var l=document.getElementById("list");if(l)l.scrollIntoView({behavior:(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)?"auto":"smooth",block:"start"})};
+      li.appendChild(go)}
+    ul.appendChild(li)});
+  box.appendChild(ul);
+  if(none.length){var np=document.createElement("p");np.className="wnote";np.textContent="Not practised yet: "+none.map(function(r){return r.name}).join(", ")+". Mark a paper for "+(none.length>1?"each":"it")+" to see how "+(none.length>1?"they compare":"it compares")+"."+(unitRules(sub,spec)&&!myUnits(sub,spec)?" Not taking all of these? Choose your units in Settings and the others will be left out.":"");box.appendChild(np)}
+  return box;
+}
+function qualStar(sub,spec){var q=(spec==="legacy"&&QUAL_LEG[sub])||QUAL[sub];return q&&q.star?q.starName:null}
 function bar(d,t,cls){var w=t?Math.round(d/t*100):0;return '<div class="pbar '+(cls||"")+'"><i style="width:'+w+'%"></i></div>'}
 var GR=["U","E","D","C","B","A","A*"],GF={A:.8,B:.7,C:.6,D:.5,E:.4};
 function targetText(tg,P){
@@ -2901,6 +3016,7 @@ function renderProgress(){
         pr.appendChild(gb);pr.appendChild(pt)}
       c.appendChild(pr)}
     if(tg){var tgl=document.createElement("div");tgl.className="pmeta tgt-grade";tgl.textContent=targetText(tg,P);c.appendChild(tgl)}
+    try{var wb=weakBlock(sub,spec,tg);if(wb)c.appendChild(wb)}catch(e){}
     if(tp==="all"){if(o.total&&o.done>=o.total){var ta=document.createElement("div");ta.className="pmeta";ta.textContent="Target reached: every available paper done ✓";c.appendChild(ta)}}
     else if(tp){var tb=document.createElement("div");tb.className="pmeta";var od=o.done+o.doneOff;tb.textContent="Target: "+od+" of "+tp+" papers"+(od>=tp?" ✓":"");c.appendChild(tb);c.insertAdjacentHTML("beforeend",bar(Math.min(od,tp),tp,"tgt"))}
     var tr=document.createElement("div");tr.className="ptarget";
