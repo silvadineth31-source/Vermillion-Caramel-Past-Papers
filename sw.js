@@ -1,7 +1,7 @@
 /* Vermillion Caramel Past Papers: lets the site open without internet after a first visit.
    Always tries the network first, so updates show straight away. Only this site's own files are kept;
    papers and sign-in always come from the internet. */
-var CACHE = "vc-pages-v14";
+var CACHE = "vc-pages-v15";
 var CORE = ["/", "/manifest.webmanifest", "/icon-192.png", "/favicon.ico", "/favicon-32x32.png",
   "/fraunces-600-700.woff2", "/inter-400-600.woff2"];
 var NAV_TIMEOUT = 6000; /* on a very slow connection, show the saved copy after 6 s instead of waiting */
