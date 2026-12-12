@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Vermillion Caramel Past Papers: Edexcel IAL papers and mark schemes</title>
+<title>Vermillion Caramel: Edexcel IAL past paper and student performance tracker</title>
 <meta name="claude:search" content="A past papers site for Edexcel International A Level students. Browse papers by subject and unit, track marks, convert raw marks to UMS and grades, see practice-based grade estimates, and optionally sign in to sync progress. Works on phones with a bottom tab bar and on tablets. Warm cream and red design; also known as a past paper tracker.">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
@@ -17,12 +17,12 @@
 <script>try{var vcS=JSON.parse(localStorage.getItem("pp-settings")||"{}")||{},vcR=document.documentElement;if(vcS.theme!=="system")vcR.setAttribute("data-theme",vcS.theme==="dark"?"dark":"light");if(/^(ocean|forest|plum)$/.test(vcS.accent))vcR.setAttribute("data-accent",vcS.accent);if(vcS.noDiff)vcR.classList.add("nodiff")}catch(e){vcR&&vcR.setAttribute("data-theme","light")}</script>
 <meta name="theme-color" content="#c8402a" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1a120d" media="(prefers-color-scheme: dark)">
-<meta name="description" content="Edexcel IAL past papers and mark schemes in one place, with difficulty ratings, a UMS calculator, an exam timer and progress tracking.">
+<meta name="description" content="Free Edexcel IAL past papers and mark schemes, plus a student performance tracker: log your marks and see your UMS, series grades, weak units and what to practise next.">
 <link rel="canonical" href="https://vermillion-caramel-past-papers.netlify.app/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Vermillion Caramel Past Papers">
 <meta property="og:title" content="Vermillion Caramel Past Papers">
-<meta property="og:description" content="Free Edexcel IAL past papers and mark schemes for 14 subjects, with a UMS calculator, exam timer and progress tracking.">
+<meta property="og:description" content="Free Edexcel IAL past papers for 14 subjects, plus a performance tracker for your marks, UMS, series grades and weak units.">
 <meta property="og:url" content="https://vermillion-caramel-past-papers.netlify.app/">
 <meta property="og:image" content="https://vermillion-caramel-past-papers.netlify.app/og-image.png">
 <meta property="og:image:type" content="image/png">
@@ -32,9 +32,9 @@
 <meta property="og:locale" content="en_GB">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Vermillion Caramel Past Papers">
-<meta name="twitter:description" content="Free Edexcel IAL past papers and mark schemes for 14 subjects.">
+<meta name="twitter:description" content="Free Edexcel IAL past papers and a student performance tracker.">
 <meta name="twitter:image" content="https://vermillion-caramel-past-papers.netlify.app/og-image.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Vermillion Caramel Past Papers","alternateName":"VC Papers","url":"https://vermillion-caramel-past-papers.netlify.app/","description":"Edexcel IAL past papers and mark schemes, with a UMS calculator, exam timer and progress tracking.","inLanguage":"en"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Vermillion Caramel Past Papers","alternateName":"VC Papers","url":"https://vermillion-caramel-past-papers.netlify.app/","description":"Edexcel IAL past papers and mark schemes, plus a student performance tracker for marks, UMS, series grades and weak units.","inLanguage":"en"}</script>
 <link rel="preload" href="/fraunces-600-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/inter-400-600.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -299,6 +299,35 @@ html.nodiff #list .diff{display:none}
 .hispick{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;align-items:center;margin:4px 0 10px}
 .hispick span{font-size:14px;font-weight:600}.hispick select{padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text);font:14px var(--sans);max-width:220px}
 :root{color-scheme:light dark}
+.homeseries{margin:0 0 18px;padding:16px;border:1px solid var(--line);border-radius:18px;background:var(--card);box-shadow:0 1px 2px rgba(80,40,10,.06);animation:vcUp .45s cubic-bezier(.2,.7,.3,1) both}
+.hsh h3{margin:0;font:700 19px/1.25 var(--serif)}.hsh p{margin:4px 0 12px;font-size:13.5px;color:var(--muted);line-height:1.45}
+.homeseries .vser{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.vsc{grid-template-columns:auto 1fr}.vsgs{grid-row:1/span 2;display:flex;gap:8px;align-items:center}
+.vsgw{display:flex;flex-direction:column;align-items:center;min-width:40px}.vsgw small{font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-top:2px}
+.vsg.star{color:var(--caramel-t)}
+.vsc.part .vsg{color:var(--muted);font-size:24px}
+.hsmore{margin:10px 0 0;font-size:13px;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){.homeseries{animation:none}}
+
+#resume.resume{display:block}
+.resume .rtop{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}
+.vquote{position:relative;margin:0 0 12px;padding:4px 40px 12px 30px;border-bottom:1px dashed var(--line)}
+.vquote::before{content:"\201C";position:absolute;left:0;top:-10px;font:700 46px/1 var(--serif);color:var(--accent);opacity:.85}
+.vquote blockquote{margin:0;font:italic 600 clamp(17px,2.2vw,21px)/1.4 var(--serif);color:var(--text)}
+.vquote figcaption{margin-top:6px;font-size:13px;color:var(--muted)}
+.vquote.swap blockquote,.vquote.swap figcaption{animation:vcUp .35s cubic-bezier(.2,.7,.3,1) both}
+.vqnew{position:absolute;right:0;top:0;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--muted);display:grid;place-items:center;cursor:pointer}
+.vqnew svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .4s}
+.vqnew:hover{color:var(--accent);border-color:var(--accent)}.vqnew:hover svg{transform:rotate(-90deg)}
+.vslab{margin:14px 0 8px;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--caramel-t)}
+.vser{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
+.vsc{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:12px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);transition:border-color .18s,transform .18s,box-shadow .2s}
+.vsc:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:0 8px 18px -8px rgba(120,60,15,.3)}.vsc:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.vsg{grid-row:1/span 2;font:700 30px/1 var(--serif);color:var(--accent);min-width:38px;text-align:center}
+.vsn{font-weight:600;font-size:14px}.vsd{font-size:12.5px;color:var(--muted)}
+.rrow.ser{grid-template-columns:1fr auto}.sgr{grid-row:1/span 2;grid-column:2;align-self:center;font:700 26px/1 var(--serif);color:var(--accent);min-width:40px;text-align:center}.sgr.none{color:var(--muted);font-size:20px}
+@media (prefers-reduced-motion:reduce){.vquote.swap blockquote,.vquote.swap figcaption{animation:none}.vqnew svg{transition:none}}
+
 /* ===== polish ===== */
 body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
 ::selection{background:color-mix(in srgb,var(--accent) 22%,transparent)}
@@ -795,15 +824,16 @@ html{scroll-padding-top:calc(56px + env(safe-area-inset-top,0px))}
 <main class="wrap">
   <section id="home">
     <div class="hero">
-      <div class="eyebrow">Edexcel International A Level</div>
+      <div class="eyebrow">Past paper and student performance tracker</div>
       <h1><span class="v">Vermillion</span> <span class="c">Caramel</span> <span class="pp">Past Papers</span></h1>
-      <p class="lead">Edexcel IAL past papers and mark schemes, an exam timer, mark tracking and grade tools, all in one place and free. Choose your subject to start.</p>
+      <p class="lead">Past papers and mark schemes for Edexcel International A Level, plus a tracker for your marks, UMS, series grades and weak units. Free, with no sign-up needed. Choose your subject to start.</p>
       <div class="resume" id="resume" hidden></div>
     </div>
     <h2 class="pick">Choose a subject</h2>
     <div class="subjgrid" id="subjgrid"></div>
     <section class="info2" id="features" aria-labelledby="feath">
       <h2 class="pick" id="feath">Everything you need to revise</h2>
+      <div class="homeseries" id="homeseries" hidden></div>
       <p class="swipehint" aria-hidden="true">Swipe to see more →</p>
       <div class="feats">
         <div class="fcard" tabindex="0"><span class="ficon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h9a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h9"/><path d="M9 8h5"/></svg></span><h3 class="fh">Every paper, 14 subjects</h3><p>Question papers and mark schemes for the current spec, the legacy spec and older papers back to 2001. One tap opens the PDF, ready to save.</p><div class="fpeek" aria-hidden="true"><div class="pk-bar"><i></i><i></i><i></i><span>Physics · June 2025</span></div><div class="pk-body"><div class="paper"><div><div class="code">Unit 4 · WPH14</div><div class="name">Further Mechanics, Fields and Particles</div><div class="marks">Out of 90 marks · 1h 45m</div></div><div class="acts"><span class="btn">Question paper</span><span class="btn">Mark scheme</span></div></div><div class="pk-grid"><span>Physics</span><span>Maths</span><span>Chemistry</span></div></div></div></div>
@@ -870,6 +900,7 @@ html{scroll-padding-top:calc(56px + env(safe-area-inset-top,0px))}
     <section class="info2" id="faq" aria-labelledby="faqh">
       <h2 class="pick" id="faqh">Common questions</h2>
       <div class="faq">
+        <details><summary>What is Vermillion Caramel?</summary><p>A free past paper and student performance tracker for Edexcel International A Level. Open any question paper or mark scheme, time yourself, log your marks, and the site tracks your UMS, series grades, weak units and progress towards your target grade.</p></details>
         <details><summary>Is it free?</summary><p>Yes. Everything on the site is free, with no ads and no paid features.</p></details>
         <details><summary>Is this an official Pearson or Edexcel website?</summary><p>No. It's an unofficial student project and isn't affiliated with, endorsed by or sponsored by Pearson or Edexcel. The papers and mark schemes are &copy; Pearson Education Ltd.</p></details>
         <details><summary>Where do the papers come from?</summary><p>Each button opens a PDF published on Pearson's own website where the address has been checked, or otherwise on another public online archive. Nothing is hosted or changed on this site.</p></details>
@@ -2415,7 +2446,7 @@ function route(){
     st.subject=found;st.spec="current";st.unit=0;st.q="";st.session="";st.diff="";document.getElementById("diff").value="";
     document.getElementById("spec").value="current";document.getElementById("session").value="";document.getElementById("q").value="";
     home.hidden=true;app.hidden=false;tabs();render();try{localStorage.setItem("pp-last-subject",found)}catch(e){}
-  }else{home.hidden=false;app.hidden=true;try{vcResume()}catch(e){}}
+  }else{home.hidden=false;app.hidden=true;try{vcResume()}catch(e){}try{vcHomeSeries()}catch(e){}}
   window.scrollTo(0,0);
 }
 (function(){
@@ -2461,13 +2492,99 @@ function route(){
   home.appendChild(L);home.appendChild(R);
 })();
 
+
+/* ===== series grades for every exam series you've marked ===== */
+function seriesGrades(sub,spec){if(spec==="older"||NEW[sub])return [];
+  return withSS(sub,spec,function(){var q=qualFor();if(!q||(!q.linear&&!hasBnd()))return [];var S={},out=[];
+    allPapers().forEach(function(p){var k=p.year+"|"+p.session,x=S[k]||(S[k]={y:p.year,s:p.session,byUnit:{},entered:0,ts:0,first:null});x.byUnit[p.unit]=p;
+      if(saved.done[p.id]&&saved.score[p.id]!=null){x.entered++;if(!x.first)x.first=p.id;(saved.attempts[p.id]||[]).forEach(function(a){if(a.ts>x.ts)x.ts=a.ts})}});
+    var UL=cur()[sub]||[];
+    Object.keys(S).forEach(function(k){var x=S[k];if(!x.entered)return;var r={sub:sub,spec:spec,y:x.y,s:x.s,ts:x.ts,entered:x.entered,first:x.first,res:[],need:""};
+      if(q.linear){var a=x.byUnit[1],b=x.byUnit[2],ok=function(p){return p&&saved.done[p.id]&&saved.score[p.id]!=null};
+        if(ok(a)&&ok(b)){var tot=Math.min(100,saved.score[a.id])+Math.min(100,saved.score[b.id]),L=x.y<=2018?LAW_LEG:LAW_CUR;r.res.push({lvl:"Law",detail:tot+" / 200 marks",g:tot>=L[0]?"A*":tot>=L[1]?"A":tot>=L[2]?"B":tot>=L[3]?"C":tot>=L[4]?"D":tot>=L[5]?"E":"U"})}
+        else r.need="both Law papers";r.exact=(spec!=="legacy"&&x.y===2026&&x.s==="June")||(spec==="legacy"&&x.y===2018&&x.s==="October")}
+      else{var as=bestOf(q.AS,x.byUnit),al=bestOf(q.AL,x.byUnit);
+        if(!as.miss.length)r.res.push({lvl:"AS",detail:as.t+" / "+as.m+" UMS",g:letter(as.t,as.m)});
+        if(!al.miss.length){var g2=letter(al.t,al.m),a2s=starScore(q,al.units,function(n){var z=sumUms(x.byUnit,[n]);return z.miss.length?null:z}),note="";
+          if(g2==="A"){if(a2s.t>=.9*a2s.m)g2="A*";else note=Math.ceil(.9*a2s.m-a2s.t)+" more UMS across "+starName(q,true)+" for an A*"}
+          r.res.push({lvl:"A level",detail:al.t+" / "+al.m+" UMS",g:g2,note:note})}
+        if(as.miss.length){var nm=function(n){return x.byUnit[n]?x.byUnit[n].label:(UL[n-1]&&UL[n-1][2])||"Unit "+n},ms=q.AS.map(function(o){return sumUms(x.byUnit,o).miss}),mn=Math.min.apply(null,ms.map(function(m){return m.length})),best=ms.filter(function(m){return m.length===mn});
+          var com=best[0].filter(function(u){return best.every(function(m){return m.indexOf(u)>-1})}),alt=[];best.forEach(function(m){m.forEach(function(u){if(com.indexOf(u)<0&&alt.indexOf(u)<0)alt.push(u)})});
+          var one=best.every(function(m){return m.length===com.length+1}),orL=function(a){return a.length>1?a.slice(0,-1).map(nm).join(", ")+" or "+nm(a[a.length-1]):nm(a[0])};
+          r.need=!alt.length?com.map(nm).join(" and "):one?(com.length?com.map(nm).join(", ")+" and one of "+orL(alt):orL(alt)):best[0].map(nm).join(", ")}
+        r.exact=sub==="ICT"?(x.y===2026&&x.s==="June"):((x.y===2025&&x.s==="January")||(x.y===2018&&x.s==="October"))}
+      out.push(r)});
+    return out.sort(function(a,b){return b.y-a.y||SESSIONS.indexOf(b.s)-SESSIONS.indexOf(a.s)})})}
+function seriesBlock(sub,spec){var L=seriesGrades(sub,spec);if(!L.length)return null;var graded=L.filter(function(r){return r.res.length});
+  var box=document.createElement("details");box.className="weak serb";box.open=graded.length>0;
+  var sm=document.createElement("summary");sm.textContent=graded.length?"Exam series grades ("+graded.length+")":"Exam series grades";box.appendChild(sm);
+  var ul=document.createElement("ul");ul.className="rlist";
+  L.forEach(function(r){var li=document.createElement("li"),bt=document.createElement("button");bt.type="button";bt.className="rrow ser";
+    var a=document.createElement("span");a.className="rname";a.textContent=r.s+" "+r.y;var m=document.createElement("span");m.className="rmark";
+    if(r.res.length){m.textContent=r.res.map(function(x){return x.lvl+" "+x.g+" ("+x.detail+")"}).join(" · ")+(r.res.some(function(x){return x.note})?" · "+r.res.filter(function(x){return x.note})[0].note:"")+(r.exact?" · official boundaries":" · estimate")}
+    else m.textContent=r.entered+" paper"+(r.entered>1?"s":"")+" marked · needs "+r.need+" for "+(r.need==="both Law papers"?"a grade":"an AS grade");
+    var g=document.createElement("span");g.className="sgr"+(r.res.length?"":" none");var top=r.res.length?r.res[r.res.length-1].g:"–";g.textContent=top;
+    bt.appendChild(a);bt.appendChild(m);bt.appendChild(g);bt.setAttribute("aria-label",sub+" "+r.s+" "+r.y+": "+m.textContent+". Open this series.");bt.onclick=function(){goPaper(r.first)};li.appendChild(bt);ul.appendChild(li)});
+  box.appendChild(ul);var nt=document.createElement("p");nt.className="wnote";nt.textContent="Grades come from the marks you’ve logged for papers in the same exam series. They’re practice estimates, not official results.";box.appendChild(nt);return box}
+function latestSeries(n){var ix=paperIndex(),seen={},L=[];Object.keys(saved.attempts||{}).forEach(function(id){var X=ix[id];if(!X||X.spec==="older")return;var k=X.sub+"|"+X.spec;if(seen[k])return;seen[k]=1;
+    try{seriesGrades(X.sub,X.spec).forEach(function(r){if(r.res.length)L.push(r)})}catch(e){}});
+  return L.sort(function(a,b){return b.ts-a.ts}).slice(0,n)}
+/* ===== a wise word for people who come back ===== */
+var VC_QUOTES=[["Well begun is half done.","Aristotle"],["The beginning is the most important part of the work.","Plato"],["A journey of a thousand miles begins with a single step.","Laozi"],
+ ["Drop by drop, the water pot is filled.","The Dhammapada"],["Chance favours only the prepared mind.","Louis Pasteur"],["Knowledge is power.","Francis Bacon"],
+ ["Diligence is the mother of good luck.","Benjamin Franklin"],["Lost time is never found again.","Benjamin Franklin"],["Well done is better than well said.","Benjamin Franklin"],
+ ["There are no gains without pains.","Benjamin Franklin"],["One today is worth two tomorrows.","Benjamin Franklin"],["He that can have patience can have what he will.","Benjamin Franklin"],
+ ["Genius is one per cent inspiration, ninety-nine per cent perspiration.","Thomas Edison"],["Do what you can, with what you have, where you are.","Theodore Roosevelt"],
+ ["Nothing in the world is worth having or worth doing unless it means effort, pain, difficulty.","Theodore Roosevelt"],["What we have to learn to do, we learn by doing.","Aristotle"],
+ ["The roots of education are bitter, but the fruit is sweet.","Attributed to Aristotle"],["While we teach, we learn.","Seneca"],["It is not that we have a short time to live, but that we waste much of it.","Seneca"],
+ ["Dare to be wise; begin!","Horace"],["Learning without thought is labour lost; thought without learning is perilous.","Confucius"],
+ ["To know what you know and what you do not know, that is true knowledge.","Confucius"],["Our greatest glory is not in never falling, but in rising every time we fall.","Oliver Goldsmith"],
+ ["The mind is not a vessel to be filled, but a fire to be kindled.","After Plutarch"],["Slow but steady wins the race.","Aesop"],["Fall seven times, stand up eight.","Japanese proverb"],
+ ["Little by little, one travels far.","Spanish proverb"],["The person who moves a mountain begins by carrying away small stones.","Chinese proverb"],["Rome wasn’t built in a day.","Proverb"]];
+var VC_VISITS=(function(){var n=0;try{n=(parseInt(localStorage.getItem("pp-visits"),10)||0)+1;localStorage.setItem("pp-visits",String(n))}catch(e){}return n})();
+function vcQuote(force){var i=0,last=-1;try{last=parseInt(localStorage.getItem("pp-quote"),10)}catch(e){}
+  i=Math.floor(Math.random()*VC_QUOTES.length);if(i===last)i=(i+1+Math.floor(Math.random()*(VC_QUOTES.length-1)))%VC_QUOTES.length;try{localStorage.setItem("pp-quote",String(i))}catch(e){}return VC_QUOTES[i]}
+
+/* ===== home: your exam series grades, inside "Everything you need to revise" ===== */
+function allSeries(){var ix=paperIndex(),seen={},L=[];Object.keys(saved.attempts||{}).forEach(function(id){var X=ix[id];if(!X||X.spec==="older")return;var k=X.sub+"|"+X.spec;if(seen[k])return;seen[k]=1;
+    try{seriesGrades(X.sub,X.spec).forEach(function(r){L.push(r)})}catch(e){}});return L}
+function vcHomeSeries(){var box=document.getElementById("homeseries");if(!box)return;box.innerHTML="";PIDX=null;
+  var n=0;Object.keys(saved.attempts||{}).forEach(function(k){n+=(saved.attempts[k]||[]).length});if(!n){box.hidden=true;return}
+  var L=allSeries(),G=L.filter(function(r){return r.res.length}).sort(function(a,b){return b.y-a.y||SESSIONS.indexOf(b.s)-SESSIONS.indexOf(a.s)||b.ts-a.ts}),P=L.filter(function(r){return !r.res.length}).sort(function(a,b){return b.ts-a.ts});
+  box.hidden=false;
+  var hd=document.createElement("div");hd.className="hsh";var h=document.createElement("h3");h.textContent="Your exam series grades";hd.appendChild(h);
+  var sub=document.createElement("p");sub.textContent=G.length?"Worked out from the marks you’ve logged for every unit in one exam series. Practice estimates, not official results.":"Mark every unit you need from one exam series (for example all of Physics January 2025) and that series’ AS or A level grade shows up here.";hd.appendChild(sub);box.appendChild(hd);
+  var w=document.createElement("div");w.className="vser";var shown=0;
+  G.slice(0,8).forEach(function(r){shown++;var c=document.createElement("button");c.type="button";c.className="vsc";
+    c.innerHTML='<span class="vsgs"></span><span class="vsn"></span><span class="vsd"></span>';
+    var gs=c.querySelector(".vsgs");r.res.forEach(function(x){var b=document.createElement("b");b.className="vsg"+(x.g==="A*"?" star":"");b.textContent=x.g;var l=document.createElement("small");l.textContent=x.lvl;var sp=document.createElement("span");sp.className="vsgw";sp.appendChild(b);sp.appendChild(l);gs.appendChild(sp)});
+    c.querySelector(".vsn").textContent=r.sub+" · "+r.s+" "+r.y;
+    var top=r.res[r.res.length-1];c.querySelector(".vsd").textContent=r.res.map(function(x){return x.lvl+" "+x.detail}).join(" · ")+(top.note?" · "+top.note:"")+(r.exact?" · official boundaries":" · estimate");
+    c.setAttribute("aria-label",r.sub+" "+r.s+" "+r.y+": "+r.res.map(function(x){return x.lvl+" grade "+x.g+", "+x.detail}).join("; ")+(r.exact?"":", estimate")+". Open this series.");
+    c.onclick=function(){location.hash="#"+slug(r.sub);setTimeout(function(){goPaperQuiet(r)},350)};w.appendChild(c)});
+  P.slice(0,Math.max(0,4-Math.min(shown,4))).forEach(function(r){var c=document.createElement("button");c.type="button";c.className="vsc part";
+    c.innerHTML='<span class="vsgs"><span class="vsgw"><b class="vsg"></b><small>so far</small></span></span><span class="vsn"></span><span class="vsd"></span>';
+    c.querySelector(".vsg").textContent=r.entered;c.querySelector(".vsn").textContent=r.sub+" · "+r.s+" "+r.y;
+    c.querySelector(".vsd").textContent=r.entered+" paper"+(r.entered>1?"s":"")+" marked · add "+r.need+" for "+(r.need==="both Law papers"?"a grade":"an AS grade");
+    c.setAttribute("aria-label",r.sub+" "+r.s+" "+r.y+": "+c.querySelector(".vsd").textContent+". Open this series.");
+    c.onclick=function(){location.hash="#"+slug(r.sub);setTimeout(function(){goPaperQuiet(r)},350)};w.appendChild(c)});
+  box.appendChild(w);
+  if(G.length>8){var mr=document.createElement("p");mr.className="hsmore";mr.textContent=(G.length-8)+" more in My progress.";box.appendChild(mr)}}
 /* ===== home: pick up where you left off ===== */
 function vcResume(){var box=document.getElementById("resume");if(!box)return;box.innerHTML="";var last=null;try{last=localStorage.getItem("pp-last-subject")}catch(e){}
   var n=0;Object.keys(saved.attempts||{}).forEach(function(k){n+=(saved.attempts[k]||[]).length});
-  if((!last||!SUBJECTS[last])&&!n){box.hidden=true;return}box.hidden=false;
-  var t=document.createElement("span");t.className="rsm";t.textContent=n?"Welcome back. "+n+" mark"+(n===1?"":"s")+" logged.":"Welcome back.";box.appendChild(t);
-  if(last&&SUBJECTS[last]){var a=document.createElement("a");a.className="btn on";a.href="#"+slug(last);a.textContent="Continue with "+last+" →";box.appendChild(a)}
-  if(n){var b=document.createElement("button");b.type="button";b.className="btn";b.textContent="My progress";b.onclick=function(){openProgress()};box.appendChild(b)}}
+  var back=VC_VISITS>1||n>0||(last&&SUBJECTS[last]);if(!back){box.hidden=true;return}box.hidden=false;
+  var Q=vcQuote(),fq=document.createElement("figure");fq.className="vquote";fq.innerHTML='<blockquote></blockquote><figcaption></figcaption>';fq.firstChild.textContent=Q[0];fq.lastChild.textContent="— "+Q[1];
+  var nq=document.createElement("button");nq.type="button";nq.className="vqnew";nq.setAttribute("aria-label","Show another quote");nq.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>';
+  nq.onclick=function(){var q2=vcQuote();fq.classList.remove("swap");void fq.offsetWidth;fq.classList.add("swap");fq.firstChild.textContent=q2[0];fq.lastChild.textContent="— "+q2[1]};fq.appendChild(nq);box.appendChild(fq);
+  var row=document.createElement("div");row.className="rtop";
+  var t=document.createElement("span");t.className="rsm";t.textContent=n?"Welcome back. "+n+" mark"+(n===1?"":"s")+" logged.":"Welcome back.";row.appendChild(t);
+  if(last&&SUBJECTS[last]){var a=document.createElement("a");a.className="btn on";a.href="#"+slug(last);a.textContent="Continue with "+last+" →";row.appendChild(a)}
+  if(n){var b=document.createElement("button");b.type="button";b.className="btn";b.textContent="My progress";b.onclick=function(){openProgress()};row.appendChild(b)}
+  box.appendChild(row);
+}
+function goPaperQuiet(r){if(r.spec!=="current"){st.spec=r.spec;document.getElementById("spec").value=r.spec;tabs();render()}
+  setTimeout(function(){var c=document.querySelector('.paper[data-pid="'+r.first+'"]');if(!c)return;c.scrollIntoView({block:"center",behavior:vcReduced()?"auto":"smooth"});c.classList.remove("flash");void c.offsetWidth;c.classList.add("flash");setTimeout(function(){c.classList.remove("flash")},1800)},60)}
 var vcVT=null;window.addEventListener("hashchange",function(){if(document.startViewTransition&&!vcReduced0()&&!vcVT){try{var t=document.startViewTransition(function(){route()});vcVT=t;["ready","finished","updateCallbackDone"].forEach(function(k){t[k]&&t[k].catch(function(){})});t.finished.then(function(){vcVT=null},function(){vcVT=null})}catch(e){vcVT=null;route()}}else route()});
 function vcReduced0(){try{return matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){return false}}
 try{if(SET.openLast&&!location.hash.slice(1)){var vcL=localStorage.getItem("pp-last-subject");if(vcL&&SUBJECTS[vcL])history.replaceState(null,"","#"+slug(vcL))}}catch(e){}
@@ -3404,6 +3521,7 @@ function renderProgress(){
         pt.textContent="Practice-based "+P.level+" estimate · "+P.pct+"% UMS"+(P.a2!=null?" ("+P.starLbl+" "+P.a2+"%)":"")+" · one figure per unit, from your "+P.perUnit+" most recent marked papers of each"+(P.spec==="legacy"?", legacy spec":"")+"."+(P.nextNeed?" Mark "+P.nextNeed+" for an A level estimate.":"")+" Based on your practice marks and estimated UMS. Not an official or predicted result.";
         pr.appendChild(gb);pr.appendChild(pt)}
       c.appendChild(pr)}
+    try{var sb=seriesBlock(sub,spec);if(sb)c.appendChild(sb)}catch(e){}
     if(tg){var tgl=document.createElement("div");tgl.className="pmeta tgt-grade";tgl.textContent=targetText(tg,P);c.appendChild(tgl)}
     try{var wb=weakBlock(sub,spec,tg);if(wb)c.appendChild(wb)}catch(e){}
     try{var nb=nextBlock(sub,spec,tg);if(nb)c.appendChild(nb)}catch(e){}

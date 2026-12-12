@@ -1,7 +1,7 @@
 {
   "name": "Vermillion Caramel Past Papers",
   "short_name": "VC Papers",
-  "description": "Edexcel IAL past papers and mark schemes, with difficulty ratings, a UMS calculator, an exam timer and progress tracking.",
+  "description": "Edexcel IAL past papers and mark schemes, plus a student performance tracker for your marks, UMS, series grades and weak units.",
   "id": "/",
   "start_url": "/",
   "scope": "/",
