@@ -299,6 +299,34 @@ html.nodiff #list .diff{display:none}
 .hispick{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;align-items:center;margin:4px 0 10px}
 .hispick span{font-size:14px;font-weight:600}.hispick select{padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text);font:14px var(--sans);max-width:220px}
 :root{color-scheme:light dark}
+.utabs{display:flex;gap:4px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:4px;margin:2px 0 12px}
+.utabs button{flex:1;border:0;background:none;border-radius:9px;padding:9px 10px;font:600 14px var(--sans);color:var(--muted);cursor:pointer;min-height:40px}
+.utabs button[aria-selected="true"]{background:var(--card);color:var(--text);box-shadow:0 1px 3px rgba(60,30,10,.12)}
+.utabs button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.gunits{display:grid;gap:8px;margin:4px 0 6px}
+.grow{display:grid;grid-template-columns:1fr 96px auto;align-items:center;gap:10px;font-size:14px}
+.abox label.grow{display:grid;flex-direction:row}
+.grow .gname{font-weight:600}.grow input{padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text);text-align:center;font:600 15px var(--sans);width:100%;box-sizing:border-box}
+.grow .gmax{color:var(--muted);font-size:12.5px;min-width:72px}
+.gres{font-size:14.5px}.gres b{font-size:28px}.gneed{margin:6px 0 6px;padding-left:18px;font-size:14px}.gres .gneed b{font-size:14px;font-family:var(--sans)}
+.snote.warn{color:var(--accent);font-weight:600}
+
+.rlist{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:6px}
+.rrow{all:unset;box-sizing:border-box;width:100%;display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);cursor:pointer;font-size:13.5px}
+.rrow:hover{border-color:var(--accent)}.rrow:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.rname{font-weight:600}.rmark{grid-column:1;color:var(--muted);font-size:12.5px}.rdate{grid-row:1/span 2;grid-column:2;align-self:center;color:var(--muted);font-size:12.5px;white-space:nowrap}
+.nextb .rdate{color:var(--accent);font-weight:600}
+.recent{margin:4px 0 12px}.rlist li.more{display:none}.rlist.all li.more{display:block}.btn.rmore{margin:0 0 10px;font-size:13px;min-height:36px;padding:6px 12px}
+.utwrap{overflow-x:auto;margin:0 0 6px;-webkit-overflow-scrolling:touch}
+.utab{border-collapse:collapse;width:100%;font-size:13px;min-width:420px}
+.utab th,.utab td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.utab th:first-child,.utab td:first-child{text-align:left}.utab thead th{font-size:12px;color:var(--muted);font-weight:600}
+.utab tfoot th,.utab tfoot td{font-weight:700;border-bottom:0}
+.trend{color:var(--text);font-size:13.5px}
+.paper.flash{animation:pFlash 1.8s ease}
+@keyframes pFlash{0%,100%{box-shadow:none}20%,70%{box-shadow:0 0 0 4px var(--glow1),0 0 0 2px var(--accent)}}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
 .celeb{position:fixed;inset:0;z-index:140;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,color-mix(in srgb,var(--bg) 78%,transparent),color-mix(in srgb,var(--bg) 45%,transparent) 70%);animation:celVeil 2.1s ease both}
 .celeb.dark{background:none}
 @keyframes celVeil{0%{opacity:0}10%{opacity:1}82%{opacity:1}100%{opacity:0}}
@@ -926,6 +954,7 @@ html{scroll-padding-top:calc(56px + env(safe-area-inset-top,0px))}
     <p class="asub" id="psum"></p>
     <div class="prow2"><label>Specification<select id="pspec"><option value="current">Current (2019 onwards)</option><option value="legacy">Legacy (2014 to 2018)</option><option value="older">Older (before 2014)</option></select></label>
     </div>
+    <div id="precent"></div>
     <div class="vc-plabel">Subjects I take</div><div class="vc-chips" id="pchips"></div>
     <div id="plist"></div>
     <div class="prow2"><button class="btn" id="databtn" type="button">Save or restore my data</button></div>
@@ -935,7 +964,9 @@ html{scroll-padding-top:calc(56px + env(safe-area-inset-top,0px))}
 <div class="amodal" id="umsm" hidden>
   <div class="abox wide" role="dialog" aria-modal="true" aria-labelledby="utitle">
     <button class="aclose" id="uclose" type="button" aria-label="Close">&times;</button>
-    <h2 id="utitle">UMS calculator</h2>
+    <h2 id="utitle">UMS and grade calculator</h2>
+    <div class="utabs" role="tablist" aria-label="Calculator"><button type="button" role="tab" id="ut1" aria-selected="true" aria-controls="upane1">One unit</button><button type="button" role="tab" id="ut2" aria-selected="false" aria-controls="upane2" tabindex="-1">Overall grade</button></div>
+    <div id="upane1" role="tabpanel" aria-labelledby="ut1">
     <p class="asub">Turn a raw mark into UMS and a unit grade, using the standard method: your raw mark is converted by straight lines between the grade boundaries.</p>
     <div class="prow2"><label>Specification<select id="uspec"><option value="current">Current (2019 onwards)</option><option value="legacy">Legacy (2014 to 2018)</option></select></label>
     <label>Subject<select id="usub"></select></label></div>
@@ -946,6 +977,20 @@ html{scroll-padding-top:calc(56px + env(safe-area-inset-top,0px))}
     <p class="anote" id="usrc"></p>
     <div class="ures" id="ures" role="status" aria-live="polite"></div>
     <button class="btn" id="ureset" type="button">Reset boundaries</button>
+    </div>
+    <div id="upane2" role="tabpanel" aria-labelledby="ut2" hidden>
+    <p class="asub">Work out an overall AS or A level grade from your unit results, check the A* rule, and see what you need on the units you haven&rsquo;t sat or marked yet.</p>
+    <div class="prow2"><label>Specification<select id="gspec"><option value="current">Current (2019 onwards)</option><option value="legacy">Legacy (2014 to 2018)</option></select></label>
+    <label>Subject<select id="gsub"></select></label></div>
+    <div class="prow2"><label>Qualification<select id="glev"><option value="AL">A level (IAL)</option><option value="AS">AS (IAS)</option></select></label>
+    <label>Units<select id="gcombo"></select></label></div>
+    <div class="prow2"><label>I&rsquo;m entering<select id="gmode"><option value="ums">UMS for each unit</option><option value="raw">Raw marks for each unit</option></select></label>
+    <label>Target grade<select id="gtg"><option value="">none</option><option>A*</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option></select></label></div>
+    <div class="gunits" id="gunits"></div>
+    <div class="setbtns" style="margin:4px 0 10px"><button class="btn" id="gfill" type="button">Fill in my practice averages</button><button class="btn" id="gclear" type="button">Clear</button></div>
+    <div class="ures gres" id="gres" role="status" aria-live="polite"></div>
+    <p class="anote">Leave a unit blank if you haven&rsquo;t sat it yet. Raw marks are converted with the loaded grade boundaries, so results are estimates, not official grades.</p>
+    </div>
     <details class="aboutn"><summary>How accurate are the numbers on this site?</summary>
       <p><b>Official (from Pearson).</b> Maximum raw marks and UMS for each unit; which units make up each AS and A level; the grade boundaries for January 2025 (current specification; June 2026 for ICT and Law) and October 2018 (legacy), checked against Pearson's published boundaries; the A* rules (an overall A plus 90% of the A2 UMS; for Maths, 90% across P3 and P4; for Further Maths, 90% across your best three A2 units).</p>
       <p><b>Estimated.</b> UMS and series grades for every other series. They reuse the January 2025 (current) or October 2018 (legacy) boundaries, and real boundaries move a little each series, so these can be a few UMS out. The pages say "(estimate)" when this applies. Law and ICT boundaries come from a single series each. The straight-line conversion between boundaries is the standard method, but Pearson does not publish the formula, so treat it as a close guide, not a certificate.</p>
@@ -3192,6 +3237,86 @@ function weakBlock(sub,spec,tg){
   return box;
 }
 function qualStar(sub,spec){var q=(spec==="legacy"&&QUAL_LEG[sub])||QUAL[sub];return q&&q.star?q.starName:null}
+
+/* ===== deeper progress: recent attempts, unit summary, trend, what to try next ===== */
+var PIDX=null;
+function paperIndex(){if(PIDX)return PIDX;var ix={},os=st.subject,osp=st.spec;
+  try{["current","legacy","older"].forEach(function(sp){st.spec=sp;Object.keys(cur()).forEach(function(sub){st.subject=sub;try{allPapers().forEach(function(p){if(!ix[p.id])ix[p.id]={p:p,sub:sub,spec:sp}})}catch(e){}})})}finally{st.subject=os;st.spec=osp}
+  return (PIDX=ix)}
+function withSS(sub,spec,fn){var os=st.subject,osp=st.spec;st.subject=sub;st.spec=spec;try{return fn()}finally{st.subject=os;st.spec=osp}}
+function vcReduced(){try{return matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){return false}}
+function vcDate(ts){try{var d=new Date(ts),n=new Date(),diff=Math.floor((new Date(n.getFullYear(),n.getMonth(),n.getDate())-new Date(d.getFullYear(),d.getMonth(),d.getDate()))/864e5);
+  return diff===0?"today":diff===1?"yesterday":diff<7?diff+" days ago":d.toLocaleDateString(undefined,{day:"numeric",month:"short",year:d.getFullYear()===n.getFullYear()?undefined:"numeric"})}catch(e){return ""}}
+function paperName(p){return (p.label||"Unit "+p.unit)+" "+p.session+" "+p.year}
+function goPaper(id){var X=paperIndex()[id];if(!X)return;closeProgress();
+  try{history.replaceState(null,"","#"+slug(X.sub))}catch(e){}route();
+  if(X.spec!=="current"){st.spec=X.spec;document.getElementById("spec").value=X.spec;tabs()}st.status="all";render();
+  setTimeout(function(){var c=document.querySelector('.paper[data-pid="'+id+'"]');if(!c)return;c.scrollIntoView({block:"center",behavior:vcReduced()?"auto":"smooth"});c.classList.remove("flash");void c.offsetWidth;c.classList.add("flash");setTimeout(function(){c.classList.remove("flash")},1800)},80)}
+function recentAttempts(n){var ix=paperIndex(),L=[];
+  Object.keys(saved.attempts).forEach(function(id){var X=ix[id];if(!X)return;(saved.attempts[id]||[]).forEach(function(a){if(a&&typeof a.mark==="number")L.push({id:id,X:X,mark:a.mark,ts:a.ts||0})})});
+  L.sort(function(a,b){return b.ts-a.ts});return L.slice(0,n)}
+function recentBlock(){var L=recentAttempts(15),box=document.createElement("details");box.className="weak recent";box.open=true;
+  var sm=document.createElement("summary");sm.textContent="Recently attempted papers";box.appendChild(sm);
+  if(!L.length){var p0=document.createElement("p");p0.className="wnote";p0.textContent="Papers you mark will show up here, newest first.";box.appendChild(p0);return box}
+  var ul=document.createElement("ul");ul.className="rlist";
+  L.forEach(function(r){var p=r.X.p,mk=marksFor(p),u=r.X.spec!=="older"?umsFor(p,r.mark):null,b=bnd(p),li=document.createElement("li");
+    var bt=document.createElement("button");bt.type="button";bt.className="rrow";
+    var a=document.createElement("span");a.className="rname";a.textContent=r.X.sub+" · "+paperName(p);
+    var m=document.createElement("span");m.className="rmark";m.textContent=r.mark+(mk?"/"+mk+" · "+Math.round(r.mark/mk*100)+"%":"")+(u!=null&&b?" · "+u+" UMS":"");
+    var d=document.createElement("span");d.className="rdate";d.textContent=vcDate(r.ts);
+    if(ul.children.length>=5)li.className="more";
+    bt.appendChild(a);bt.appendChild(m);bt.appendChild(d);bt.setAttribute("aria-label","Open "+r.X.sub+" "+paperName(p)+", "+m.textContent+", "+d.textContent);bt.onclick=function(){goPaper(r.id)};li.appendChild(bt);ul.appendChild(li)});
+  box.appendChild(ul);
+  if(L.length>5){var mb=document.createElement("button");mb.type="button";mb.className="btn rmore";mb.textContent="Show "+(L.length-5)+" more";mb.setAttribute("aria-expanded","false");
+    mb.onclick=function(){var o=ul.classList.toggle("all");mb.textContent=o?"Show fewer":"Show "+(L.length-5)+" more";mb.setAttribute("aria-expanded",o?"true":"false")};box.appendChild(mb)}
+  return box}
+/* every marked attempt in a subject, with % and UMS */
+function subjectAttempts(sub,spec){var out=[];if(spec==="older")spec="older";
+  withSS(sub,spec,function(){var MU=spec==="older"?null:myUnits(sub,spec);allPapers().forEach(function(p){if(MU&&MU.indexOf(p.unit)<0)return;var A=saved.attempts[p.id];if(!A||!A.length)return;var mk=marksFor(p),b=spec==="older"?null:bnd(p);
+    A.forEach(function(a){if(typeof a.mark!=="number")return;out.push({p:p,mark:a.mark,ts:a.ts||0,pct:mk?a.mark/mk*100:null,ums:b?umsFor(p,a.mark):null,umax:b?b[1]:null})})})});
+  return out.sort(function(a,b){return a.ts-b.ts})}
+function unitTable(sub,spec){var A=subjectAttempts(sub,spec);if(!A.length)return null;var by={},labels={};
+  withSS(sub,spec,function(){cur()[sub].forEach(function(u,i){labels[i+1]=u[2]||"Unit "+(i+1)})});
+  A.forEach(function(a){var e=by[a.p.unit]||(by[a.p.unit]={n:0,papers:{},pct:[],ums:[],best:null,latest:null,lts:-1,umax:a.umax});e.n++;e.papers[a.p.id]=1;if(a.pct!=null)e.pct.push(a.pct);if(a.ums!=null){e.ums.push(a.ums);if(e.best==null||a.ums>e.best)e.best=a.ums}if(a.ts>=e.lts){e.lts=a.ts;e.latest=a.ums;e.lraw=a}});
+  var avg=function(l){return l.length?l.reduce(function(t,x){return t+x},0)/l.length:null};
+  var box=document.createElement("details");box.className="weak";var sm=document.createElement("summary");sm.textContent="Unit summary";box.appendChild(sm);
+  var wrap=document.createElement("div");wrap.className="utwrap";var t=document.createElement("table");t.className="utab";
+  var hasU=Object.keys(by).some(function(k){return by[k].ums.length});
+  t.innerHTML="<caption class=\"sr-only\">"+sub+" marks by unit</caption><thead><tr><th scope=\"col\">Unit</th><th scope=\"col\">Papers</th><th scope=\"col\">Attempts</th><th scope=\"col\">Average raw</th>"+(hasU?"<th scope=\"col\">Average UMS</th><th scope=\"col\">Best UMS</th><th scope=\"col\">Latest UMS</th>":"")+"</tr></thead>";
+  var tb=document.createElement("tbody"),allP=[],allU=0,allUM=0;
+  Object.keys(by).map(Number).sort(function(a,b){return a-b}).forEach(function(k){var e=by[k],tr=document.createElement("tr"),ap=avg(e.pct),au=avg(e.ums);allP=allP.concat(e.pct);if(au!=null&&e.umax){allU+=au;allUM+=e.umax}
+    var cells=[labels[k]||"Unit "+k,Object.keys(e.papers).length,e.n,ap==null?"–":Math.round(ap)+"%"];
+    if(hasU)cells=cells.concat([au==null?"–":Math.round(au)+" / "+e.umax,e.best==null?"–":e.best,e.latest==null?"–":e.latest]);
+    cells.forEach(function(v,i){var c=document.createElement(i?"td":"th");if(!i)c.scope="row";c.textContent=v;tr.appendChild(c)});tb.appendChild(tr)});
+  t.appendChild(tb);var ap=avg(allP);
+  var tf=document.createElement("tfoot");tf.innerHTML="<tr><th scope=\"row\">All units</th><td>"+Object.keys(by).reduce(function(t,k){return t+Object.keys(by[k].papers).length},0)+"</td><td>"+A.length+"</td><td>"+(ap==null?"–":Math.round(ap)+"%")+"</td>"+(hasU?"<td>"+(allUM?Math.round(allU/allUM*100)+"%":"–")+"</td><td></td><td></td>":"")+"</tr>";t.appendChild(tf);
+  wrap.appendChild(t);box.appendChild(wrap);
+  var nt=document.createElement("p");nt.className="wnote";nt.textContent="Averages use every attempt you’ve logged. UMS uses the loaded grade boundaries, so it’s an estimate for most series.";box.appendChild(nt);
+  return box}
+function trendText(sub,spec){var A=subjectAttempts(sub,spec).filter(function(a){return a.pct!=null});if(A.length<4)return null;
+  var k=Math.min(5,Math.floor(A.length/2)),last=A.slice(-k),prev=A.slice(-2*k,-k),av=function(l){return l.reduce(function(t,x){return t+x.pct},0)/l.length};
+  var a=av(last),b=av(prev),d=Math.round(a-b);
+  return "Your last "+k+" marks average "+Math.round(a)+"%, "+(d>=3?"up "+d+" points on":d<=-3?"down "+(-d)+" points on":"about the same as")+" the "+k+" before ("+Math.round(b)+"%)."}
+function nextPapers(sub,spec,tg){var recs=[],W=weakFor(sub,spec,tg),picked={};
+  var avail=function(p){try{return !!paperUrl(p,"QP")}catch(e){return false}};
+  var newestUndone=function(unit){return withSS(sub,spec,function(){var L=allPapers().filter(function(p){return p.unit===unit&&!saved.done[p.id]&&!picked[p.id]&&avail(p)});
+    L.sort(function(a,b){return b.year-a.year||SESSIONS.indexOf(b.session)-SESSIONS.indexOf(a.session)});return L[0]||null})};
+  if(W&&!W.none){var rows=W.rows.filter(function(r){return r.avg!=null}).slice(0,6);
+    rows.sort(function(a,b){return (a.weak?0:1)-(b.weak?0:1)||(b.gap!=null&&a.gap!=null?b.gap-a.gap:a.avg-b.avg)});
+    rows.slice(0,2).forEach(function(r){var p=newestUndone(r.unit);if(p){picked[p.id]=1;recs.push({p:p,why:(r.weak?"Weakest unit":"Lowest unit")+": "+r.name+" (average "+Math.round(r.avg)+"%"+(r.gap>0?", "+Math.ceil(r.gap)+"% below "+tg:"")+")"})}});
+    var none=W.rows.filter(function(r){return r.avg==null});if(none.length&&recs.length<3){var p2=newestUndone(none[0].unit);if(p2){picked[p2.id]=1;recs.push({p:p2,why:"Not practised yet: "+none[0].name})}}}
+  var A=subjectAttempts(sub,spec).filter(function(a){return a.pct!=null}),lowest={};A.forEach(function(a){var e=lowest[a.p.id];if(!e||a.ts>e.ts)lowest[a.p.id]=a});
+  var low=Object.keys(lowest).map(function(k){return lowest[k]}).filter(function(a){return a.pct<65&&Date.now()-a.ts>3*864e5}).sort(function(a,b){return a.pct-b.pct})[0];
+  if(low&&!picked[low.p.id])recs.push({p:low.p,why:"Redo: you got "+Math.round(low.pct)+"% last time ("+vcDate(low.ts)+")",redo:true});
+  if(!recs.length&&(!W||W.none)){var p3=withSS(sub,spec,function(){var MU=myUnits(sub,spec);var L=allPapers().filter(function(p){return (!MU||MU.indexOf(p.unit)>-1)&&!saved.done[p.id]&&avail(p)});L.sort(function(a,b){return b.year-a.year||a.unit-b.unit});return L[0]});if(p3)recs.push({p:p3,why:"A recent paper to start with"})}
+  return recs}
+function nextBlock(sub,spec,tg){if(spec==="older")return null;var recs=nextPapers(sub,spec,tg),tt=trendText(sub,spec);if(!recs.length&&!tt)return null;
+  var box=document.createElement("details");box.className="weak nextb";box.open=true;var sm=document.createElement("summary");sm.textContent="Try next";box.appendChild(sm);
+  if(tt){var tp=document.createElement("p");tp.className="wnote trend";tp.textContent=tt;box.appendChild(tp)}
+  if(recs.length){var ul=document.createElement("ul");ul.className="rlist";recs.forEach(function(r){var li=document.createElement("li"),bt=document.createElement("button");bt.type="button";bt.className="rrow";
+    var a=document.createElement("span");a.className="rname";a.textContent=paperName(r.p);var m=document.createElement("span");m.className="rmark";m.textContent=r.why;var go=document.createElement("span");go.className="rdate";go.textContent=r.redo?"Redo ›":"Open ›";
+    bt.appendChild(a);bt.appendChild(m);bt.appendChild(go);bt.setAttribute("aria-label",(r.redo?"Redo ":"Open ")+sub+" "+paperName(r.p)+". "+r.why);bt.onclick=function(){goPaper(r.p.id)};li.appendChild(bt);ul.appendChild(li)});box.appendChild(ul)}
+  return box}
 function bar(d,t,cls){var w=t?Math.round(d/t*100):0;return '<div class="pbar '+(cls||"")+'"><i style="width:'+w+'%"></i></div>'}
 var GR=["U","E","D","C","B","A","A*"],GF={A:.8,B:.7,C:.6,D:.5,E:.4};
 function targetText(tg,P){
@@ -3207,7 +3332,8 @@ function targetText(tg,P){
 }
 function renderProgress(){
   var spec=aq("pspec").value,subs=Object.keys(spec==="legacy"?LEGACY:spec==="older"?OLDER:SUBJECTS),box=aq("plist");
-  box.innerHTML="";var mine=Array.isArray(saved.prefs.subjects)?saved.prefs.subjects:[],ch=aq("pchips");ch.innerHTML="";
+  box.innerHTML="";PIDX=null;var mine=Array.isArray(saved.prefs.subjects)?saved.prefs.subjects:[],ch=aq("pchips");ch.innerHTML="";
+  var rb=aq("precent");rb.innerHTML="";try{rb.appendChild(recentBlock())}catch(e){}
   subs.forEach(function(sub){var b=document.createElement("button");b.type="button";b.className="vc-chip";b.textContent=sub;var on=mine.indexOf(sub)>-1;b.setAttribute("aria-pressed",on?"true":"false");
     b.onclick=function(){var l=(Array.isArray(saved.prefs.subjects)?saved.prefs.subjects:[]).slice(),i=l.indexOf(sub);if(i>-1)l.splice(i,1);else l.push(sub);saved.prefs.subjects=l;persist();renderProgress()};ch.appendChild(b)});
   subs=subs.filter(function(x){return mine.indexOf(x)>-1});
@@ -3239,6 +3365,8 @@ function renderProgress(){
       c.appendChild(pr)}
     if(tg){var tgl=document.createElement("div");tgl.className="pmeta tgt-grade";tgl.textContent=targetText(tg,P);c.appendChild(tgl)}
     try{var wb=weakBlock(sub,spec,tg);if(wb)c.appendChild(wb)}catch(e){}
+    try{var nb=nextBlock(sub,spec,tg);if(nb)c.appendChild(nb)}catch(e){}
+    try{var ut=unitTable(sub,spec);if(ut)c.appendChild(ut)}catch(e){}
     if(tp==="all"){if(o.total&&o.done>=o.total){var ta=document.createElement("div");ta.className="pmeta";ta.textContent="Target reached: every available paper done ✓";c.appendChild(ta)}}
     else if(tp){var tb=document.createElement("div");tb.className="pmeta";var od=o.done+o.doneOff;tb.textContent="Target: "+od+" of "+tp+" papers"+(od>=tp?" ✓":"");c.appendChild(tb);c.insertAdjacentHTML("beforeend",bar(Math.min(od,tp),tp,"tgt"))}
     var tr=document.createElement("div");tr.className="ptarget";
@@ -3287,6 +3415,70 @@ function umsCalc(b,raw){
   for(var j=1;j<pts.length;j++)if(raw<=pts[j][0]){var x0=pts[j-1][0],y0=pts[j-1][1],x1=pts[j][0],y1=pts[j][1];return x1===x0?y1:Math.round(y0+(y1-y0)*(raw-x0)/(x1-x0))}
   return um;
 }
+
+/* ===== overall grade calculator ===== */
+var GC={rows:[]};
+function gQ(){var sp=aq("gspec").value,sub=aq("gsub").value;return (sp==="legacy"&&QUAL_LEG[sub])||QUAL[sub]}
+function gList(){var sp=aq("gspec").value,sub=aq("gsub").value;return (sp==="legacy"?LEGACY:SUBJECTS)[sub]||[]}
+function gB(code){return (aq("gspec").value==="legacy"?BND_LEG:BND_CUR)[code]}
+function gFillSubs(){var sp=aq("gspec").value,L=sp==="legacy"?LEGACY:SUBJECTS,B=sp==="legacy"?BND_LEG:BND_CUR,sel=aq("gsub"),keep=sel.value||st.subject;sel.innerHTML="";
+  Object.keys(L).forEach(function(k){var q=(sp==="legacy"&&QUAL_LEG[k])||QUAL[k];if(!q||q.linear||NEW[k])return;if(!L[k].every(function(u){return B[u[0]]}))return;var o=document.createElement("option");o.value=o.textContent=k;sel.appendChild(o)});
+  if([].some.call(sel.options,function(o){return o.value===keep}))sel.value=keep;gFillCombos()}
+function gFillCombos(){var q=gQ(),L=gList(),sel=aq("gcombo"),lev=aq("glev").value;sel.innerHTML="";if(!q)return;
+  var opts=q[lev]||[],MU=myUnits(aq("gsub").value,aq("gspec").value),pre=0;
+  opts.forEach(function(o,i){var op=document.createElement("option");op.value=String(i);op.textContent=o.map(function(n){return (L[n-1]&&L[n-1][2])||"Unit "+n}).join(", ");sel.appendChild(op);if(MU&&o.every(function(n){return MU.indexOf(n)>-1}))pre=pre||i+1});
+  if(pre)sel.value=String(pre-1);gRows()}
+function gRows(){var q=gQ(),L=gList(),box=aq("gunits"),old={};GC.rows.forEach(function(r){old[r.code]=r.inp.value});box.innerHTML="";GC.rows=[];if(!q)return;
+  var o=(q[aq("glev").value]||[])[Number(aq("gcombo").value)||0]||[],raw=aq("gmode").value==="raw",isAL=aq("glev").value==="AL",star=isAL?starUnits(q,o):[];
+  o.forEach(function(n){var u=L[n-1],b=gB(u[0]);if(!b)return;var row=document.createElement("label");row.className="grow";
+    var nm=document.createElement("span");nm.className="gname";nm.textContent=(u[2]||"Unit "+n)+(star.indexOf(n)>-1&&!q.starBest?" ★":"");
+    var inp=document.createElement("input");inp.type="number";inp.min="0";inp.step="1";inp.inputMode="numeric";inp.max=String(raw?b[0]:b[1]);inp.placeholder=raw?"0 to "+b[0]:"0 to "+b[1];inp.value=old[u[0]]||"";
+    var sub=document.createElement("span");sub.className="gmax";sub.textContent=raw?"/ "+b[0]+" raw":"/ "+b[1]+" UMS";
+    inp.oninput=gRun;row.appendChild(nm);row.appendChild(inp);row.appendChild(sub);box.appendChild(row);GC.rows.push({n:n,code:u[0],b:b,inp:inp,star:star.indexOf(n)>-1})});
+  gRun()}
+function rawForUms(b,target){if(target<=0)return 0;if(target>b[1])return null;for(var r=0;r<=b[0];r++)if(umsCalc(b,r)>=target)return r;return null}
+function gRun(){var out=aq("gres"),q=gQ();if(!q||!GC.rows.length){out.textContent="Choose a subject.";return}
+  var raw=aq("gmode").value==="raw",isAL=aq("glev").value==="AL",tot=0,max=0,blank=[],bad="",stT=0,stM=0,vals=[];
+  GC.rows.forEach(function(r){var v=r.inp.value.trim(),lim=raw?r.b[0]:r.b[1];max+=r.b[1];if(v===""){blank.push(r);return}var x=Number(v);
+    if(!isFinite(x)||x<0||x>lim||x!==Math.round(x)){bad=bad||"Use whole numbers from 0 to "+lim+" for "+r.inp.previousSibling.textContent.replace(" ★","")+".";return}
+    var u=raw?umsCalc(r.b,x):x;r.ums=u;tot+=u;vals.push({r:r,u:u})});
+  if(bad){out.textContent=bad;return}
+  var lvl=isAL?"A level":"AS",h="";
+  var starOf=function(get){var units=GC.rows.map(function(r){return r.n});return starScore(q,units,function(n){var r=GC.rows.filter(function(x){return x.n===n})[0];var u=get(r);return u==null?null:{t:u,m:r.b[1]}})};
+  if(!blank.length){var pct=tot/max*100,g=letter(tot,max),sc=isAL?starOf(function(r){return r.ums}):null,a2p=sc&&sc.m?sc.t/sc.m*100:null;if(isAL&&g==="A"&&a2p!=null&&a2p>=90)g="A*";
+    h="<b>"+g+"</b> "+lvl+" &middot; "+tot+" / "+max+" UMS ("+Math.round(pct)+"%)";
+    if(isAL&&sc&&sc.m)h+="<br><span class=\"snote\">A* check: "+starName(q)+" "+Math.round(sc.t)+" / "+sc.m+" UMS ("+Math.round(a2p)+"%, needs 90%) and an overall A ("+Math.round(max*.8)+" UMS). "+(g==="A*"?"✓ Both met.":g==="A"?"You have the A, but not 90% on "+starName(q,true)+": "+Math.ceil(sc.m*.9-sc.t)+" more UMS needed there.":"")+"</span>";
+    var nx=["E","D","C","B","A"],cuts={E:.4,D:.5,C:.6,B:.7,A:.8},ng=null;for(var i=0;i<nx.length;i++)if(pct<cuts[nx[i]]*100){ng=nx[i];break}
+    if(ng)h+="<br><span class=\"snote\">"+Math.ceil(max*cuts[ng]-tot)+" more UMS in total would get a "+ng+".</span>"}
+  else{h="<b>"+tot+"</b> / "+(max-blank.reduce(function(t,r){return t+r.b[1]},0))+" UMS so far &middot; "+blank.length+" unit"+(blank.length>1?"s":"")+" left ("+blank.map(function(r){return r.inp.previousSibling.textContent.replace(" ★","")}).join(", ")+")";}
+  var tg=aq("gtg").value;
+  if(tg&&blank.length){var need=Math.ceil(max*(tg==="A*"?.8:{A:.8,B:.7,C:.6,D:.5,E:.4}[tg]))-tot,bm=blank.reduce(function(t,r){return t+r.b[1]},0),per={};
+    if(tg==="A*"&&isAL&&!q.starBest){var sE=0,sM=0,sBm=0;GC.rows.forEach(function(r){if(!r.star)return;sM+=r.b[1];if(r.inp.value.trim()!=="")sE+=r.ums;else sBm+=r.b[1]});
+      var sNeed=Math.max(0,Math.ceil(sM*.9)-sE),ps=sBm?sNeed/sBm:0;if(sNeed>sBm){h+="<br><span class=\"snote warn\">An A* isn’t possible any more: "+starName(q,true)+" can’t reach 90% even with full marks on what’s left.</span>";out.innerHTML=h;return}
+      var sGet=0;blank.forEach(function(r){if(r.star){per[r.code]=Math.ceil(r.b[1]*ps);sGet+=per[r.code]}});var rest=need-sGet,nBm=blank.reduce(function(t,r){return t+(r.star?0:r.b[1])},0);
+      blank.forEach(function(r){if(!r.star)per[r.code]=nBm?Math.max(0,Math.ceil(r.b[1]*Math.max(0,rest)/nBm)):0});
+      if(!nBm&&rest>0)blank.forEach(function(r){per[r.code]=Math.max(per[r.code],Math.ceil(r.b[1]*need/bm))})}
+    else blank.forEach(function(r){per[r.code]=Math.max(0,Math.ceil(r.b[1]*need/bm))});
+    var imp=blank.some(function(r){return per[r.code]>r.b[1]});
+    if(need<=0&&!(tg==="A*"&&isAL))h+="<br><span class=\"snote\">✓ You already have enough UMS for "+(/^(A|E)$/.test(tg)?"an ":"a ")+tg+", even with 0 on the units left.</span>";
+    else if(imp)h+="<br><span class=\"snote warn\">A "+tg+" needs "+need+" more UMS, but only "+bm+" are left. It can’t be reached with these units.</span>";
+    else{h+="<br><span class=\"snote\">For "+(/^(A\*?|E)$/.test(tg)?"an":"a")+" "+tg+" you need about:</span><ul class=\"gneed\">";
+      blank.forEach(function(r){var rr=rawForUms(r.b,per[r.code]);h+="<li><b>"+r.inp.previousSibling.textContent.replace(" ★","")+"</b>: "+per[r.code]+" / "+r.b[1]+" UMS ("+Math.round(per[r.code]/r.b[1]*100)+"%)"+(rr!=null?", about "+rr+" / "+r.b[0]+" raw marks":"")+"</li>"});
+      h+="</ul><span class=\"snote\">Spread evenly by UMS"+(tg==="A*"&&isAL&&!q.starBest?", with 90% on "+starName(q,true):"")+". Doing better on one unit means you need less on another.</span>"}}
+  if(tg==="A*"&&!isAL)h+="<br><span class=\"snote\">A* is only awarded for the full A level. Switch Qualification to A level.</span>";
+  if(q.starBest&&isAL&&tg==="A*")h+="<br><span class=\"snote\">For Further Maths, the A* also needs 90% across your best three A2 units.</span>";
+  h+="<br><span class=\"snote\">Estimate, not an official result.</span>";out.innerHTML=h}
+function gFill(){var sp=aq("gspec").value,sub=aq("gsub").value,raw=aq("gmode").value==="raw";var per={};
+  withSS(sub,sp,function(){var rows=[];allPapers().forEach(function(p){if(!saved.done[p.id]||saved.score[p.id]==null)return;var b=bnd(p);if(!b)return;var u=umsFor(p,saved.score[p.id]);if(u==null)return;var ts=0;(saved.attempts[p.id]||[]).forEach(function(x){if(x.ts>ts)ts=x.ts});rows.push({code:p.code,u:u,raw:saved.score[p.id],ts:ts})});
+    rows.sort(function(a,b){return b.ts-a.ts}).forEach(function(r){var e=per[r.code]||(per[r.code]={u:0,raw:0,k:0});if(e.k<PER_UNIT){e.u+=r.u;e.raw+=r.raw;e.k++}})});
+  var n=0;GC.rows.forEach(function(r){var e=per[r.code];if(e){r.inp.value=String(Math.round(raw?e.raw/e.k:e.u/e.k));n++}else r.inp.value=""});gRun();
+  if(!n)aq("gres").textContent="You haven’t marked any papers for these units yet, so there’s nothing to fill in.";}
+function uTab(k){var one=k===1;aq("upane1").hidden=!one;aq("upane2").hidden=one;aq("ut1").setAttribute("aria-selected",one?"true":"false");aq("ut2").setAttribute("aria-selected",one?"false":"true");aq("ut1").tabIndex=one?0:-1;aq("ut2").tabIndex=one?-1:0;
+  if(!one&&!aq("gsub").options.length){if(st.spec==="legacy")aq("gspec").value="legacy";gFillSubs();var tg=saved.targets[aq("gsub").value+".grade"];if(tg)aq("gtg").value=tg;gRun()}}
+(function(){aq("ut1").onclick=function(){uTab(1)};aq("ut2").onclick=function(){uTab(2)};
+  [aq("ut1"),aq("ut2")].forEach(function(t,i){t.onkeydown=function(e){if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();var k=i?1:2;uTab(k);aq("ut"+k).focus()}}});
+  aq("gspec").onchange=gFillSubs;aq("gsub").onchange=function(){var tg=saved.targets[aq("gsub").value+".grade"];aq("gtg").value=tg||"";gFillCombos()};aq("glev").onchange=gFillCombos;aq("gcombo").onchange=gRows;aq("gmode").onchange=function(){GC.rows.forEach(function(r){r.inp.value=""});gRows()};aq("gtg").onchange=gRun;
+  aq("gfill").onclick=gFill;aq("gclear").onclick=function(){GC.rows.forEach(function(r){r.inp.value=""});gRun()}})();
 var UB={code:null,def:null};
 function uUnits(){var spec=aq("uspec").value,sub=aq("usub").value,L=(spec==="legacy"?LEGACY:SUBJECTS)[sub]||[],B=spec==="legacy"?BND_LEG:BND_CUR;return L.map(function(u,i){return {code:u[0],label:(u[2]||"Unit "+(i+1))+" · "+u[0]+" · "+u[1]}}).filter(function(u){return B[u.code]})}
 function uFillSubs(){
@@ -3322,12 +3514,14 @@ function uRun(){
   var u=umsCalc(b,raw),names=b.length===8?["A*","A","B","C","D","E"]:["A","B","C","D","E"],g="U";
   for(var i=0;i<names.length;i++)if(raw>=b[2+i]){g=names[i];break}
   var changed=b.some(function(v,i){return v!==UB.def[i]});
-  out.innerHTML="<b>"+u+"</b> / "+b[1]+" UMS &middot; unit grade <b>"+g+"</b><br><span class=\"snote\">"+raw+" of "+b[0]+" raw marks ("+Math.round(raw/b[0]*100)+"%). "+(changed?"Using the boundaries you typed.":"Using the official "+bndSrc(UB.code,aq("uspec").value==="legacy")+" boundaries. For any other series this UMS is an estimate, because boundaries change every series: type that series\u2019 boundaries in above.")+" UMS is worked out between the boundaries, so it can be 1 or 2 off Pearson\u2019s own figure; the grade at each boundary is exact."+"</span>";
+  var nxt="",gi=names.indexOf(g);if(g!=="A*"&&!(g==="A"&&names[0]==="A")){var ng=gi<0?names.length-1:gi-1;if(ng>=0)nxt=" Next grade: "+names[ng]+" needs "+b[2+ng]+" raw, so "+(b[2+ng]-raw)+" more.";}
+  var tsub=aq("usub").value,ttg=saved.targets[tsub+".grade"];if(ttg){var tu=ttg==="A*"?(names[0]==="A*"?"A*":"A"):ttg,ti=names.indexOf(tu);if(ti>-1&&raw<b[2+ti])nxt+=" Your "+tsub+" target is "+ttg+": a unit "+tu+" needs "+b[2+ti]+" raw ("+(b[2+ti]-raw)+" more)"+(ttg==="A*"&&tu==="A"?"; an A* also depends on 90% across your A2 units":"")+".";else if(ti>-1)nxt+=" ✓ At or above your "+ttg+" target for this unit.";}
+  out.innerHTML="<b>"+u+"</b> / "+b[1]+" UMS &middot; unit grade <b>"+g+"</b><br><span class=\"snote\">"+raw+" of "+b[0]+" raw marks ("+Math.round(raw/b[0]*100)+"%)."+nxt+" "+(changed?"Using the boundaries you typed.":"Using the official "+bndSrc(UB.code,aq("uspec").value==="legacy")+" boundaries. For any other series this UMS is an estimate, because boundaries change every series: type that series\u2019 boundaries in above.")+" UMS is worked out between the boundaries, so it can be 1 or 2 off Pearson\u2019s own figure; the grade at each boundary is exact."+"</span>";
 }
 function openUms(){aq("umsm").hidden=false;lockSync();if(!aq("usub").options.length)uFillSubs();var tch=false;try{tch=matchMedia("(pointer:coarse)").matches}catch(e){}(tch?aq("uclose"):aq("umark")).focus()}
 function closeUms(){aq("umsm").hidden=true;lockSync();aq("umsbtn").focus()}
 (function(){
-  aq("umsbtn").onclick=openUms;aq("uclose").onclick=closeUms;
+  aq("umsbtn").onclick=function(){openUms()};aq("uclose").onclick=closeUms;
   aq("uspec").onchange=function(){aq("umark").value="";uFillSubs()};aq("usub").onchange=function(){aq("umark").value="";uFillUnits()};aq("uunit").onchange=function(){aq("umark").value="";uBounds()};aq("umark").oninput=uRun;aq("ureset").onclick=uBounds;
   document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!aq("umsm").hidden)closeUms()});
   aq("umsm").addEventListener("click",function(e){if(e.target===aq("umsm"))closeUms()});
