@@ -298,7 +298,24 @@ html.nodiff #list .diff{display:none}
 .abox label.setnum{flex-direction:row}.abox .setnum input{width:84px;padding:8px 10px}
 .hispick{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;align-items:center;margin:4px 0 10px}
 .hispick span{font-size:14px;font-weight:600}.hispick select{padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text);font:14px var(--sans);max-width:220px}
-:root{color-scheme:light dark}:root[data-theme="light"]{color-scheme:light}:root[data-theme="dark"]{color-scheme:dark}
+:root{color-scheme:light dark}
+@keyframes vcUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes vcFade{from{opacity:0}to{opacity:1}}
+@keyframes vcPop{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes vcStar{0%{transform:scale(1)}40%{transform:scale(1.35) rotate(-12deg)}100%{transform:scale(1)}}
+#list.vc-in .paper,#list.vc-in .unit,#list.vc-in .year{animation:vcUp .38s cubic-bezier(.2,.7,.3,1) both}
+#list.vc-in .paper:nth-child(2){animation-delay:.04s}#list.vc-in .paper:nth-child(3){animation-delay:.08s}#list.vc-in .paper:nth-child(4){animation-delay:.12s}#list.vc-in .paper:nth-child(5){animation-delay:.16s}#list.vc-in .paper:nth-child(n+6){animation-delay:.2s}
+#home:not([hidden]) .scard{animation:vcUp .45s cubic-bezier(.2,.7,.3,1) both}
+#home .scard:nth-child(2){animation-delay:.03s}#home .scard:nth-child(3){animation-delay:.06s}#home .scard:nth-child(4){animation-delay:.09s}#home .scard:nth-child(5){animation-delay:.12s}#home .scard:nth-child(6){animation-delay:.15s}#home .scard:nth-child(n+7){animation-delay:.18s}
+#app:not([hidden]){animation:vcFade .25s ease both}
+@media (min-width:700px){.amodal:not([hidden]){animation:vcFade .18s ease both}.amodal:not([hidden]) .abox{animation:vcPop .24s cubic-bezier(.2,.8,.3,1) both}}
+.btn:active,.chip:active,.tab:active,.vc-chip:active,.mnav button:active,.gbtn:active{transform:scale(.96)}
+.star.pop{animation:vcStar .35s ease}
+.pbar i{transition:width .6s cubic-bezier(.2,.7,.3,1)}
+.paper:hover{box-shadow:0 6px 18px rgba(80,40,10,.10)}
+.mnav button svg{transition:transform .2s}.mnav button[aria-current="page"] svg,.mnav button.on svg{transform:translateY(-2px)}
+body{transition:background-color .25s,color .25s}
+@media (prefers-reduced-motion:reduce){#list.vc-in .paper,#list.vc-in .unit,#list.vc-in .year,#home .scard,#app,.amodal,.amodal .abox,.star.pop{animation:none!important}.btn:active,.chip:active,.tab:active,.vc-chip:active,.mnav button:active,.gbtn:active{transform:none}}:root[data-theme="light"]{color-scheme:light}:root[data-theme="dark"]{color-scheme:dark}
 #cfm{z-index:120}
 #setbtn{display:inline-flex;align-items:center;gap:6px}#setbtn svg{flex:none}
 .setbox{max-width:560px}
@@ -956,7 +973,7 @@ html{scroll-padding-top:calc(56px + env(safe-area-inset-top,0px))}
       <div class="vc-chips" id="setsubj"></div>
       <label class="tog"><input type="checkbox" id="setonly"><span>Show only my subjects on the papers page</span></label></section>
     <section class="setsec" id="setunitsec" aria-labelledby="sh-units"><h3 id="sh-units">My units and options</h3>
-      <p class="setnote">For each subject you&rsquo;ve chosen, pick the units (and History options) you&rsquo;re taking. Only those papers are listed and counted in My progress.</p>
+      <p class="setnote">For subjects where you choose what to sit (Maths units, History options), pick yours here. Only those papers are listed and counted in My progress.</p>
       <div id="setunits"></div></section>
     <section class="setsec" aria-labelledby="sh-papers"><h3 id="sh-papers">Papers page</h3>
       <div class="seg" role="radiogroup" aria-label="Order of papers">
@@ -1498,8 +1515,9 @@ function tabs(){
 function render(){
   try{renderList()}finally{if(kbPick){var k=document.querySelector('.paper[data-pid="'+kbPick.replace(/"/g,"")+'"]');kbPick=null;if(k)k.focus()}}
 }
+var vcListKey="";
 function renderList(){
-  var list=document.getElementById("list");list.innerHTML="";PANELS={};TIP=tipHTML();
+  var list=document.getElementById("list");var lk=[st.subject,st.spec,st.unit,st.status,st.q,st.session,st.diff].join("|");if(lk!==vcListKey){vcListKey=lk;list.classList.remove("vc-in");void list.offsetWidth;list.classList.add("vc-in");clearTimeout(window.vcInT);window.vcInT=setTimeout(function(){list.classList.remove("vc-in")},900)}list.innerHTML="";PANELS={};TIP=tipHTML();
   var q=st.q.trim().toLowerCase(),MU=myUnits(st.subject,st.spec),qs=serialOf(q);
   var items=allPapers().filter(function(p){
     if(qs)return SERIALS[qs]===p.id;
@@ -1902,7 +1920,7 @@ function applyTheme(){var t=SET.theme==="system"?null:(SET.theme==="dark"?"dark"
   document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){var light=/light/.test(m.getAttribute("media")||"");m.setAttribute("content",t?(t==="dark"?"#1a120d":"#c8402a"):(light?"#c8402a":"#1a120d"))})}
 applyTheme();
 /* ===== the units each student is taking (Maths has more units than an A level needs) ===== */
-function unitRules(sub,spec){var Q=spec==="legacy"?QUAL_LEG:spec==="current"?QUAL:null,L=spec==="legacy"?LEGACY:spec==="current"?SUBJECTS:null,q=Q&&Q[sub];if(!L||!L[sub]||L[sub].length<2)return null;return q&&q.AL&&q.AL.length>1?q:{free:true}}
+function unitRules(sub,spec){var Q=spec==="legacy"?QUAL_LEG:spec==="current"?QUAL:null,L=spec==="legacy"?LEGACY:spec==="current"?SUBJECTS:null,q=Q&&Q[sub];if(!L||!L[sub]||L[sub].length<2)return null;return q&&q.AL&&q.AL.length>1?q:null}
 function unitKey(sub,spec){return sub+(spec==="legacy"?".legacy":"")+".units"}
 function myUnits(sub,spec){if(!unitRules(sub,spec))return null;var v=saved.targets[unitKey(sub,spec)];if(!v)return null;
   var a=String(v).split(",").map(Number).filter(function(n){return n>=1&&n<=20});return a.length?a:null}
@@ -1923,7 +1941,7 @@ function card(p){
   var mk=marksFor(p);
   l.innerHTML='<div class="code">'+p.label+' · '+p.code+'</div><div class="name">'+p.name+'</div><div class="marks">'+(mk?'Out of '+mk+' marks'+(p.code.indexOf("YLA1")===0?' (200 with the other paper)':''):'Total marks not confirmed')+' · '+(durFor(p)?fmtDur(durFor(p)):'time not confirmed')+'</div>'+diffHTML(p);
   var s=document.createElement("button");s.className="star"+(saved.saved[p.id]?" on":"");s.textContent="★";s.setAttribute("aria-label","Save "+p.label+" · "+p.code+", "+p.session+" "+p.year);
-  s.onclick=function(){saved.saved[p.id]=!saved.saved[p.id];if(!saved.saved[p.id])delete saved.saved[p.id];persist();render()};
+  s.onclick=function(){saved.saved[p.id]=!saved.saved[p.id];var on=!!saved.saved[p.id];if(!on)delete saved.saved[p.id];persist();render();if(on){var n=document.querySelector('.paper[data-pid="'+p.id+'"] .star');if(n)n.classList.add("pop")}};
   var gA=saved.attempts[p.id]||[],gb=document.createElement("button");gb.type="button";gb.className="gbtn"+(gA.length?" has":"");
   gb.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/><circle cx="19" cy="8" r="1.3" fill="currentColor"/></svg>'+(gA.length>1?'<span class="gn" aria-hidden="true">'+gA.length+'</span>':'');
   gb.setAttribute("aria-label","Progress graph for "+p.label+" · "+p.code+", "+p.session+" "+p.year+(gA.length?" ("+gA.length+" attempt"+(gA.length>1?"s":"")+")":""));gb.title="See your progress on this paper";
@@ -2406,8 +2424,9 @@ function renderSettings(){
   aq("setonly").checked=!!SET.onlyMine;aq("sethide").checked=!!SET.hideNoCopy;aq("setsound").checked=SET.sound!==false;aq("setvib").checked=SET.vibrate!==false;
   var ub=aq("setunits");ub.innerHTML="";
   var chosen=Array.isArray(saved.prefs.subjects)?saved.prefs.subjects:[],pl=[];
-  Object.keys(SUBJECTS).forEach(function(sub){if(chosen.indexOf(sub)<0&&!myUnits(sub,"current")&&!myUnits(sub,"legacy"))return;pl.push([sub,"current",SUBJECTS]);if(LEGACY[sub])pl.push([sub,"legacy",LEGACY])});
-  if(!pl.length){var hn0=document.createElement("p");hn0.className="ustat";hn0.textContent="Choose your subjects under My subjects first. Then you can pick the units you\u2019re taking for each one here.";ub.appendChild(hn0)}
+  Object.keys(SUBJECTS).forEach(function(sub){if(chosen.indexOf(sub)<0&&!myUnits(sub,"current")&&!myUnits(sub,"legacy"))return;if(unitRules(sub,"current"))pl.push([sub,"current",SUBJECTS]);if(LEGACY[sub]&&unitRules(sub,"legacy"))pl.push([sub,"legacy",LEGACY])});
+  var hasHis=SUBJECTS.History&&(chosen.indexOf("History")>-1||hisOpts().some(function(x){return x}));
+  if(!pl.length&&!hasHis){var hn0=document.createElement("p");hn0.className="ustat";hn0.textContent=chosen.length?"Your subjects have a fixed set of units, so there\u2019s nothing to choose. Maths units and History options appear here when you pick those subjects.":"Choose your subjects under My subjects first. Maths lets you pick your units and History lets you pick your options.";ub.appendChild(hn0)}
   pl.forEach(function(z){var sub=z[0],spec=z[1],q=unitRules(sub,spec),L=z[2][sub];if(!q||!L)return;
     var need=q.free?0:q.AL[0].length,MU=myUnits(sub,spec)||[],w=document.createElement("div");w.className="unitpick";
     var h=document.createElement("b");h.textContent=sub+(LEGACY[sub]?(spec==="legacy"?" (legacy spec, 2014 to 2018)":" (current spec)"):"");w.appendChild(h);
@@ -2426,7 +2445,7 @@ function renderSettings(){
     if(MU.length){var clr=document.createElement("button");clr.type="button";clr.className="btn";clr.textContent="Show all units again";clr.style.marginTop="6px";clr.onclick=function(){setMyUnits(sub,spec,null);renderSettings();if(st.subject===sub){tabs();render()}};w.appendChild(clr)}
     ub.appendChild(w)});
   /* History: one option per unit */
-  if(SUBJECTS.History&&(chosen.indexOf("History")>-1||hisOpts().some(function(x){return x}))){var hw=document.createElement("div");hw.className="unitpick";var hh=document.createElement("b");hh.textContent="History options";hw.appendChild(hh);
+  if(hasHis){var hw=document.createElement("div");hw.className="unitpick";var hh=document.createElement("b");hh.textContent="History options";hw.appendChild(hh);
     var hp=document.createElement("div");hp.className="hispick";var ho=hisOpts();
     SUBJECTS.History.forEach(function(u,i){var lb=document.createElement("span");lb.textContent="Unit "+(i+1);lb.id="hisl"+i;var sel=document.createElement("select");sel.setAttribute("aria-labelledby","hisl"+i);
       [["","All options"],["A","Option A"],["B","Option B"],["C","Option C"],["D","Option D"]].forEach(function(x){var op=document.createElement("option");op.value=x[0];op.textContent=x[1];sel.appendChild(op)});
