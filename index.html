@@ -14,7 +14,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="VC Papers">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<script>try{var vcS=JSON.parse(localStorage.getItem("pp-settings")||"{}");if(vcS&&(vcS.theme==="dark"||vcS.theme==="light"))document.documentElement.setAttribute("data-theme",vcS.theme)}catch(e){}</script>
+<script>try{var vcS=JSON.parse(localStorage.getItem("pp-settings")||"{}")||{},vcR=document.documentElement;if(vcS.theme!=="system")vcR.setAttribute("data-theme",vcS.theme==="dark"?"dark":"light");if(/^(ocean|forest|plum)$/.test(vcS.accent))vcR.setAttribute("data-accent",vcS.accent);if(vcS.compact)vcR.classList.add("compact");if(vcS.calm)vcR.classList.add("calm");if(vcS.noDiff)vcR.classList.add("nodiff")}catch(e){vcR&&vcR.setAttribute("data-theme","light")}</script>
 <meta name="theme-color" content="#c8402a" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1a120d" media="(prefers-color-scheme: dark)">
 <meta name="description" content="Edexcel IAL past papers and mark schemes in one place, with difficulty ratings, a UMS calculator, an exam timer and progress tracking.">
@@ -276,10 +276,33 @@ body.modal-open{overflow:hidden}
 .abox input{padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text);font:15px var(--sans)}
 .abox input:focus{outline:2px solid var(--accent);outline-offset:1px}
 .amsg{min-height:18px;color:var(--accent);font-size:13px}.amsg.good{color:var(--ok)}
+:root[data-accent="ocean"]{--accent:#1d5ea8;--accent-t:#fff;--glow1:rgba(29,94,168,.10)}
+:root[data-accent="forest"]{--accent:#2b7a4b;--accent-t:#fff;--glow1:rgba(43,122,75,.10)}
+:root[data-accent="plum"]{--accent:#8a3a8f;--accent-t:#fff;--glow1:rgba(138,58,143,.10)}
+:root[data-theme="dark"][data-accent="ocean"]{--accent:#6ea9ee;--accent-t:#0b1626;--glow1:rgba(110,169,238,.16)}
+:root[data-theme="dark"][data-accent="forest"]{--accent:#6cc58a;--accent-t:#0b1f12;--glow1:rgba(108,197,138,.16)}
+:root[data-theme="dark"][data-accent="plum"]{--accent:#d18ad7;--accent-t:#2a0f2c;--glow1:rgba(209,138,215,.16)}
+@media (prefers-color-scheme:dark){:root:not([data-theme])[data-accent="ocean"]{--accent:#6ea9ee;--accent-t:#0b1626}:root:not([data-theme])[data-accent="forest"]{--accent:#6cc58a;--accent-t:#0b1f12}:root:not([data-theme])[data-accent="plum"]{--accent:#d18ad7;--accent-t:#2a0f2c}}
+html.compact #list .paper{padding:8px 10px;margin-bottom:6px}html.compact #list .paper .name{font-size:12.5px}html.compact #list .acts .btn{padding:5px 9px;font-size:13px}html.compact #list .acts{gap:5px;margin-top:6px}html.compact #list{gap:6px}
+html.calm *,html.calm *::before,html.calm *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+html.nodiff #list .diff{display:none}
+.swatches{display:flex;gap:8px;flex-wrap:wrap}
+.swatches label{position:relative}.swatches input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.swatches span{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 12px 0 8px;border:1px solid var(--line);border-radius:999px;background:var(--bg);font:600 14px var(--sans);color:var(--text)}
+.swatches i{width:20px;height:20px;border-radius:50%;display:block;border:2px solid rgba(255,255,255,.6)}
+.swatches input:checked+span{border-color:var(--text);box-shadow:0 0 0 1px var(--text)}
+.swatches input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
+.abox .swatches label{display:block}.abox .swatches input{padding:0}
+.setacct{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:2px 0 6px}
+.setacct p{margin:0 0 8px;font-size:14px}.setacct .st{font-size:12.5px;color:var(--muted);margin:-4px 0 10px}
+.setbtns{display:flex;gap:8px;flex-wrap:wrap}.setbtns .btn{min-height:40px}
+.setnum{display:flex;align-items:center;gap:10px;margin:8px 0;font:500 14px var(--sans)}
+.abox label.setnum{flex-direction:row}.abox .setnum input{width:84px;padding:8px 10px}
+.hispick{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;align-items:center;margin:4px 0 10px}
+.hispick span{font-size:14px;font-weight:600}.hispick select{padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text);font:14px var(--sans);max-width:220px}
 :root{color-scheme:light dark}:root[data-theme="light"]{color-scheme:light}:root[data-theme="dark"]{color-scheme:dark}
 #cfm{z-index:120}
 #setbtn{display:inline-flex;align-items:center;gap:6px}#setbtn svg{flex:none}
-@media (max-width:699px){.acct>#setbtn{display:inline-flex!important;position:absolute;top:calc(10px + env(safe-area-inset-top,0px));right:12px;z-index:6;width:44px;height:44px;padding:0;border-radius:50%;box-shadow:none}#setbtn .st{display:none}#app>.bar{padding-right:52px}}
 .setbox{max-width:560px}
 .setsec{border-top:1px solid var(--line);padding:14px 0 6px;margin-top:6px}.setsec:first-of-type{border-top:0;margin-top:0}
 .setsec h3{font:700 16px var(--serif);margin:0 0 8px}
@@ -405,6 +428,8 @@ body.modal-open{overflow:hidden}
 body{font-family:var(--sans);background:radial-gradient(760px 380px at 100% -6%,var(--glow1),transparent 70%),radial-gradient(640px 360px at -6% 0%,var(--glow2),transparent 70%),var(--bg);background-repeat:no-repeat;-webkit-font-smoothing:antialiased}
 h1,.pick,.year,.scard .sn,.unit,.brand{font-family:var(--serif)}
 .v{color:var(--accent)}.c{color:var(--caramel-t)}
+:root[data-accent] .v{color:#c8402a}:root[data-accent][data-theme="dark"] .v{color:#ee5a3c}@media (prefers-color-scheme:dark){:root[data-accent]:not([data-theme]) .v{color:#ee5a3c}}
+:root[data-accent] #sain,:root[data-accent] #acctbtn{background:var(--accent);border-color:var(--accent);color:var(--accent-t)}:root[data-accent] #sain:hover{filter:brightness(.92)}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 button,.tab,.chip,.btn,.scard,.paper{transition:background .15s,border-color .15s,transform .15s,box-shadow .15s}
 .eyebrow{font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--caramel-t);margin:0 0 8px}
@@ -736,7 +761,7 @@ html{scroll-padding-top:calc(56px + env(safe-area-inset-top,0px))}
         <details><summary>Do I need an account?</summary><p>No. Everything works as a guest and your progress is saved in your browser. A free account (username or email and a password) keeps your progress on every device. No email is sent.</p></details>
         <details><summary>I forgot my password. What can I do?</summary><p>Tap <b>Sign in</b>, then <b>Forgot your password?</b>, and enter your username or email and the recovery code you saved when you made your account. You can make a new code any time from the account menu.</p></details>
         <details><summary>How do I delete my account?</summary><p>Sign in, open the account menu (the button with your username, at the top of the page or on the bottom bar on a phone) and choose <b>Delete account</b>. You'll be asked to type <b>delete</b> and then your password, so it can't happen by accident. Your account, progress, targets and recovery code are deleted for good. To keep a copy, export your progress first from <b>My progress</b>, then <b>Save or restore my data</b>.</p></details>
-         <details><summary>Is there a dark mode? Where are the settings?</summary><p>Yes. Open <b>Settings</b> (the gear button at the top of the page) and choose <b>Dark</b>, <b>Light</b> or <b>Match my device</b>. Settings is also where you pick your subjects, choose the Maths units you&rsquo;re taking, hide papers with no copy online, and turn the timer&rsquo;s alarm sound and vibration on or off.</p></details>
+         <details><summary>Is there a dark mode? Where are the settings?</summary><p>Yes. The site starts in <b>Light</b>. Open <b>Settings</b> (the gear button at the top of the page, or <b>Settings</b> in the bar at the bottom on a phone) and choose <b>Dark</b> or <b>Match my device</b>. In Settings you can also pick a highlight colour, use compact cards, turn off animations, choose your subjects, your Maths units and History options, sort papers oldest first, hide difficulty ratings, set the default timer length, get a 5-minute warning, and manage your account.</p></details>
          <details><summary>Can I use it on my phone and my computer?</summary><p>Yes. Sign in with the same username or email on each device and your progress, scores and targets sync between them. As a guest, progress stays in the browser where you saved it.</p></details>
          <details><summary>What happens to my progress if I clear my browser?</summary><p>As a guest, clearing your browser's data or using private browsing removes your progress, so export a copy from <b>My progress</b>, then <b>Save or restore my data</b>. With an account, your progress is safe and comes back when you sign in again.</p></details>
          <details><summary>Is my data private?</summary><p>Accounts store only your username or email, your progress and settings. Passwords and recovery codes are stored scrambled and nobody can read them. There are no ads or tracking. Feedback is anonymous unless you add a name. You can export your progress or use the site without an account.</p></details>
@@ -914,26 +939,46 @@ html{scroll-padding-top:calc(56px + env(safe-area-inset-top,0px))}
   <div class="abox setbox" role="dialog" aria-modal="true" aria-labelledby="settitle">
     <button class="aclose" id="setclose" type="button" aria-label="Close">&times;</button>
     <h2 id="settitle">Settings</h2>
+    <section class="setsec" aria-labelledby="sh-acct"><h3 id="sh-acct">Account</h3><div class="setacct" id="setacct"></div></section>
     <section class="setsec" aria-labelledby="sh-look"><h3 id="sh-look">Appearance</h3>
-      <div class="seg" role="radiogroup" aria-labelledby="sh-look">
-        <label><input type="radio" name="theme" value="system"><span>Match my device</span></label>
+      <div class="seg" role="radiogroup" aria-label="Colour mode">
         <label><input type="radio" name="theme" value="light"><span>Light</span></label>
         <label><input type="radio" name="theme" value="dark"><span>Dark</span></label>
-      </div></section>
+        <label><input type="radio" name="theme" value="system"><span>Match my device</span></label>
+      </div>
+      <p class="setnote" style="margin-top:12px">Highlight colour</p>
+      <div class="swatches" role="radiogroup" aria-label="Highlight colour">
+        <label><input type="radio" name="accent" value=""><span><i style="background:#d3341b"></i>Vermillion</span></label>
+        <label><input type="radio" name="accent" value="ocean"><span><i style="background:#1d5ea8"></i>Ocean</span></label>
+        <label><input type="radio" name="accent" value="forest"><span><i style="background:#2b7a4b"></i>Forest</span></label>
+        <label><input type="radio" name="accent" value="plum"><span><i style="background:#8a3a8f"></i>Plum</span></label>
+      </div>
+      <label class="tog"><input type="checkbox" id="setcompact"><span>Compact paper cards (fit more on screen)</span></label>
+      <label class="tog"><input type="checkbox" id="setcalm"><span>Turn off animations</span></label></section>
     <section class="setsec" aria-labelledby="sh-subj"><h3 id="sh-subj">My subjects</h3>
       <p class="setnote">My progress shows only these subjects.</p>
       <div class="vc-chips" id="setsubj"></div>
       <label class="tog"><input type="checkbox" id="setonly"><span>Show only my subjects on the papers page</span></label></section>
-    <section class="setsec" id="setunitsec" aria-labelledby="sh-units"><h3 id="sh-units">My units</h3>
-      <p class="setnote">Pick the units you&rsquo;re taking. Only those papers are listed and counted in My progress.</p>
+    <section class="setsec" id="setunitsec" aria-labelledby="sh-units"><h3 id="sh-units">My units and options</h3>
+      <p class="setnote">Pick the units or options you&rsquo;re taking. Only those papers are listed and counted in My progress.</p>
       <div id="setunits"></div></section>
-    <section class="setsec" aria-labelledby="sh-papers"><h3 id="sh-papers">Papers</h3>
+    <section class="setsec" aria-labelledby="sh-papers"><h3 id="sh-papers">Papers page</h3>
+      <div class="seg" role="radiogroup" aria-label="Order of papers">
+        <label><input type="radio" name="order" value=""><span>Newest first</span></label>
+        <label><input type="radio" name="order" value="old"><span>Oldest first</span></label>
+      </div>
+      <label class="tog"><input type="checkbox" id="setlast"><span>Open my last subject when I visit the site</span></label>
+      <label class="tog"><input type="checkbox" id="setdiff"><span>Show difficulty ratings</span></label>
       <label class="tog"><input type="checkbox" id="sethide"><span>Hide papers that have no copy online</span></label></section>
     <section class="setsec" aria-labelledby="sh-timer"><h3 id="sh-timer">Exam timer</h3>
+      <label class="setnum">Default length when a paper&rsquo;s time isn&rsquo;t known <input type="number" id="setmins" min="1" max="900" inputmode="numeric"> minutes</label>
+      <label class="tog"><input type="checkbox" id="setwarn"><span>Warn me 5 minutes before the end</span></label>
       <label class="tog"><input type="checkbox" id="setsound"><span>Play a sound when time is up</span></label>
-      <label class="tog"><input type="checkbox" id="setvib"><span>Vibrate when time is up (phones)</span></label></section>
-    <p class="setnote">Your subjects and units are saved to your account when you&rsquo;re signed in. The other settings are kept on this device.</p>
-    <button class="btn" id="setreset" type="button">Reset these settings</button>
+      <label class="tog"><input type="checkbox" id="setvib"><span>Vibrate when time is up (phones)</span></label>
+      <label class="tog"><input type="checkbox" id="setwake"><span>Keep the screen on while the timer runs</span></label></section>
+    <section class="setsec" aria-labelledby="sh-data"><h3 id="sh-data">Your data</h3>
+      <div class="setbtns"><button class="btn" id="setdata" type="button">Save or restore my data</button><button class="btn" id="setreset" type="button">Reset these settings</button></div>
+      <p class="setnote" style="margin-top:10px">Your subjects, units and options are saved to your account when you&rsquo;re signed in. The other settings are kept on this device.</p></section>
   </div>
 </div>
 <div class="amodal" id="syncm" hidden>
@@ -960,6 +1005,7 @@ html{scroll-padding-top:calc(56px + env(safe-area-inset-top,0px))}
   <button type="button" id="mnFilt" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg><span>Filters</span></button>
   <button type="button" id="mnProg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Progress</span></button>
   <button type="button" id="mnUms"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M12 12h2M16 12h0M8 16h2M12 16h2M16 16h0"/></svg><span>UMS</span></button>
+  <button type="button" id="mnSet"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>Settings</span></button>
   <button type="button" class="mn-acct" id="mnAcct" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span id="mnAcctT">Sign in</span></button>
 </nav>
 <div class="amodal" id="datam" hidden>
@@ -1119,7 +1165,7 @@ function cleanStore(o){
       arr.push({id:id,mark:lim(k,Math.round(a.mark)),ts:a.ts})}});
     if(arr.length)r.attempts[k]=arr;
   }
-  if(bareObj(o.targets))for(k in o.targets){x=o.targets[k];if(Object.keys(r.targets).length<100&&okId(k)&&((/\.grade$/.test(k)&&/^(A\*|[A-E])$/.test(x))||(/\.papers$/.test(k)&&((typeof x==="number"&&x===Math.round(x)&&x>=1&&x<=999)||x==="all"))||(/\.units$/.test(k)&&typeof x==="string"&&/^\d{1,2}(,\d{1,2}){0,19}$/.test(x))))r.targets[k]=x}
+  if(bareObj(o.targets))for(k in o.targets){x=o.targets[k];if(Object.keys(r.targets).length<100&&okId(k)&&((/\.grade$/.test(k)&&/^(A\*|[A-E])$/.test(x))||(/\.papers$/.test(k)&&((typeof x==="number"&&x===Math.round(x)&&x>=1&&x<=999)||x==="all"))||(/\.units$/.test(k)&&typeof x==="string"&&/^\d{1,2}(,\d{1,2}){0,19}$/.test(x))||(k==="History.options"&&typeof x==="string"&&/^[A-D-](,[A-D-]){3}$/.test(x))))r.targets[k]=x}
   if(bareObj(o.pick))for(k in o.pick)if(okId(k)&&typeof o.pick[k]==="string"&&o.pick[k].length<=40)r.pick[k]=o.pick[k];
   if(bareObj(o.prefs)&&Array.isArray(o.prefs.subjects))r.prefs.subjects=o.prefs.subjects.filter(function(x){return typeof x==="string"&&x.length<=40}).slice(0,40);
   if(typeof o._t==="number"&&isFinite(o._t))r._t=o._t;
@@ -1434,7 +1480,7 @@ function tabs(){
   var mineS=Array.isArray(saved.prefs.subjects)?saved.prefs.subjects:[];
   Object.keys(cur()).filter(function(k){return !SET.onlyMine||!mineS.length||mineS.indexOf(k)>-1||k===st.subject}).forEach(function(k){
     var b=document.createElement("button");b.className="tab"+(k===st.subject?" on":"");b.textContent=k;
-    b.onclick=function(){st.subject=k;st.unit=0;tabs();render();try{history.replaceState(null,"","#"+slug(k))}catch(e){}};el.appendChild(b);
+    b.onclick=function(){st.subject=k;st.unit=0;tabs();render();try{history.replaceState(null,"","#"+slug(k));localStorage.setItem("pp-last-subject",k)}catch(e){}};el.appendChild(b);
   });
   var uc=document.getElementById("units");uc.innerHTML="";
   var MU=myUnits(st.subject,st.spec);if(MU&&st.unit&&MU.indexOf(st.unit)<0)st.unit=0;
@@ -1477,11 +1523,11 @@ function renderList(){
   var all=allPapers().filter(function(p){return !MU||MU.indexOf(p.unit)>-1}),doneN=all.filter(function(p){return saved.done[p.id]}).length;
   var PT=(st.spec!=="older")?predictFor(st.subject,st.spec):null;
   document.getElementById("stat").textContent=items.length+" shown · "+doneN+" of "+all.length+" done in "+st.subject+(PT&&!PT.na&&!PT.locked?" · practice estimate "+PT.level+" "+PT.grade:"");
-  if(!items.length){list.innerHTML='<div class="empty">'+(/^p\d{4,6}[a-z]{0,2}$/i.test(q.replace(/\s+/g,""))?"No paper with that serial number is in this subject yet. Try the subject it belongs to, or search by unit and year.":"Nothing matches.")+'</div>';return}
+  if(!items.length){list.innerHTML='<div class="empty">'+(/^p\d{4,6}[a-z]{0,3}$/i.test(q.replace(/\s+/g,""))?"No paper with that serial number is in this subject yet. Try the subject it belongs to, or search by unit and year.":"Nothing matches.")+'</div>';return}
   var years=[];items.forEach(function(p){if(years.indexOf(p.year)<0)years.push(p.year)});
-  years.sort(function(a,b){return b-a}).forEach(function(y){
+  years.sort(function(a,b){return SET.oldFirst?a-b:b-a}).forEach(function(y){
     var h=document.createElement("div");h.className="year";h.setAttribute("role","heading");h.setAttribute("aria-level","2");h.textContent=y;list.appendChild(h);
-    (NEW[st.subject]?["Specimen"]:SESSIONS).forEach(function(s){
+    (NEW[st.subject]?["Specimen"]:(SET.oldFirst?SESSIONS.slice().reverse():SESSIONS)).forEach(function(s){
       var inS=items.filter(function(p){return p.year===y&&p.session===s});
       if(!inS.length)return;
       var sh=document.createElement("div");sh.className="unit";sh.setAttribute("role","heading");sh.setAttribute("aria-level","3");sh.textContent=NEW[st.subject]?"No past papers yet. First exams: IAS May/June 2027, IAL May/June 2028":s+" "+y;var inf=infoEl("hdr");sh.appendChild(inf);list.appendChild(sh);
@@ -1829,7 +1875,8 @@ function link(p,t,label){
 function hisBlock(p){
   var w=document.createElement("div");w.className="hopts";
   var lab=document.createElement("div");lab.className="hlab";lab.textContent="Choose your option";w.appendChild(lab);
-  HOPTS.forEach(function(o){
+  var myO=hisOpts()[p.unit-1];
+  HOPTS.filter(function(o){return !myO||o===myO}).forEach(function(o){
     var row=document.createElement("div");row.className="hrow";
     var n=document.createElement("span");n.className="hn";n.textContent="Option 1"+o;row.appendChild(n);
     ["QP","MS"].forEach(function(k){
@@ -1851,8 +1898,10 @@ function showScore(id){try{var nv=document.getElementById("mnav");if(!nv||getCom
 /* ===== settings kept on this device ===== */
 var SET=(function(){try{var o=JSON.parse(localStorage.getItem("pp-settings")||"{}");return o&&typeof o==="object"&&!Array.isArray(o)?o:{}}catch(e){return {}}})();
 function setSave(){try{localStorage.setItem("pp-settings",JSON.stringify(SET))}catch(e){}}
-function applyTheme(){var t=SET.theme==="dark"||SET.theme==="light"?SET.theme:null,r=document.documentElement;
+function applyTheme(){var t=SET.theme==="system"?null:(SET.theme==="dark"?"dark":"light"),r=document.documentElement;
   if(t)r.setAttribute("data-theme",t);else r.removeAttribute("data-theme");
+  if(/^(ocean|forest|plum)$/.test(SET.accent||""))r.setAttribute("data-accent",SET.accent);else r.removeAttribute("data-accent");
+  r.classList.toggle("compact",!!SET.compact);r.classList.toggle("calm",!!SET.calm);r.classList.toggle("nodiff",!!SET.noDiff);
   document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){var light=/light/.test(m.getAttribute("media")||"");m.setAttribute("content",t?(t==="dark"?"#1a120d":"#c8402a"):(light?"#c8402a":"#1a120d"))})}
 applyTheme();
 /* ===== the units each student is taking (Maths has more units than an A level needs) ===== */
@@ -1861,6 +1910,8 @@ function unitKey(sub,spec){return sub+(spec==="legacy"?".legacy":"")+".units"}
 function myUnits(sub,spec){if(!unitRules(sub,spec))return null;var v=saved.targets[unitKey(sub,spec)];if(!v)return null;
   var a=String(v).split(",").map(Number).filter(function(n){return n>=1&&n<=20});return a.length?a:null}
 function setMyUnits(sub,spec,a){var k=unitKey(sub,spec);if(a&&a.length)saved.targets[k]=a.slice().sort(function(x,y){return x-y}).join(",");else delete saved.targets[k];persist()}
+function hisOpts(){var v=String(saved.targets["History.options"]||"").split(",");return [0,1,2,3].map(function(i){return /^[A-D]$/.test(v[i]||"")?v[i]:""})}
+function setHisOpts(a){if(a.some(function(x){return x}))saved.targets["History.options"]=a.map(function(x){return x||"-"}).join(",");else delete saved.targets["History.options"];persist()}
 function card(p){
   var d=document.createElement("div");d.className="paper"+(selId===p.id?" sel":"");
   d.tabIndex=0;d.setAttribute("data-pid",p.id);d.setAttribute("role","group");d.setAttribute("aria-label",p.label+" · "+p.code+", "+p.session+" "+p.year);if(selId===p.id)d.setAttribute("aria-current","true");d.title="Press Enter to set the exam timer for this paper";
@@ -1868,7 +1919,7 @@ function card(p){
   d.onclick=function(e){
     if(e&&e.target&&e.target.closest&&e.target.closest("button,input,a,label"))return;
     if(tick){var tl=document.getElementById("tlabel"),old=tl.textContent;tl.textContent="Pause or reset the timer to switch papers";setTimeout(function(){tl.textContent=old},2500);return}
-    selId=p.id;var m=durFor(p);setClock(m||90,p,!!m);render();
+    selId=p.id;var m=durFor(p);setClock(m||SET.mins||90,p,!!m);render();
   };
   var top=document.createElement("div");top.className="top";
   var l=document.createElement("div");
@@ -1986,9 +2037,9 @@ document.getElementById("go").onclick=function(){
   if(tick){clearInterval(tick);tick=null;left=Math.max(0,Math.round((endAt-Date.now())/1000));fmt();b.textContent="Resume";return}
   if(left<=0)left=minsVal()*60;
   try{window.vcAudioUnlock&&vcAudioUnlock()}catch(x){}
-  endAt=Date.now()+left*1000;b.textContent="Pause";
+  endAt=Date.now()+left*1000;if(left>300)window.vcWarned=false;b.textContent="Pause";
   /* the clock follows real time, so it stays right even if the phone throttles a background tab */
-  tick=setInterval(function(){left=Math.max(0,Math.round((endAt-Date.now())/1000));fmt();if(left<=0){clearInterval(tick);tick=null;b.textContent="Start";document.getElementById("tlabel").textContent="Time's up.";fmt();try{window.vcTimesUp&&vcTimesUp()}catch(x){}}},250);
+  tick=setInterval(function(){left=Math.max(0,Math.round((endAt-Date.now())/1000));fmt();if(SET.warn5&&left<=300&&left>0&&!window.vcWarned&&minsVal()>5){window.vcWarned=true;try{vcWarn5()}catch(x){}}if(left<=0){clearInterval(tick);tick=null;b.textContent="Start";document.getElementById("tlabel").textContent="Time's up.";fmt();try{window.vcTimesUp&&vcTimesUp()}catch(x){}}},250);
 };
 document.getElementById("reset").onclick=function(){
   if(tick||(left>0&&left<minsVal()*60&&document.getElementById("go").textContent==="Resume")){
@@ -2005,7 +2056,7 @@ function route(){
   if(found){
     st.subject=found;st.spec="current";st.unit=0;st.q="";st.session="";st.diff="";document.getElementById("diff").value="";
     document.getElementById("spec").value="current";document.getElementById("session").value="";document.getElementById("q").value="";
-    home.hidden=true;app.hidden=false;tabs();render();
+    home.hidden=true;app.hidden=false;tabs();render();try{localStorage.setItem("pp-last-subject",found)}catch(e){}
   }else{home.hidden=false;app.hidden=true}
   window.scrollTo(0,0);
 }
@@ -2052,6 +2103,7 @@ function route(){
   home.appendChild(L);home.appendChild(R);
 })();
 window.addEventListener("hashchange",route);
+try{if(SET.openLast&&!location.hash.slice(1)){var vcL=localStorage.getItem("pp-last-subject");if(vcL&&SUBJECTS[vcL])history.replaceState(null,"","#"+slug(vcL))}}catch(e){}
 route();
 
 /* ===== SIGN-IN (Supabase) =====
@@ -2270,6 +2322,9 @@ window.addEventListener("beforeunload",function(e){
     for(var r=0;r<4;r++){var b=t+r*1.5;tone(b,880,.35);tone(b+.18,1175,.35);tone(b+.36,1568,.7)}}catch(e){}}
   function hush(){beeps.forEach(function(o){try{o.stop()}catch(e){}});beeps=[];clearTimeout(stopT);try{navigator.vibrate&&navigator.vibrate(0)}catch(e){}}
   function close(){hush();aq("tup").hidden=true;lockSync()}
+  window.vcWarn5=function(){try{if(SET.sound!==false){if(!ctx)vcAudioUnlock();if(ctx){if(ctx.state==="suspended")ctx.resume();var t=ctx.currentTime+.05;tone(t,660,.3);tone(t+.35,660,.3)}}}catch(e){}
+    try{if(SET.vibrate!==false&&navigator.vibrate)navigator.vibrate([200,100,200])}catch(e){}
+    showSave(true,"5 minutes left.");try{vcSay&&vcSay("5 minutes left")}catch(e){}};
   window.vcTimesUp=function(){
     var lbl=(aq("tlabel").getAttribute("data-paper")||"").trim();
     aq("tuptext").textContent="Pens down. "+(lbl?"Your time for "+lbl+" is over.":"Your time is over.");
@@ -2330,18 +2385,24 @@ function openGraph(p,from){
 }
 aq("grclose").onclick=function(){var m=aq("grm");m.hidden=true;lockSync();try{m._from&&m._from.focus()}catch(e){}};
 /* ===== search by the serial number printed on the paper's cover (e.g. P66649A) ===== */
-var SERIALS={"P66649A":"WME01-2021-October"};
-function serialOf(q){var t=String(q||"").replace(/\s+/g,"").toUpperCase();if(!/^P\d{4,6}[A-Z]{0,2}$/.test(t))return null;
+/* serial numbers read from the front covers of the question papers (P66649A from a student) */
+var SERIALS={"P44838A":"WME02-2015-June","P44839A":"WME03-2015-June","P44971RA":"WFM01-2015-June","P46684A":"WFM03-2016-June","P46707A":"WME03-2016-June","P48256A":"WME03-2017-June","P48258A":"WFM01-2017-June","P48327A":"WME03-2017-January","P48348A":"WFM01-2017-January","P48367A":"WCH01-2017-January","P50813A":"WPS01-2017-October","P51513A":"WST02-2018-June","P51514A":"WFM01-2018-June","P51853A":"WBI02-2018-June","P54519A":"WAC12-2018-January","P54950A":"WME02-2019-January","P54956A":"WAC12-2018-October","P55509A":"WGE01-2019-January","P56155A":"YLA1/01-2019-June","P58436A":"WMA11-2019-October","P58456RA":"YLA1/02-2019-October","P60456A":"WBS11-2019-October","P60457A":"WBS12-2019-October","P60459A":"WBS12-2019-June","P60518A":"WBI12-2020-January","P60697RA":"WBS12-2020-January","P60704A":"WFM02-2021-June","P60705A":"WFM03-2021-June","P60790RA":"WPH11-2019-January","P61112A":"WBS11-2020-January","P61658A":"WCH13-2019-October","P61838A":"WBS11-2020-October","P61839A":"WBS12-2020-October","P62447A":"YLA1/02-2020-October","P62449A":"WAC12-2020-October","P62450A":"WAC11-2020-October","P62717RRA":"WIT12-2019-June","P62719RA":"WIT12-2021-June","P62910A":"WFM01-2020-January","P63151A":"WST02-2021-June","P63154A":"WDM11-2023-January","P64623A":"WCH11-2021-June","P64626A":"WCH14-2021-June","P65794A":"WME02-2021-June","P65826A":"WPS02-2021-June","P65827A":"WPS01-2021-June","P66060A":"WFM01-2021-June","P66151A":"WAC11-2021-January","P66152RA":"WAC12-2021-January","P66161A":"WDM11-2021-January","P66281A":"WHI02-2022-January","P66392A":"WME03-2021-June","P66401A":"WIT11-2021-June","P66404A":"WIT14-2021-June","P66442A":"WST02-2021-January","P66606A":"WGE01-2022-June","P66612A":"WPS03-2022-June","P66616A":"WPH14-2021-June","P66640A":"WFM01-2021-January","P66641A":"WFM02-2021-January","P66642A":"WFM03-2021-January","P66649A":"WME01-2021-October","P66650A":"WME02-2022-June","P66651A":"WME03-2021-January","P66997A":"WBS11-2021-October","P67000A":"WBS14-2021-October","P67045A":"WHI02-2021-June","P67127A":"WCH11-2022-January","P67129A":"WCH13-2022-January","P67155A":"WPH12-2021-October","P67795A":"WPH14-2021-January","P67821A":"WPH15-2021-June","P67822A":"WPH16-2021-June","P69193A":"WFM02-2021-October","P69289A":"WME02-2022-January","P69293A":"WIT11-2021-October","P69295A":"WIT13-2021-October","P69296A":"WIT14-2021-October","P69461A":"WCH13-2021-October","P69462A":"WCH11-2021-October","P69502A":"WBI14-2022-January","P69578A":"WBS13-2022-January","P70467A":"WPS04-2022-January","P70473A":"WPS01-2022-January","P70474A":"WPS03-2022-January","P70961A":"WBI12-2022-January","P70967A":"WCH14-2022-June","P71101A":"WFM02-2022-January","P71102A":"WFM03-2022-January","P71201A":"WST02-2022-January","P71285A":"WST02-2021-October","P71353A":"WBS12-2022-June","P71386A":"WIT12-2022-June","P71401A":"WPS03-2023-January","P71405A":"WBS14-2022-June","P71646A":"WHI03-2023-January","P71668A":"WME03-2021-October","P71734A":"YLA1/01-2023-June","P71860A":"WCH11-2023-June","P71861A":"WCH12-2022-October","P71862A":"WCH13-2022-October","P71864A":"WPH11-2023-January","P71866A":"WPH13-2022-October","P71867A":"WPH14-2022-October","P71868A":"WBI11-2023-January","P71869A":"WBI12-2023-January","P71875A":"WCH11-2022-October","P71877A":"WCH13-2023-January","P71886A":"WCH11-2023-January","P71889A":"WCH16-2023-January","P71890RA":"WPH14-2023-January","P71942A":"WCH14-2023-June","P71948A":"WPH15-2023-January","P71980RA":"WDM11-2022-January","P72041A":"WAC11-2023-June","P72042A":"WAC12-2023-June","P72057A":"WIT14-2022-June","P72068A":"WMA14-2022-October","P72071A":"WME02-2023-January","P72073A":"WST02-2023-January","P72139A":"WAC11-2022-October","P72153A":"WME02-2022-October","P72154A":"WST01-2022-October","P72155A":"WST02-2022-October","P72402A":"WFM02-2022-June","P72403A":"WFM03-2022-June","P72458A":"WDM11-2022-June","P72467A":"WFM02-2023-January","P72603A":"WIT11-2023-June","P72604A":"WIT12-2023-June","P72854A":"WFM02-2023-June","P72903A":"WME02-2023-June","P72905A":"WST02-2023-June","P73242A":"YLA1/02-2024-June","P73334A":"WFM01-2022-June","P73455A":"WCH11-2024-January","P73459RA":"WPH14-2024-January","P73475A":"WAC11-2024-January","P73476RA":"WAC12-2024-January","P73481A":"WDM11-2024-January","P73486A":"WFM01-2023-June","P73487A":"WFM02-2024-January","P73635A":"WPH16-2022-June","P74306A":"WDM11-2024-June","P74307A":"WDM11-2023-June","P74308A":"WME03-2023-June","P74309A":"WFM01-2024-January","P74310A":"WMA11-2024-January","P74311A":"WMA12-2024-January","P74312A":"WME03-2023-January","P74313A":"WMA13-2024-January","P74314RA":"WCH16-2023-October","P74315RA":"WMA14-2024-June","P74317A":"WME01-2024-January","P74318A":"WME02-2024-January","P74320A":"WST01-2024-January","P74322A":"WST02-2024-January","P74323A":"WME02-2023-October","P74324A":"WME03-2024-January","P74327A":"WST02-2023-October","P74881A":"WMA14-2024-January","P75070A":"WCH11-2023-October","P75590A":"WBI12-2024-January","P75600A":"WPH16-2024-January","P75602A":"WFM03-2025-January","P75608A":"WAC11-2023-October","P75616A":"WBI12-2023-October","P75621A":"WPH11-2023-October","P75624A":"WPH14-2023-October","P75626A":"WPH16-2023-October","P75707A":"WMA11-2024-June","P75708A":"WMA12-2024-June","P75716A":"WFM02-2025-January","P75717A":"WFM03-2024-June","P75718RA":"WME01-2024-June","P75719A":"WME02-2024-June","P75720RA":"WST01-2024-June","P75744A":"WME03-2024-June","P75774A":"WBI14-2024-June","P75775A":"WBI15-2024-June","P75778A":"WCH11-2024-June","P75779RA":"WCH12-2024-June","P75783RA":"WCH16-2024-June","P75787A":"WGE03-2024-June","P75812A":"WPH16-2024-June","P75876A":"WIT11-2024-June","P75878A":"WIT13-2024-June","P75879A":"WIT14-2024-June","P75882A":"WAC11-2024-June","P75883A":"WAC12-2024-June","P75886A":"WBS13-2024-June","P76012A":"WDM11-2025-January","P76175A":"WME02-2025-June","P76176A":"WST01-2025-June","P76181A":"WME01-2024-October","P76182A":"WME02-2024-October","P76183A":"WST01-2024-October","P76184A":"WST02-2024-June","P76186A":"WMA11-2024-October","P76187RA":"WMA12-2024-October","P76188A":"WMA13-2024-October","P76189A":"WMA14-2024-October","P76192A":"WFM01-2025-January","P76193A":"WMA11-2025-January","P76194A":"WMA12-2025-June","P76195A":"WMA13-2025-January","P76196A":"WMA14-2025-January","P76197A":"WME01-2025-January","P76198A":"WME02-2025-January","P76199A":"WST01-2025-January","P76200A":"WST02-2025-January","P76202A":"WME03-2025-January","P76203A":"WHI01-2025-January","P76390A":"WMA13-2025-June","P76391A":"WMA14-2025-June","P76392A":"WFM02-2025-June","P76393A":"WFM03-2025-June","P76408A":"WDM11-2025-June","P76409A":"WFM01-2025-June","P76410A":"WME03-2025-June","P78212A":"WCH11-2024-October","P78377A":"WAC12-2024-October","P78378A":"WBS11-2024-October","P78387A":"WBI14-2024-October","P78388A":"WBI15-2024-October","P78391RA":"WPH11-2024-October","P78393A":"WCH14-2024-October","P78403A":"WPH15-2024-October","P78404A":"WPH16-2024-October","P78440A":"WAC11-2025-January","P78441A":"WAC12-2025-January","P78443A":"WBI12-2025-January","P78445RA":"WBI14-2025-January","P78455A":"WCH11-2025-January","P78456RA":"WCH12-2025-January","P78458RA":"WCH14-2025-January","P78474A":"WPH11-2025-January","P78475A":"WPH12-2025-January","P78478A":"WPH14-2025-January","P78479A":"WPH15-2025-January","P78480A":"WPH16-2025-January","P78735A":"WBI11-2025-June","P78736A":"WBI12-2025-June","P78738A":"WBI14-2025-June","P78739RA":"WBI15-2025-June","P78742A":"WCH11-2025-June","P78743A":"WCH12-2025-June","P78744A":"WCH13-2025-June","P78745A":"WCH14-2025-June","P78753A":"WPH11-2025-June","P78754A":"WPH12-2025-June","P78755A":"WPH13-2025-June","P78756A":"WPH14-2025-June","P78758A":"WPH15-2025-June","P78802A":"WAC11-2025-June","P78803A":"WAC12-2025-June","P78804A":"WBS11-2025-June","P78835RA":"WPH15-2025-October","P78836A":"WPH16-2025-June","P78908A":"WMA11-2025-June","P78915A":"WST02-2024-October","P78987A":"WDM11-2026-January","P79478A":"WDM11-2026-June","P79509A":"WST02-2025-June","P79591A":"WMA12-2025-January","P79859A":"WIT12-2025-June","P80664A":"WCH15-2024-October","P81264A":"WME01-2025-June"};
+function serialOf(q){var t=String(q||"").replace(/\s+/g,"").toUpperCase();if(!/^P\d{4,6}[A-Z]{0,3}$/.test(t))return null;
   if(SERIALS[t])return t;var k=Object.keys(SERIALS).filter(function(x){return x.indexOf(t)===0});return k.length===1?k[0]:(k.length?null:t)}
 /* jump to the right subject when a serial number from another subject is typed */
 function serialJump(q){var t=serialOf(q);if(!t||!SERIALS[t])return;var id=SERIALS[t];
+  try{if(allPapers().some(function(p){return p.id===id}))return}catch(e){}
   var specs=[["current",SUBJECTS],["legacy",LEGACY],["older",OLDER]];
   for(var i=0;i<specs.length;i++){var S=specs[i][1];for(var sub in S){var os=st.subject,osp=st.spec;st.subject=sub;st.spec=specs[i][0];var hit=false;try{hit=allPapers().some(function(p){return p.id===id})}catch(e){}
     if(hit){if(os!==sub||osp!==specs[i][0]){document.getElementById("spec").value=st.spec;st.unit=0;tabs();try{history.replaceState(null,"","#"+slug(sub))}catch(e){}}return}
     st.subject=os;st.spec=osp}}}
 /* ===== settings window ===== */
 function renderSettings(){
-  var th=SET.theme==="dark"||SET.theme==="light"?SET.theme:"system";document.querySelectorAll('#setm input[name="theme"]').forEach(function(r){r.checked=r.value===th});
+  var th=SET.theme==="dark"||SET.theme==="system"?SET.theme:"light";document.querySelectorAll('#setm input[name="theme"]').forEach(function(r){r.checked=r.value===th});
+  document.querySelectorAll('#setm input[name="accent"]').forEach(function(r){r.checked=r.value===(SET.accent||"")});
+  document.querySelectorAll('#setm input[name="order"]').forEach(function(r){r.checked=r.value===(SET.oldFirst?"old":"")});
+  aq("setcompact").checked=!!SET.compact;aq("setcalm").checked=!!SET.calm;aq("setlast").checked=!!SET.openLast;aq("setdiff").checked=!SET.noDiff;
+  aq("setwarn").checked=!!SET.warn5;aq("setwake").checked=SET.wake!==false;aq("setmins").value=SET.mins||90;setAcctRender();
   var mine=Array.isArray(saved.prefs.subjects)?saved.prefs.subjects:[],box=aq("setsubj");box.innerHTML="";
   Object.keys(SUBJECTS).forEach(function(sub){var b=document.createElement("button");b.type="button";b.className="vc-chip";b.textContent=sub;b.setAttribute("aria-pressed",mine.indexOf(sub)>-1?"true":"false");
     b.onclick=function(){var l=(Array.isArray(saved.prefs.subjects)?saved.prefs.subjects:[]).slice(),i=l.indexOf(sub);if(i>-1)l.splice(i,1);else l.push(sub);saved.prefs.subjects=l;persist();renderSettings();tabs()};box.appendChild(b)});
@@ -2363,18 +2424,50 @@ function renderSettings(){
     w.appendChild(stt);
     if(MU.length){var clr=document.createElement("button");clr.type="button";clr.className="btn";clr.textContent="Show all units again";clr.style.marginTop="6px";clr.onclick=function(){setMyUnits(sub,spec,null);renderSettings();if(st.subject===sub){tabs();render()}};w.appendChild(clr)}
     ub.appendChild(w)});
+  /* History: one option per unit */
+  if(SUBJECTS.History){var hw=document.createElement("div");hw.className="unitpick";var hh=document.createElement("b");hh.textContent="History options";hw.appendChild(hh);
+    var hp=document.createElement("div");hp.className="hispick";var ho=hisOpts();
+    SUBJECTS.History.forEach(function(u,i){var lb=document.createElement("span");lb.textContent="Unit "+(i+1);lb.id="hisl"+i;var sel=document.createElement("select");sel.setAttribute("aria-labelledby","hisl"+i);
+      [["","All options"],["A","Option A"],["B","Option B"],["C","Option C"],["D","Option D"]].forEach(function(x){var op=document.createElement("option");op.value=x[0];op.textContent=x[1];sel.appendChild(op)});
+      sel.value=ho[i]||"";sel.onchange=function(){var a=hisOpts();a[i]=sel.value;setHisOpts(a);if(st.subject==="History")render()};hp.appendChild(lb);hp.appendChild(sel)});
+    hw.appendChild(hp);var hn=document.createElement("p");hn.className="ustat";hn.textContent="Each History unit has options A to D (1A to 1D on the newer papers). Choose yours and only that option’s papers are shown.";hw.appendChild(hn);ub.appendChild(hw)}
   aq("setunitsec").hidden=!ub.children.length;
 }
 function openSettings(focusId){var m=aq("setm");m._from=document.activeElement;renderSettings();m.hidden=false;lockSync();
   setTimeout(function(){try{if(focusId){var el=aq(focusId);el.scrollIntoView({block:"start"});var f=el.querySelector("button,input");f&&f.focus()}else aq("setclose").focus()}catch(e){}},40)}
 function closeSettings(){var m=aq("setm");m.hidden=true;lockSync();try{m._from&&m._from.focus()}catch(e){}}
 aq("setbtn").onclick=function(){openSettings()};aq("setclose").onclick=closeSettings;
-document.querySelectorAll('#setm input[name="theme"]').forEach(function(r){r.onchange=function(){SET.theme=r.value==="system"?undefined:r.value;setSave();applyTheme()}});
+document.querySelectorAll('#setm input[name="theme"]').forEach(function(r){r.onchange=function(){SET.theme=r.value==="light"?undefined:r.value;setSave();applyTheme()}});
 aq("setonly").onchange=function(){SET.onlyMine=this.checked||undefined;setSave();tabs()};
 aq("sethide").onchange=function(){SET.hideNoCopy=this.checked||undefined;setSave();render()};
 aq("setsound").onchange=function(){SET.sound=this.checked?undefined:false;setSave()};
 aq("setvib").onchange=function(){SET.vibrate=this.checked?undefined:false;setSave()};
-aq("setreset").onclick=function(){SET={};setSave();applyTheme();renderSettings();tabs();render()};
+aq("setreset").onclick=function(){SET={};setSave();applyTheme();renderSettings();tabs();render();applyTimerDefault()};
+document.querySelectorAll('#setm input[name="accent"]').forEach(function(r){r.onchange=function(){SET.accent=r.value||undefined;setSave();applyTheme()}});
+document.querySelectorAll('#setm input[name="order"]').forEach(function(r){r.onchange=function(){SET.oldFirst=r.value==="old"||undefined;setSave();render()}});
+aq("setcompact").onchange=function(){SET.compact=this.checked||undefined;setSave();applyTheme()};
+aq("setcalm").onchange=function(){SET.calm=this.checked||undefined;setSave();applyTheme()};
+aq("setdiff").onchange=function(){SET.noDiff=this.checked?undefined:true;setSave();applyTheme()};
+aq("setlast").onchange=function(){SET.openLast=this.checked||undefined;setSave()};
+aq("setwarn").onchange=function(){SET.warn5=this.checked||undefined;setSave()};
+aq("setwake").onchange=function(){SET.wake=this.checked?undefined:false;setSave()};
+aq("setmins").onchange=function(){var v=Math.round(Number(this.value));if(!isFinite(v)||v<1)v=90;if(v>900)v=900;this.value=v;SET.mins=v===90?undefined:v;setSave();applyTimerDefault()};
+aq("setdata").onclick=function(){closeSettings();openData()};
+function applyTimerDefault(){if(tick||document.getElementById("go").textContent==="Resume")return;var m=SET.mins||90;if(!document.getElementById("tlabel").getAttribute("data-paper")){document.getElementById("mins").value=m;left=m*60;fmt();var tl=document.getElementById("tlabel");if(/^Default \d+ minutes/.test(tl.textContent))tl.textContent="Default "+m+" minutes. Choose a paper to set its exam time."}}
+try{applyTimerDefault()}catch(e){}
+/* account controls inside Settings */
+function setAcctRender(){var b=aq("setacct");if(!b)return;b.innerHTML="";
+  if(typeof AUTH_ON!=="undefined"&&!AUTH_ON){b.innerHTML='<p>Accounts aren\u2019t available right now.</p>';return}
+  if(!sess){b.innerHTML='<p>You\u2019re using the site as a guest. Your progress is saved in this browser only.</p><p class="st">Sign in to keep your progress in your account and use it on your phone and computer.</p><div class="setbtns"><button class="btn cfyes" id="sain" type="button">Sign in</button><button class="btn" id="saup" type="button">Create account</button></div>';
+    aq("sain").onclick=function(){closeSettings();openAuth("in")};aq("saup").onclick=function(){closeSettings();openAuth("up")};return}
+  var stx=syncState==="saving"?"Syncing your progress\u2026":syncState==="error"?(syncMsg||"Offline. Changes will sync when you are back online."):(syncMsg||"Your progress is saved to your account.");
+  b.innerHTML='<p>Signed in as <b></b></p><p class="st"></p>'+(rcHave===false?'<p class="st">You have no recovery code yet, so a forgotten password can\u2019t be reset.</p>':'')+'<div class="setbtns"><button class="btn" id="ssync" type="button">Sync now</button><button class="btn" id="schg" type="button">Change password</button><button class="btn" id="srcn" type="button">'+(rcHave===false?'Make a recovery code':'New recovery code')+'</button><button class="btn" id="sout" type="button">Sign out</button><button class="btn" id="sdel" type="button" style="color:var(--accent)">Delete account</button></div>';
+  b.querySelector("b").textContent=sess.name;b.querySelector(".st").textContent=stx;
+  aq("ssync").onclick=function(){laterUid=null;syncNow()};
+  aq("schg").onclick=function(){closeSettings();openAuth("chg")};
+  aq("srcn").onclick=function(){if(rcHave===false)return rcNew();vcConfirm({title:"Make a new recovery code?",ok:"Make a new code",text:"Your old recovery code will stop working straight away. Only continue if you can save the new one somewhere safe."}).then(function(y){if(y)rcNew()})};
+  aq("sout").onclick=function(){vcConfirm({title:"Sign out?",ok:"Sign out",text:"Your progress stays saved in your account. This browser will show guest progress until you sign in again."}).then(function(y){if(y)aOut()})};
+  aq("sdel").onclick=function(){closeSettings();aDelete()};}
 function askSync(title,text,opts){
   return new Promise(function(res){
     aq("stitle").textContent=title;aq("stext").textContent=text;var box=aq("sopts");box.innerHTML="";
@@ -2576,7 +2669,7 @@ function rcNew(){
 function rcCheck(){if(!sess)return;aToken().then(function(tok){return aRaw("/rest/v1/rpc/has_recovery_code",{method:"POST",headers:aHead(tok),body:"{}"})}).then(function(v){rcHave=v===true;aMenu()},function(){})}
 function aAcct(){aq("acctbtn").textContent=sess?sess.name:"Sign in to sync";aq("acctbtn").className="btn"+(sess?" in":"");if(sess)aq("acctbtn").setAttribute("aria-label","Account: "+sess.name);else aq("acctbtn").removeAttribute("aria-label");aMenu()}
 function aMenu(extra){
-  var m=aq("amenu");if(!sess){m.innerHTML="";return}
+  var m=aq("amenu");if(!sess){m.innerHTML="";try{if(!aq("setm").hidden)setAcctRender()}catch(e){}return}
   var st=extra||(syncState==="saving"?"Syncing your progress…":syncState==="error"?(syncMsg||"Offline. Changes will sync when you are back online."):(syncMsg||"Your progress is saved to your account."));
   m.innerHTML='<div>Signed in as <b></b></div><div class="st"></div>'+(rcHave===false?'<div class="note">You have no recovery code yet, so a forgotten password can\u2019t be reset.</div>':'')+'<button class="btn" id="async" type="button">Sync now</button><button class="btn" id="achg" type="button">Change password</button><button class="btn" id="arcn" type="button">'+(rcHave===false?'Make a recovery code':'New recovery code')+'</button><button class="btn" id="aout" type="button">Sign out</button><button class="btn" id="adel" type="button">Delete account</button>';
   m.getElementsByTagName("b")[0].textContent=sess.name;m.querySelector(".st").textContent=st;
@@ -2585,6 +2678,7 @@ function aMenu(extra){
   aq("async").onclick=function(){laterUid=null;syncNow()};
   aq("aout").onclick=function(){m.hidden=true;vcConfirm({title:"Sign out?",ok:"Sign out",text:"Your progress stays saved in your account. This browser will show guest progress until you sign in again."}).then(function(y){if(y)aOut()})};aq("adel").onclick=aDelete;
 }
+var aMenu0=aMenu;aMenu=function(){aMenu0.apply(this,arguments);try{if(!aq("setm").hidden)setAcctRender()}catch(e){}};
 function aInit(){
   if(!AUTH_ON)return;
   aq("acctbtn").hidden=false;
@@ -2905,15 +2999,16 @@ function closeUms(){aq("umsm").hidden=true;lockSync();aq("umsbtn").focus()}
   function noKb(){try{var a=document.activeElement;if(a&&/INPUT|SELECT|TEXTAREA/.test(a.tagName))a.blur()}catch(e){}}
   $("mnProg").onclick=function(){$("progbtn").click();noKb()};
   $("mnUms").onclick=function(){$("umsbtn").click();noKb()};
+  $("mnSet").onclick=function(){noKb();openSettings()};
   $("mnAcct").onclick=function(e){e.stopPropagation();$("acctbtn").click()};
-  function acct(){var b=$("acctbtn"),m=$("mnAcct");m.hidden=b.hidden;var signed=/\bin\b/.test(b.className);m.classList.toggle("in",signed);$("mnAcctT").textContent=signed?b.textContent:"Sign in";m.setAttribute("aria-label",signed?"Account: "+b.textContent:"Sign in to sync")}
+  function acct(){var b=$("acctbtn"),m=$("mnAcct");var signed=/\bin\b/.test(b.className);m.hidden=b.hidden||signed;m.classList.toggle("in",signed);$("mnAcctT").textContent=signed?b.textContent:"Sign in";m.setAttribute("aria-label",signed?"Account: "+b.textContent:"Sign in to sync")}
   try{new MutationObserver(acct).observe($("acctbtn"),{attributes:true,childList:true,characterData:true,subtree:true})}catch(e){}
   window.addEventListener("hashchange",view);
   acct();view();fsync();
   document.addEventListener("click",function(e){var m=$("amenu");if(m&&!m.hidden&&!m.contains(e.target)&&e.target!==$("acctbtn")&&!$("mnAcct").contains(e.target)&&mq.matches)m.hidden=true});
   /* timer pill: stays in reach while you scroll the papers; keeps the screen awake during a timed paper */
   var pill=$("tpill"),lock=null;
-  function wake(on){try{if(on&&navigator.wakeLock&&!lock){navigator.wakeLock.request("screen").then(function(l){lock=l;l.addEventListener&&l.addEventListener("release",function(){lock=null})}).catch(function(){})}else if(!on&&lock){lock.release();lock=null}}catch(e){}}
+  function wake(on){if(on&&SET.wake===false)on=false;try{if(on&&navigator.wakeLock&&!lock){navigator.wakeLock.request("screen").then(function(l){lock=l;l.addEventListener&&l.addEventListener("release",function(){lock=null})}).catch(function(){})}else if(!on&&lock){lock.release();lock=null}}catch(e){}}
   function pstate(){var t=$("time").textContent,run=!!tick,paused=!run&&$("go").textContent==="Resume";
     $("tptime").textContent=t;pill.classList.toggle("paused",paused);
     var tr=$("time").getBoundingClientRect(),vis=tr.bottom>0&&tr.top<innerHeight;
